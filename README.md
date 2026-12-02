@@ -1,6 +1,23 @@
 # Jellykit i18n · 多语言纯浏览器离线工具箱
 
-> Inspired by [jellykit.site](https://jellykit.site/) — 复刻新粗野暖纸视觉风格，内置完整简体中文 / English 双语切换与可扩展多语言架构，所有计算均在浏览器本地完成，零上传、免登录。
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-b8f34a?style=for-the-badge&logo=githubpages&logoColor=111)](https://paipiange.github.io/jellykit-i18n/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffd84d?style=for-the-badge)](./LICENSE)
+[![Deploy to GitHub Pages](https://github.com/paipiange/jellykit-i18n/actions/workflows/deploy.yml/badge.svg)](https://github.com/paipiange/jellykit-i18n/actions/workflows/deploy.yml)
+
+> Inspired by [jellykit.site](https://jellykit.site/) — 复刻暖纸新粗野主义视觉风格，内置完整 **简体中文 / English** 双语切换与可扩展多语言架构，所有计算均在浏览器本地完成，零上传、免登录。
+
+- **在线体验 / Live Preview**：https://paipiange.github.io/jellykit-i18n/
+- **开源仓库 / Repository**：https://github.com/paipiange/jellykit-i18n
+
+## 界面预览 / Screenshots
+
+### 简体中文 · 暖纸浅色模式 (Light Mode · ZH-CN)
+
+![Jellykit i18n 简体中文浅色预览](./docs/preview-zh-light.png)
+
+### English · 炭黑深色模式 (Dark Mode · EN)
+
+![Jellykit i18n English Dark Preview](./docs/preview-en-dark.png)
 
 ## 特性亮点 / Features
 
@@ -36,6 +53,12 @@ npm run build     # TypeScript 类型检查 + 生产构建 (输出到 dist/)
 npm run preview   # 预览生产构建产物
 ```
 
+## 自动部署 / GitHub Pages Deployment
+
+仓库已配置 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)，每次推送至 `main` 分支都会自动运行单元测试、执行 Vite 构建并将 `dist/` 部署到 GitHub Pages：
+
+- 在线访问地址：https://paipiange.github.io/jellykit-i18n/
+
 ## 如何扩展新语言 / Adding a New Language
 
 1. 复制 `src/i18n/locales/en.ts` 为目标语言文件（例如 `src/i18n/locales/ja.ts`），实现 `LocaleMessages` 接口。
@@ -47,3 +70,7 @@ npm run preview   # 预览生产构建产物
 1. 在 `src/tools/<category>/` 新建工具组件（默认导出 React 组件，使用 `useI18n()`）。
 2. 在 `src/i18n/locales/zh-CN.ts` 与 `en.ts` 的 `tools` 字段中补充标题、摘要和说明。
 3. 在 `src/tools/registry.ts` 的 `TOOLS` 数组中注册 `id`、`category`、`icon`、`keywords` 与 `lazy()` 组件引用。
+
+## 开源协议 / License
+
+本项目基于 [MIT License](./LICENSE) 开源。
