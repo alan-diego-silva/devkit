@@ -25,6 +25,7 @@ export const en: LocaleMessages = {
     localBadge: '100% Local · No Upload',
     toggleTheme: 'Toggle light/dark theme',
     switchLanguage: 'Switch language',
+    githubRepo: 'Open GitHub repository',
   },
   home: {
     heroEyebrow: 'BROWSER-ONLY TOOLKIT · OPEN & MULTILINGUAL',

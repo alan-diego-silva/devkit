@@ -25,6 +25,7 @@ export const zhCN: LocaleMessages = {
     localBadge: '100% 本地运行 · 零上传',
     toggleTheme: '切换明暗主题',
     switchLanguage: '切换语言',
+    githubRepo: '打开 GitHub 开源仓库',
   },
   home: {
     heroEyebrow: 'BROWSER-ONLY TOOLKIT · 开源可扩展多语言版',

@@ -291,8 +291,17 @@ export function HomeView({
         </section>
       )}
 
-      <footer className="border-t-2 border-[var(--line-soft)] pt-4 pb-6 text-center text-xs text-[var(--ink-3)]">
-        {t.home.footerNote}
+      <footer className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t-2 border-[var(--line-soft)] pt-4 pb-6 text-center text-xs text-[var(--ink-3)]">
+        <span>{t.home.footerNote}</span>
+        <span aria-hidden="true">·</span>
+        <a
+          href="https://github.com/paipiange/jellykit-i18n"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono font-bold text-[var(--ink)] underline decoration-2 underline-offset-2 hover:text-[var(--accent)]"
+        >
+          GitHub: paipiange/jellykit-i18n
+        </a>
       </footer>
     </div>
   );

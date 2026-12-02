@@ -1,6 +1,8 @@
-import { Languages, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Github, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
 import { useI18n } from '../i18n';
 import type { ThemeMode } from '../hooks/usePreferences';
+
+const GITHUB_REPO_URL = 'https://github.com/paipiange/jellykit-i18n';
 
 interface HeaderProps {
   title: string;
@@ -56,6 +58,17 @@ export function Header({
         <Languages className="size-4" />
         <span>{t.meta.code === 'zh-CN' ? '中文 / EN' : 'EN / 中文'}</span>
       </button>
+
+      <a
+        href={GITHUB_REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.nav.githubRepo}
+        title={t.nav.githubRepo}
+        className="jk-btn size-9 p-0"
+      >
+        <Github className="size-4" />
+      </a>
 
       <button
         type="button"

@@ -38,6 +38,7 @@ export interface LocaleMessages {
     localBadge: string;
     toggleTheme: string;
     switchLanguage: string;
+    githubRepo: string;
   };
   home: {
     heroEyebrow: string;
