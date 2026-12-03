@@ -25,6 +25,10 @@ import {
   Sparkles,
   FlaskConical,
   MessageSquareText,
+  FileCheck2,
+  TriangleAlert,
+  ListChecks,
+  BookCheck,
   Terminal,
   FileType2,
   Calculator,
@@ -142,6 +146,37 @@ export const TOOLS: ToolDefinition[] = [
     icon: Network,
     keywords: ['har', 'network', 'devtools', 'requests', 'http', 'performance', 'debug'],
     component: lazy(() => import('./testing/HarViewerTool')),
+  },
+
+  {
+    id: 'json-schema',
+    category: 'testing',
+    icon: FileCheck2,
+    featured: true,
+    keywords: ['json', 'schema', 'validate', 'validator', 'ajv', 'contract', 'api'],
+    component: lazy(() => import('./testing/JsonSchemaTool')),
+  },
+  {
+    id: 'edge-cases',
+    category: 'testing',
+    icon: TriangleAlert,
+    featured: true,
+    keywords: ['edge', 'boundary', 'test data', 'luhn', 'credit card', 'iban', 'unicode', 'emoji', 'naughty strings', 'xss', 'sql injection', 'leap year'],
+    component: lazy(() => import('./testing/EdgeCasesTool')),
+  },
+  {
+    id: 'junit-viewer',
+    category: 'testing',
+    icon: ListChecks,
+    keywords: ['junit', 'xml', 'test report', 'jest', 'pytest', 'maven', 'playwright', 'ci'],
+    component: lazy(() => import('./testing/JunitViewerTool')),
+  },
+  {
+    id: 'gherkin',
+    category: 'testing',
+    icon: BookCheck,
+    keywords: ['gherkin', 'cucumber', 'bdd', 'feature', 'given when then', 'lint', 'format', 'specflow'],
+    component: lazy(() => import('./testing/GherkinTool')),
   },
 
   // Data

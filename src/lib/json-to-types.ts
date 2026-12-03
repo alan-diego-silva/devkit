@@ -1,6 +1,6 @@
 /** Infer TypeScript interfaces or Zod schemas from a JSON sample. */
 
-type Shape =
+export type Shape =
   | { kind: 'string' | 'number' | 'boolean' | 'null' | 'unknown' }
   | { kind: 'array'; of: Shape }
   | { kind: 'object'; hint: string; fields: Map<string, { shape: Shape; optional: boolean }> }

@@ -171,6 +171,26 @@ export const es: LocaleMessages = {
       summary: 'Inspecciona grabaciones de red de DevTools',
       description: 'Abre un archivo .har para listar las peticiones, filtrar por estado y tipo, encontrar errores y llamadas lentas, ver cabeceras y cuerpos, y copiar cualquier petición como cURL.',
     },
+    'json-schema': {
+      title: 'Validador y generador de JSON Schema',
+      summary: 'Valida JSON con un esquema o crea uno a partir de un ejemplo',
+      description: 'Comprueba respuestas de API y datos de prueba con JSON Schema (draft-07 o 2020-12), con cada error y su ruta, o genera un esquema inicial a partir de un ejemplo JSON.',
+    },
+    'edge-cases': {
+      title: 'Datos de prueba de casos límite',
+      summary: 'Límites, tarjetas de prueba, IBAN, cadenas difíciles, fechas y correos',
+      description: 'Casos límite listos para copiar al probar la validación de entradas: valores límite, tarjetas de prueba válidas (Luhn), IBAN con dígito de control correcto, caracteres invisibles, cargas de inyección, años bisiestos y correos inusuales.',
+    },
+    'junit-viewer': {
+      title: 'Visor de informes JUnit XML',
+      summary: 'Lee informes de pruebas de Jest, pytest, Maven y más',
+      description: 'Abre un informe JUnit XML para ver totales, tasa de éxito y pruebas más lentas, filtrar fallos y leer mensajes de error y trazas.',
+    },
+    'gherkin': {
+      title: 'Formateador y verificador de Gherkin',
+      summary: 'Formatea archivos .feature y detecta errores comunes de BDD',
+      description: 'Sangra y alinea escenarios y tablas Gherkin, y encuentra escenarios sin Entonces, nombres duplicados, columnas de Ejemplos sin usar y variables desconocidas. Palabras clave en inglés, portugués, español, francés y alemán.',
+    },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',
       summary: 'Separadores personalizados, campos entre comillas y vista de tabla',

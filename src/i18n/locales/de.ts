@@ -171,6 +171,26 @@ export const de: LocaleMessages = {
       summary: 'Netzwerkaufzeichnungen aus DevTools untersuchen',
       description: 'Eine .har-Datei öffnen, Anfragen auflisten, nach Status und Typ filtern, Fehler und langsame Aufrufe finden, Header und Bodys ansehen und jede Anfrage als cURL kopieren.',
     },
+    'json-schema': {
+      title: 'JSON-Schema-Validator und -Generator',
+      summary: 'JSON gegen ein Schema prüfen oder eins aus einem Beispiel erzeugen',
+      description: 'API-Antworten und Testdaten gegen JSON Schema (draft-07 oder 2020-12) prüfen, mit jedem Fehler und seinem Pfad, oder ein Startschema aus einem JSON-Beispiel erzeugen.',
+    },
+    'edge-cases': {
+      title: 'Grenzfall-Testdaten',
+      summary: 'Grenzwerte, Testkarten, IBANs, knifflige Strings, Datumswerte und E-Mails',
+      description: 'Grenzfälle zum Kopieren für das Testen von Eingabeprüfungen: Grenzwerte, Luhn-gültige Testkarten, IBANs mit korrekter Prüfziffer, unsichtbare Zeichen, Injection-Payloads, Schaltjahre und ungewöhnliche E-Mails.',
+    },
+    'junit-viewer': {
+      title: 'JUnit-XML-Report-Viewer',
+      summary: 'Testberichte von Jest, pytest, Maven und mehr lesen',
+      description: 'Einen JUnit-XML-Bericht öffnen, um Summen, Erfolgsquote und langsamste Tests zu sehen, Fehler zu filtern und Fehlermeldungen und Stacktraces zu lesen.',
+    },
+    'gherkin': {
+      title: 'Gherkin-Formatierer und -Linter',
+      summary: '.feature-Dateien formatieren und typische BDD-Fehler finden',
+      description: 'Gherkin-Szenarien und Tabellen einrücken und ausrichten sowie Szenarien ohne Dann-Schritt, doppelte Namen, ungenutzte Beispiel-Spalten und unbekannte Platzhalter finden. Schlüsselwörter auf Englisch, Portugiesisch, Spanisch, Französisch und Deutsch.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON-Konverter',
       summary: 'Eigene Trennzeichen, Felder in Anführungszeichen, Tabellenvorschau',

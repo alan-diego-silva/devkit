@@ -3,10 +3,13 @@
  * entry. `{name}` placeholders are filled from the second argument of `tr()`.
  * A unit test fails if a `tr('…')` call in src/tools has no row here.
  */
+import { QA_STRINGS } from './ui-strings-qa';
+
 export type TranslatedLocale = 'fr' | 'de' | 'es' | 'pt';
 type Row = Record<TranslatedLocale, string>;
 
 export const UI_STRINGS: Record<string, Row> = {
+  ...QA_STRINGS,
   '5-Field Cron Expression (min hour dom month dow)': {
     fr: 'Expression cron à 5 champs (min heure jour mois jour-sem.)',
     de: 'Cron-Ausdruck mit 5 Feldern (Min Std Tag Monat Wochentag)',

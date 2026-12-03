@@ -171,6 +171,26 @@ export const en: LocaleMessages = {
       summary: 'Inspect network recordings from DevTools',
       description: 'Open a .har file to list requests, filter by status and type, find failures and slow calls, inspect headers and bodies, and copy any request as cURL.',
     },
+    'json-schema': {
+      title: 'JSON Schema Validator & Generator',
+      summary: 'Validate JSON against a schema or create one from a sample',
+      description: 'Check API responses and fixtures against JSON Schema (draft-07 or 2020-12) with every error and its path, or generate a starting schema from a JSON sample.',
+    },
+    'edge-cases': {
+      title: 'Edge-Case Test Data',
+      summary: 'Boundaries, test cards, IBANs, tricky strings, dates and emails',
+      description: 'Ready-to-copy edge cases for testing input validation: boundary values, Luhn-valid test cards, IBANs with correct checksums, invisible characters, injection payloads, leap years and unusual emails.',
+    },
+    'junit-viewer': {
+      title: 'JUnit XML Report Viewer',
+      summary: 'Read test reports from Jest, pytest, Maven and more',
+      description: 'Open a JUnit XML report to see totals, pass rate and slowest tests, filter failures and read error messages and stack traces.',
+    },
+    'gherkin': {
+      title: 'Gherkin Formatter & Linter',
+      summary: 'Format .feature files and catch common BDD mistakes',
+      description: 'Indent and align Gherkin scenarios and tables, and find scenarios without Then steps, duplicate names, unused Examples columns and unknown placeholders. Supports English, Portuguese, Spanish, French and German keywords.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON Converter',
       summary: 'Custom delimiters, quoted fields & table preview',

@@ -5,18 +5,22 @@ import { LOCALES, SUPPORTED_LOCALES, translate } from '../../i18n';
 import { UI_STRINGS } from '../../i18n/ui-strings';
 
 const TOOLS_DIR = path.resolve('src/tools');
+const LIB_DIR = path.resolve('src/lib');
 
-function toolSources(): string[] {
+function sources(root: string): string[] {
   const out: string[] = [];
   (function walk(dir: string) {
     for (const f of fs.readdirSync(dir)) {
       const p = path.join(dir, f);
+      if (f === '__tests__') continue;
       if (fs.statSync(p).isDirectory()) walk(p);
-      else if (p.endsWith('.tsx')) out.push(fs.readFileSync(p, 'utf8'));
+      else if (/\.tsx?$/.test(p)) out.push(fs.readFileSync(p, 'utf8'));
     }
-  })(TOOLS_DIR);
+  })(root);
   return out;
 }
+
+const toolSources = () => sources(TOOLS_DIR);
 
 /** Turn the source text of a single-quoted literal into its runtime value. */
 const unescape = (literal: string) =>
@@ -25,11 +29,12 @@ const unescape = (literal: string) =>
 /** Literal first arguments of tr('…') and msg('…'), plus preset `label: '…'` entries. */
 function usedStrings(): string[] {
   const found = new Set<string>();
-  for (const src of toolSources()) {
-    for (const re of [/\btr\('((?:[^'\\]|\\.)*)'/g, /\bmsg\('((?:[^'\\]|\\.)*)'/g, /\blabel: '((?:[^'\\]|\\.)*)'/g]) {
-      for (const m of src.matchAll(re)) found.add(unescape(m[1]));
-    }
-  }
+  // Tools use tr()/msg(); lib modules may mark user-visible labels with msg().
+  const TR = /\btr\('((?:[^'\\]|\\.)*)'/g;
+  const MSG = /\bmsg\('((?:[^'\\]|\\.)*)'/g;
+  const LABEL = /\blabel: '((?:[^'\\]|\\.)*)'/g;
+  for (const src of toolSources()) for (const re of [TR, MSG, LABEL]) for (const m of src.matchAll(re)) found.add(unescape(m[1]));
+  for (const src of sources(LIB_DIR)) for (const m of src.matchAll(MSG)) found.add(unescape(m[1]));
   return [...found];
 }
 

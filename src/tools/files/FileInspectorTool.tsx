@@ -61,7 +61,7 @@ export default function FileInspectorTool() {
             <div className="jk-card-flat bg-[var(--paper-2)] p-3">
               <div className="jk-label">{tr('Detected Signature')}</div>
               <div className="mt-1 text-sm font-bold">
-                {info.detected ? info.detected.label : tr('Plain text / Unknown binary')}
+                {info.detected ? tr(info.detected.label) : tr('Plain text / Unknown binary')}
               </div>
             </div>
             <div className="jk-card-flat bg-[var(--paper-2)] p-3">

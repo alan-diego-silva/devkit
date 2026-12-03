@@ -171,6 +171,26 @@ export const fr: LocaleMessages = {
       summary: 'Inspecter les enregistrements réseau de DevTools',
       description: 'Ouvrez un fichier .har pour lister les requêtes, filtrer par statut et type, repérer les erreurs et les appels lents, inspecter en-têtes et corps, et copier une requête en cURL.',
     },
+    'json-schema': {
+      title: 'Validateur et générateur JSON Schema',
+      summary: 'Valider du JSON avec un schéma ou en créer un depuis un exemple',
+      description: 'Vérifiez réponses d\'API et jeux de données avec JSON Schema (draft-07 ou 2020-12), avec chaque erreur et son chemin, ou générez un schéma de départ à partir d\'un exemple JSON.',
+    },
+    'edge-cases': {
+      title: 'Données de test aux limites',
+      summary: 'Limites, cartes de test, IBAN, chaînes piégeuses, dates et e-mails',
+      description: 'Cas limites prêts à copier pour tester la validation des saisies : valeurs limites, cartes de test valides (Luhn), IBAN avec clé correcte, caractères invisibles, charges d\'injection, années bissextiles et e-mails inhabituels.',
+    },
+    'junit-viewer': {
+      title: 'Lecteur de rapports JUnit XML',
+      summary: 'Lire les rapports de test de Jest, pytest, Maven et autres',
+      description: 'Ouvrez un rapport JUnit XML pour voir les totaux, le taux de réussite et les tests les plus lents, filtrer les échecs et lire messages d\'erreur et traces.',
+    },
+    'gherkin': {
+      title: 'Formateur et vérificateur Gherkin',
+      summary: 'Formater les fichiers .feature et repérer les erreurs BDD courantes',
+      description: 'Indentez et alignez scénarios et tableaux Gherkin, et trouvez les scénarios sans Alors, les noms en double, les colonnes d\'Exemples inutilisées et les variables inconnues. Mots-clés en anglais, portugais, espagnol, français et allemand.',
+    },
     'csv-json-converter': {
       title: 'Convertisseur CSV ↔ JSON',
       summary: 'Séparateurs personnalisés, champs entre guillemets et aperçu',
