@@ -94,7 +94,7 @@ export function analyzeText(text: string): TextStats {
   const charsNoSpaces = Array.from(text.replace(/\s/g, '')).length;
   const cjkMatches = text.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g);
   const cjkChars = cjkMatches ? cjkMatches.length : 0;
-  const latinMatches = text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g);
+  const latinMatches = text.replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, ' ').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu);
   const latinWords = latinMatches ? latinMatches.length : 0;
   const totalUnits = cjkChars + latinWords;
   const lines = text.length === 0 ? 0 : text.replace(/\r\n/g, '\n').split('\n').length;

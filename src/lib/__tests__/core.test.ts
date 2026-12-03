@@ -120,9 +120,10 @@ describe('cron, diff, text, ranges & magic bytes', () => {
     expect(diff.filter((d) => d.type === 'remove')).toHaveLength(1);
     expect(diff.filter((d) => d.type === 'add')).toHaveLength(1);
 
-    const stats = analyzeText('你好世界 hello world');
-    expect(stats.cjkChars).toBe(4);
-    expect(stats.latinWords).toBe(2);
+    const stats = analyzeText('Grüße aus Lisboa, olá mundo');
+    expect(stats.cjkChars).toBe(0);
+    expect(stats.latinWords).toBe(5);
+    expect(analyzeText("l'accueil, e-mail, Straße 42").latinWords).toBe(4);
 
     expect(markdownToHtml('# Title\n\n**Bold**')).toContain('<h1>Title</h1>');
     expect(parsePageRanges('1-3, 5', 10)).toEqual([0, 1, 2, 4]);

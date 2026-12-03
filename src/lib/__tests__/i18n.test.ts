@@ -54,7 +54,8 @@ describe('i18n', () => {
   });
 
   it('contains no CJK, Arabic or other non-Latin scripts in any locale text', () => {
-    const nonLatin = /[؀-ۿ฀-๿぀-ヿ㐀-䶿一-鿿가-힯]/;
+    // Arabic, Thai, Japanese kana, CJK ideographs, Korean Hangul
+    const nonLatin = /[\u0600-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/;
     const all = JSON.stringify([LOCALES, UI_STRINGS]);
     expect(all.match(nonLatin)).toBeNull();
     for (const src of toolSources()) expect(src.match(nonLatin)).toBeNull();
