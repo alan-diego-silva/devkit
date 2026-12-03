@@ -16,7 +16,7 @@ interface HashSet {
 export default function HashGeneratorTool() {
   const { pick } = useI18n();
   const [mode, setMode] = useState<'text' | 'file'>('text');
-  const [text, setText] = useState('Jellykit');
+  const [text, setText] = useState('DevKit');
   const [fileInfo, setFileInfo] = useState('');
   const [hashes, setHashes] = useState<HashSet>({ md5: '', sha1: '', sha256: '', sha384: '', sha512: '' });
   const [uppercase, setUppercase] = useState(false);

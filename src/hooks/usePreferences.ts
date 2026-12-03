@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_KEY = 'jellykit-theme';
-const FAV_KEY = 'jellykit-favorites';
-const RECENT_KEY = 'jellykit-recent';
+const THEME_KEY = 'devkit-theme';
+const FAV_KEY = 'devkit-favorites';
+const RECENT_KEY = 'devkit-recent';
 const MAX_RECENT = 12;
 
 function readStringArray(key: string): string[] {

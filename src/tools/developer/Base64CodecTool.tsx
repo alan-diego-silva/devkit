@@ -10,7 +10,7 @@ export default function Base64CodecTool() {
   const { t, pick } = useI18n();
   const [kind, setKind] = useState<CodecKind>('base64');
   const [direction, setDirection] = useState<'encode' | 'decode'>('encode');
-  const [input, setInput] = useState('Hello Jellykit! 你好，世界 🚀');
+  const [input, setInput] = useState('Hello DevKit! 你好，世界 🚀');
 
   const computed = useMemo(() => {
     try {

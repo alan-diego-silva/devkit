@@ -1,28 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { zhCN } from './locales/zh-CN';
 import { en } from './locales/en';
-import { ja } from './locales/ja';
-import { ko } from './locales/ko';
-import { vi } from './locales/vi';
-import { ar } from './locales/ar';
-import { es } from './locales/es';
-import { pt } from './locales/pt';
 import type { LocaleCode, LocaleMessages } from './types';
 
 export const LOCALES: Record<LocaleCode, LocaleMessages> = {
-  'zh-CN': zhCN,
   en,
-  ja,
-  ko,
-  vi,
-  ar,
-  es,
-  pt,
+  'zh-CN': zhCN,
 };
 
-export const SUPPORTED_LOCALES: LocaleCode[] = ['zh-CN', 'en', 'ja', 'ko', 'vi', 'ar', 'es', 'pt'];
+export const SUPPORTED_LOCALES: LocaleCode[] = ['en', 'zh-CN'];
 
-const STORAGE_KEY = 'jellykit-locale';
+const STORAGE_KEY = 'devkit-locale';
 
 function detectInitialLocale(): LocaleCode {
   try {
@@ -34,15 +22,8 @@ function detectInitialLocale(): LocaleCode {
   if (typeof navigator !== 'undefined') {
     const lang = navigator.language.toLowerCase();
     if (lang.startsWith('zh')) return 'zh-CN';
-    if (lang.startsWith('ja')) return 'ja';
-    if (lang.startsWith('ko')) return 'ko';
-    if (lang.startsWith('vi')) return 'vi';
-    if (lang.startsWith('ar')) return 'ar';
-    if (lang.startsWith('es')) return 'es';
-    if (lang.startsWith('pt')) return 'pt';
-    if (lang.startsWith('en')) return 'en';
   }
-  return 'zh-CN';
+  return 'en';
 }
 
 interface I18nContextValue {

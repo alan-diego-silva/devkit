@@ -1,13 +1,5 @@
 import { lazy } from 'react';
 import {
-  Image,
-  Crop,
-  FileImage,
-  FileCode2,
-  Files,
-  Scissors,
-  RotateCw,
-  Images,
   Braces,
   KeyRound,
   Regex,
@@ -21,101 +13,28 @@ import {
   AlignLeft,
   CaseSensitive,
   ListFilter,
-  FileText,
-  Palette,
-  Paintbrush,
-  Layers,
   ShieldCheck,
   Fingerprint,
   Lock,
-  Archive,
   FileSearch,
-  QrCode,
-  Ruler,
   FolderArchive,
-  Wrench,
   Code2,
   Database,
   Type,
-  Sparkles,
   FileSpreadsheet,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
 
 export const CATEGORIES: CategoryMeta[] = [
-  { id: 'images', colorVar: 'var(--blue)', icon: Image },
-  { id: 'pdf', colorVar: 'var(--coral)', icon: FileText },
   { id: 'developer', colorVar: 'var(--lavender)', icon: Code2 },
   { id: 'data', colorVar: 'var(--acid)', icon: Database },
   { id: 'text', colorVar: 'var(--yellow)', icon: Type },
-  { id: 'design', colorVar: 'var(--pink)', icon: Sparkles },
   { id: 'security', colorVar: 'var(--cyan)', icon: ShieldCheck },
   { id: 'files', colorVar: 'var(--mint)', icon: FolderArchive },
-  { id: 'utilities', colorVar: 'var(--orange)', icon: Wrench },
 ];
 
 export const TOOLS: ToolDefinition[] = [
-  // Images
-  {
-    id: 'image-converter',
-    category: 'images',
-    icon: Image,
-    featured: true,
-    keywords: ['png', 'jpg', 'jpeg', 'webp', 'compress', 'convert', '图片压缩', '格式转换'],
-    component: lazy(() => import('./images/ImageConverterTool')),
-  },
-  {
-    id: 'image-crop-resize',
-    category: 'images',
-    icon: Crop,
-    keywords: ['resize', 'crop', 'rotate', 'flip', 'aspect', '缩放', '裁剪', '旋转'],
-    component: lazy(() => import('./images/ImageCropResizeTool')),
-  },
-  {
-    id: 'image-base64',
-    category: 'images',
-    icon: FileImage,
-    keywords: ['base64', 'data url', 'css', 'img', '图片转base64'],
-    component: lazy(() => import('./images/ImageBase64Tool')),
-  },
-  {
-    id: 'svg-to-png',
-    category: 'images',
-    icon: FileCode2,
-    keywords: ['svg', 'png', 'rasterize', 'vector', '矢量转png'],
-    component: lazy(() => import('./images/SvgToPngTool')),
-  },
 
-  // PDF
-  {
-    id: 'pdf-merge',
-    category: 'pdf',
-    icon: Files,
-    featured: true,
-    keywords: ['pdf', 'merge', 'combine', 'join', '合并pdf'],
-    component: lazy(() => import('./pdf/PdfMergeTool')),
-  },
-  {
-    id: 'pdf-split',
-    category: 'pdf',
-    icon: Scissors,
-    keywords: ['pdf', 'split', 'extract', 'pages', '拆分', '提取页面'],
-    component: lazy(() => import('./pdf/PdfSplitTool')),
-  },
-  {
-    id: 'pdf-rotate',
-    category: 'pdf',
-    icon: RotateCw,
-    keywords: ['pdf', 'rotate', 'orientation', '旋转'],
-    component: lazy(() => import('./pdf/PdfRotateTool')),
-  },
-  {
-    id: 'images-to-pdf',
-    category: 'pdf',
-    icon: Images,
-    keywords: ['pdf', 'jpg', 'png', 'images to pdf', '图片转pdf'],
-    component: lazy(() => import('./pdf/ImagesToPdfTool')),
-  },
 
   // Developer
   {
@@ -224,29 +143,6 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./text/MarkdownPreviewTool')),
   },
 
-  // Design
-  {
-    id: 'color-converter',
-    category: 'design',
-    icon: Palette,
-    featured: true,
-    keywords: ['color', 'hex', 'rgb', 'hsl', 'hsv', 'wcag', 'contrast', '颜色', '对比度'],
-    component: lazy(() => import('./design/ColorConverterTool')),
-  },
-  {
-    id: 'gradient-generator',
-    category: 'design',
-    icon: Paintbrush,
-    keywords: ['gradient', 'css', 'linear', 'radial', 'conic', '渐变'],
-    component: lazy(() => import('./design/GradientGeneratorTool')),
-  },
-  {
-    id: 'box-shadow-studio',
-    category: 'design',
-    icon: Layers,
-    keywords: ['shadow', 'box-shadow', 'css', 'brutalist', '阴影'],
-    component: lazy(() => import('./design/BoxShadowTool')),
-  },
 
   // Security
   {
@@ -281,13 +177,6 @@ export const TOOLS: ToolDefinition[] = [
 
   // Files
   {
-    id: 'zip-studio',
-    category: 'files',
-    icon: Archive,
-    keywords: ['zip', 'archive', 'unzip', 'compress', 'extract', '压缩包', '解压'],
-    component: lazy(() => import('./files/ZipStudioTool')),
-  },
-  {
     id: 'file-inspector',
     category: 'files',
     icon: FileSearch,
@@ -295,22 +184,6 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./files/FileInspectorTool')),
   },
 
-  // Utilities
-  {
-    id: 'qr-generator',
-    category: 'utilities',
-    icon: QrCode,
-    featured: true,
-    keywords: ['qr', 'qrcode', 'wifi', 'barcode', 'svg', 'png', '二维码'],
-    component: lazy(() => import('./utilities/QrGeneratorTool')),
-  },
-  {
-    id: 'unit-converter',
-    category: 'utilities',
-    icon: Ruler,
-    keywords: ['unit', 'bytes', 'kb', 'mb', 'gb', 'px', 'rem', 'temperature', '单位换算'],
-    component: lazy(() => import('./utilities/UnitConverterTool')),
-  },
 ];
 
 export function getToolById(id: string): ToolDefinition | undefined {

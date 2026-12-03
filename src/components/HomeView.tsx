@@ -1,3 +1,4 @@
+import { UPSTREAM_URL } from '../brand';
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Search, Star, Trash2 } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../tools/registry';
@@ -295,12 +296,12 @@ export function HomeView({
         <span>{t.home.footerNote}</span>
         <span aria-hidden="true">·</span>
         <a
-          href="https://github.com/paipiange/jellykit-i18n"
+          href={UPSTREAM_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="font-mono font-bold text-[var(--ink)] underline decoration-2 underline-offset-2 hover:text-[var(--accent)]"
         >
-          GitHub: paipiange/jellykit-i18n
+          Built on paipiange/jellykit-i18n · inspired by jellykit.site
         </a>
       </footer>
     </div>

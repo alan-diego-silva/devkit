@@ -1,16 +1,7 @@
 import type { ComponentType, LazyExoticComponent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
-export type CategoryId =
-  | 'images'
-  | 'pdf'
-  | 'developer'
-  | 'data'
-  | 'text'
-  | 'design'
-  | 'security'
-  | 'files'
-  | 'utilities';
+export type CategoryId = 'developer' | 'data' | 'text' | 'security' | 'files';
 
 export interface CategoryMeta {
   id: CategoryId;

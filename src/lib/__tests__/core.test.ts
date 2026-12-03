@@ -11,7 +11,6 @@ import {
   yamlToJson,
 } from '../codecs';
 import { aesGcmDecrypt, aesGcmEncrypt, generatePassword, generateUlid, generateUuidV4, md5Text } from '../crypto';
-import { contrastRatio, hexToRgb, hslToRgb, rgbToHex, rgbToHsl } from '../color';
 import { getNextCronRuns, parseCronExpression } from '../cron';
 import { parsePageRanges } from '../format';
 import { detectFileSignature, formatHexDump } from '../magic-bytes';
@@ -21,7 +20,7 @@ import { CATEGORIES, TOOLS } from '../../tools/registry';
 
 describe('codecs', () => {
   it('roundtrips UTF-8 Base64 including CJK and emoji', () => {
-    const sample = 'Jellykit 汉化多语言 🚀';
+    const sample = 'DevKit 汉化多语言 🚀';
     expect(decodeBase64Utf8(encodeBase64Utf8(sample))).toBe(sample);
     expect(decodeBase64Utf8(encodeBase64Utf8(sample, true))).toBe(sample);
   });
@@ -45,19 +44,19 @@ describe('codecs', () => {
   });
 
   it('converts YAML <-> JSON cleanly', () => {
-    const yaml = 'app:\n  name: Jellykit\n  local: true\nlocales:\n  - zh-CN\n  - en';
+    const yaml = 'app:\n  name: DevKit\n  local: true\nlocales:\n  - zh-CN\n  - en';
     const obj = yamlToJson(yaml);
-    expect(obj).toEqual({ app: { name: 'Jellykit', local: true }, locales: ['zh-CN', 'en'] });
+    expect(obj).toEqual({ app: { name: 'DevKit', local: true }, locales: ['zh-CN', 'en'] });
     expect(yamlToJson(jsonToYaml(obj))).toEqual(obj);
   });
 
   it('parses BigInt across bases and converts identifier cases', () => {
     expect(parseBigIntBase('0xDEAD_BEEF', 16)).toBe(3735928559n);
     expect(parseBigIntBase('0b101010', 2)).toBe(42n);
-    const cases = convertCases('jellykit_multiLang-tool');
-    expect(cases.camelCase).toBe('jellykitMultiLangTool');
-    expect(cases.snake_case).toBe('jellykit_multi_lang_tool');
-    expect(cases['kebab-case']).toBe('jellykit-multi-lang-tool');
+    const cases = convertCases('devkit_multiLang-tool');
+    expect(cases.camelCase).toBe('devkitMultiLangTool');
+    expect(cases.snake_case).toBe('devkit_multi_lang_tool');
+    expect(cases['kebab-case']).toBe('devkit-multi-lang-tool');
   });
 });
 
@@ -90,20 +89,9 @@ describe('crypto & ids', () => {
   });
 });
 
-describe('color, cron, diff, text, ranges & magic bytes', () => {
-  it('syncs HEX <-> RGB <-> HSL and calculates WCAG contrast', () => {
-    expect(rgbToHex(hslToRgb(rgbToHsl(hexToRgb('#336699')!)))).toBe('#336699');
-    const rgb = hexToRgb('#4d6fff')!;
-    const back = hslToRgb(rgbToHsl(rgb));
-    expect(Math.abs(back.r - rgb.r)).toBeLessThanOrEqual(2);
-    expect(Math.abs(back.g - rgb.g)).toBeLessThanOrEqual(2);
-    expect(Math.abs(back.b - rgb.b)).toBeLessThanOrEqual(2);
-    expect(contrastRatio({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 })).toBe(21);
-  });
-
-  it('has complete translations across all 8 locales for every category and tool', () => {
-    expect(SUPPORTED_LOCALES).toEqual(['zh-CN', 'en', 'ja', 'ko', 'vi', 'ar', 'es', 'pt']);
-    expect(LOCALES.ar.meta.dir).toBe('rtl');
+describe('cron, diff, text, ranges & magic bytes', () => {
+  it('has complete translations in every locale for every category and tool', () => {
+    expect(SUPPORTED_LOCALES).toEqual(['en', 'zh-CN']);
     for (const code of SUPPORTED_LOCALES) {
       const pack = LOCALES[code];
       expect(pack.meta.label.length).toBeGreaterThan(0);

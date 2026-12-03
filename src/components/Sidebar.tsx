@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '../brand';
 import {
   Clock,
   Home,
@@ -11,12 +12,8 @@ import { CATEGORIES, TOOLS } from '../tools/registry';
 import { useI18n } from '../i18n';
 import type { CategoryId } from '../types/tool';
 
-export type ActiveRoute =
-  | { type: 'home' }
-  | { type: 'category'; category: CategoryId }
-  | { type: 'favorites' }
-  | { type: 'recent' }
-  | { type: 'tool'; toolId: string };
+export type { ActiveRoute } from '../lib/routes';
+import type { ActiveRoute } from '../lib/routes';
 
 interface SidebarProps {
   route: ActiveRoute;
@@ -74,7 +71,7 @@ export function Sidebar({
           <BrandMark size={26} />
           {(!collapsed || isMobile) && (
             <span className="truncate text-[17px] leading-none font-black tracking-[-0.04em] uppercase">
-              Jellykit
+              {BRAND_NAME}
             </span>
           )}
         </button>

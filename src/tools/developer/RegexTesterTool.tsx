@@ -13,7 +13,7 @@ export default function RegexTesterTool() {
   const [pattern, setPattern] = useState('([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})');
   const [flags, setFlags] = useState('g');
   const [testText, setTestText] = useState(
-    'Contact support@jellykit.site or dev@example.com for feedback.\nIP: 192.168.1.42  Color: #ffd84d',
+    'Contact support@devkit.test or dev@example.com for feedback.\nIP: 192.168.1.42  Color: #ffd84d',
   );
   const [replacement, setReplacement] = useState('$1 [at] $2');
 

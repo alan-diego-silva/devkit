@@ -3,7 +3,7 @@ import { Check, ChevronDown, Github, Languages, Menu, Moon, Search, Sun } from '
 import { LOCALES, SUPPORTED_LOCALES, useI18n } from '../i18n';
 import type { ThemeMode } from '../hooks/usePreferences';
 
-const GITHUB_REPO_URL = 'https://github.com/paipiange/jellykit-i18n';
+import { REPO_URL as GITHUB_REPO_URL } from '../brand';
 
 interface HeaderProps {
   title: string;

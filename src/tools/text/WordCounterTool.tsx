@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n';
 export default function WordCounterTool() {
   const { t, pick } = useI18n();
   const [text, setText] = useState(
-    'Jellykit 多语言离线工具箱：所有计算都在浏览器本地完成，支持中文与 English 无缝切换。',
+    'DevKit 开发与测试工具箱：所有计算都在浏览器本地完成，支持中文与 English 无缝切换。',
   );
 
   const stats = useMemo(() => analyzeText(text), [text]);

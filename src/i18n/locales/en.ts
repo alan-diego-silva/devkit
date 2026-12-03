@@ -7,9 +7,9 @@ export const en: LocaleMessages = {
     shortLabel: 'EN',
     htmlLang: 'en',
     dir: 'ltr',
-    appTitle: 'Jellykit · Free Offline Multilingual Toolkit',
-    appTagline: 'Browser-Only · No Upload · No Sign-up',
-    appDescription: 'Multilingual client-side toolkit for images, PDFs, developer utilities, data, text, design, security, and files. Everything runs locally in your browser.',
+    appTitle: 'DevKit · Developer & QA Toolkit',
+    appTagline: 'For developers & testers · Runs in your browser',
+    appDescription: 'Developer and QA tools for JSON, JWT, regex, diffs, cron, test data and more. Everything runs locally in your browser.',
   },
   nav: {
     home: 'All Tools',
@@ -29,10 +29,10 @@ export const en: LocaleMessages = {
     githubRepo: 'Open GitHub repository',
   },
   home: {
-    heroEyebrow: 'BROWSER-ONLY TOOLKIT · OPEN & MULTILINGUAL',
-    heroTitle: 'Essential browser tools, processed locally on your device.',
-    heroSubtitle: 'No sign-up, no server uploads, instant switching across 8 languages. Built for images, PDFs, code, data, text, crypto, and files.',
-    searchHint: 'Type a tool name, format, or keyword (e.g. PDF, JSON, resize, regex, QR, AES)…',
+    heroEyebrow: 'DEVELOPER & QA TOOLKIT · OPEN SOURCE',
+    heroTitle: 'The tools you reach for while building and testing.',
+    heroSubtitle: 'Format, decode, diff, validate and generate test data without pasting secrets into someone else\'s server. No sign-up, nothing uploaded.',
+    searchHint: 'Type a tool name, format, or keyword (e.g. JSON, JWT, regex, cron, diff, UUID)…',
     statsTools: 'Built-in Tools',
     statsCategories: 'Categories',
     statsPrivacy: 'Privacy',
@@ -95,57 +95,13 @@ export const en: LocaleMessages = {
     loadingTool: 'Loading tool module…',
   },
   categories: {
-    images: { name: 'Images', description: 'Convert, compress, resize, crop, Base64 & SVG export' },
-    pdf: { name: 'PDF', description: 'Client-side PDF merge, split, rotate & images-to-PDF' },
     developer: { name: 'Developer', description: 'JSON, JWT, Regex, codecs, Cron & timestamps' },
     data: { name: 'Data', description: 'CSV/JSON/YAML conversion, number bases & diff checker' },
     text: { name: 'Text', description: 'Word counter, case converter, line cleaner & Markdown' },
-    design: { name: 'Design', description: 'Color converter, WCAG contrast, CSS gradients & shadows' },
     security: { name: 'Security', description: 'Password generator, hashing, UUID/ULID & AES-GCM' },
     files: { name: 'Files', description: 'ZIP archiver/inspector & binary magic-bytes hex dump' },
-    utilities: { name: 'Utilities', description: 'QR code generator & storage/length/weight/CSS units' },
   },
   tools: {
-    'image-converter': {
-      title: 'Image Converter & Compressor',
-      summary: 'Convert PNG / JPEG / WebP with quality control',
-      description: 'Convert single or multiple images locally in your browser with custom quality, max dimensions, and live size reduction stats.',
-    },
-    'image-crop-resize': {
-      title: 'Image Resize & Aspect Crop',
-      summary: 'Resize, aspect-ratio crop, rotate & flip',
-      description: 'Center-crop to 1:1, 16:9, 4:3, or 9:16, resize by pixels, rotate 90°, or flip horizontally and vertically.',
-    },
-    'image-base64': {
-      title: 'Image ↔ Base64 Converter',
-      summary: 'Encode images to Data URL / CSS / HTML or decode back',
-      description: 'Drop any image to generate a Base64 Data URL, or paste Base64 text to preview and download the reconstructed image.',
-    },
-    'svg-to-png': {
-      title: 'SVG Preview & PNG Export',
-      summary: 'Render SVG markup live and export crisp PNG',
-      description: 'Paste or import SVG code, choose scale factor and transparent or solid background, then download a high-res PNG.',
-    },
-    'pdf-merge': {
-      title: 'PDF Merger',
-      summary: 'Combine multiple PDFs in any order locally',
-      description: 'Reorder and merge multiple PDF files directly in browser memory with page count previews and zero uploads.',
-    },
-    'pdf-split': {
-      title: 'PDF Split & Page Extractor',
-      summary: 'Extract selected pages using range syntax',
-      description: 'Load a local PDF and extract exact pages with expressions like 1-3, 5, 8-10 into a brand-new PDF.',
-    },
-    'pdf-rotate': {
-      title: 'PDF Page Rotator',
-      summary: 'Rotate all or specific PDF pages 90° / 180° / 270°',
-      description: 'Fix sideways scans or landscape pages across the whole document or a custom page selection.',
-    },
-    'images-to-pdf': {
-      title: 'Images to PDF',
-      summary: 'Pack multiple PNG / JPG images into one PDF',
-      description: 'Arrange images, pick Fit-to-Image or A4 layout with margins, and export a clean multi-page PDF.',
-    },
     'json-formatter': {
       title: 'JSON Formatter & Validator',
       summary: 'Beautify, minify, sort keys & inspect errors',
@@ -216,21 +172,6 @@ export const en: LocaleMessages = {
       summary: 'Split-pane Markdown editor with HTML export',
       description: 'Write Markdown with headings, tables, lists, blockquotes, and code blocks, preview live, and copy or download HTML.',
     },
-    'color-converter': {
-      title: 'Color Converter & WCAG Contrast',
-      summary: 'HEX / RGB / HSL / HSV sync & accessibility check',
-      description: 'Pick or type colors to sync formats, generate tonal shades, and verify foreground/background WCAG AA and AAA contrast.',
-    },
-    'gradient-generator': {
-      title: 'CSS Gradient Generator',
-      summary: 'Visual linear, radial & conic gradient builder',
-      description: 'Add and tune color stops, angles, and gradient modes with curated presets and one-click CSS output.',
-    },
-    'box-shadow-studio': {
-      title: 'CSS Box Shadow Studio',
-      summary: 'Tune soft elevation & neo-brutalist hard shadows',
-      description: 'Interactively adjust offset, blur, spread, opacity, and inset shadows, including neo-brutalist hard-edge presets.',
-    },
     'password-generator': {
       title: 'Strong Password Generator',
       summary: 'Web Crypto random passwords with entropy meter',
@@ -251,25 +192,10 @@ export const en: LocaleMessages = {
       summary: 'PBKDF2 key derivation with random salt & IV',
       description: 'Encrypt and decrypt sensitive text locally with browser Web Crypto AES-256-GCM into a portable Base64 payload.',
     },
-    'zip-studio': {
-      title: 'ZIP Archiver & Inspector',
-      summary: 'Inspect ZIP contents, extract files or create ZIPs',
-      description: 'Open local .zip archives to inspect compression ratios and extract individual files, or bundle local files into a new ZIP.',
-    },
     'file-inspector': {
       title: 'File Inspector & Hex Header',
       summary: 'MIME, size, SHA-256 & magic-bytes hex dump',
       description: 'Drop any file to detect common binary signatures (PNG, PDF, ZIP, PE, ELF, MP4, etc.) and inspect its first 512 bytes in hex.',
-    },
-    'qr-generator': {
-      title: 'QR Code Generator',
-      summary: 'Links, text & Wi-Fi QR codes as PNG or SVG',
-      description: 'Customize foreground/background colors, quiet zone, and error correction (L/M/Q/H), then export PNG or crisp vector SVG.',
-    },
-    'unit-converter': {
-      title: 'Unit Converter',
-      summary: 'Storage, length, weight, temperature & CSS units',
-      description: 'Type any number to view synchronized conversions across binary/decimal storage, metric/imperial, temperature, and CSS units.',
     },
   },
 };

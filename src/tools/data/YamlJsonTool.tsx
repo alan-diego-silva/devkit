@@ -5,7 +5,7 @@ import { jsonToYaml, yamlToJson } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
 
 const SAMPLE_YAML = `app:
-  name: Jellykit
+  name: DevKit
   version: 1.0
   localOnly: true
 languages:

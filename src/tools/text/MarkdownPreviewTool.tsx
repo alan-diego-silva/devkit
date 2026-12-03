@@ -4,7 +4,7 @@ import { markdownToHtml } from '../../lib/text-diff';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
 
-const SAMPLE_MD = `# Jellykit 多语言工具箱
+const SAMPLE_MD = `# DevKit 开发与测试工具箱
 
 这是一个**纯浏览器本地运行**的 Markdown 实时预览器，支持 \`inline code\` 与常用排版语法。
 

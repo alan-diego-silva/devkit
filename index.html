@@ -1,25 +1,19 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f0e8" />
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <title>Jellykit · 免费离线多语言工具箱</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>DevKit · Developer & QA tools that run in your browser</title>
     <meta
       name="description"
-      content="纯浏览器本地运行的多语言免费工具箱：PDF、图像、开发、数据、文本、设计、安全与文件工具。无需登录，零上传。"
+      content="Free developer and QA tools that run entirely in your browser: JSON, JWT, regex, diff, cron, test data and more. No sign-up, nothing uploaded."
     />
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WF4KWV5S"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
     <script>
       (function () {
         try {
-          var v = localStorage.getItem('jellykit-theme');
+          var v = localStorage.getItem('devkit-theme');
           var d = v === 'dark' || (v !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.dataset.theme = d ? 'dark' : 'light';
         } catch (e) {

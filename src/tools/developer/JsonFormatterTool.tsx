@@ -4,7 +4,7 @@ import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
 
 const SAMPLE = `{
-  "name": "Jellykit",
+  "name": "DevKit",
   "multilingual": true,
   "locales": ["zh-CN", "en"],
   "privacy": {

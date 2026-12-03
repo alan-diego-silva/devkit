@@ -7,9 +7,9 @@ export const zhCN: LocaleMessages = {
     shortLabel: '中文',
     htmlLang: 'zh-CN',
     dir: 'ltr',
-    appTitle: 'Jellykit · 免费离线多语言工具箱',
-    appTagline: '纯浏览器本地处理 · 零上传 · 免登录',
-    appDescription: '多语言浏览器端全能工具箱：覆盖图像、PDF、开发、数据、文本、设计、安全、文件与实用工具，所有计算均在本地完成。',
+    appTitle: 'DevKit · 开发与测试工具箱',
+    appTagline: '面向开发与测试 · 浏览器本地运行',
+    appDescription: '面向开发与测试的工具：JSON、JWT、正则、差异对比、Cron、测试数据等，全部在浏览器本地完成。',
   },
   nav: {
     home: '全部工具',
@@ -29,10 +29,10 @@ export const zhCN: LocaleMessages = {
     githubRepo: '打开 GitHub 开源仓库',
   },
   home: {
-    heroEyebrow: 'BROWSER-ONLY TOOLKIT · 开源可扩展多语言版',
-    heroTitle: '顺手好用的工具箱，全部在浏览器本地完成。',
-    heroSubtitle: '无需注册、不传服务器、支持 8 国语言一键切换。内置图像、PDF、开发调试、数据转换、加密哈希与文件处理工具。',
-    searchHint: '输入工具名、格式或功能，例如：PDF、JSON、压缩、正则、二维码、AES…',
+    heroEyebrow: '开发与测试工具箱 · 开源',
+    heroTitle: '开发和测试时最常用的工具。',
+    heroSubtitle: '格式化、解码、对比、校验与生成测试数据，无需把密钥粘贴到别人的服务器。免注册，零上传。',
+    searchHint: '输入工具名、格式或关键词，例如：JSON、JWT、正则、Cron、Diff、UUID…',
     statsTools: '内置工具',
     statsCategories: '核心分类',
     statsPrivacy: '数据隐私',
@@ -95,57 +95,13 @@ export const zhCN: LocaleMessages = {
     loadingTool: '正在加载工具模块…',
   },
   categories: {
-    images: { name: '图像工具', description: '格式转换、压缩、尺寸裁剪、Base64 与 SVG 导出' },
-    pdf: { name: 'PDF 工具', description: '浏览器端 PDF 合并、拆分提取、旋转与图片转 PDF' },
     developer: { name: '开发调试', description: 'JSON、JWT、正则表达式、编解码、Cron 与时间戳' },
     data: { name: '数据转换', description: 'CSV/JSON/YAML 互转、进制换算与文本差异对比' },
     text: { name: '文本处理', description: '字数统计、命名风格转换、行去重排序与 Markdown 预览' },
-    design: { name: '设计配色', description: '颜色转换与 WCAG 对比度检测、CSS 渐变与阴影调试' },
     security: { name: '安全加密', description: '强密码生成、哈希校验、UUID/ULID 与 AES-GCM 加解密' },
     files: { name: '文件工具', description: 'ZIP 打包解压浏览与文件魔数十六进制检查器' },
-    utilities: { name: '实用工具', description: '二维码生成与存储/长度/重量/温度/CSS 单位换算' },
   },
   tools: {
-    'image-converter': {
-      title: '图片格式转换与压缩',
-      summary: 'PNG / JPEG / WebP 互转与画质压缩',
-      description: '在浏览器内批量或单张转换图片格式，自定义质量与最大宽高，实时查看压缩率并下载。',
-    },
-    'image-crop-resize': {
-      title: '图片缩放与比例裁剪',
-      summary: '按像素或常用比例裁剪、旋转与翻转',
-      description: '支持 1:1、16:9、4:3、9:16 居中裁剪、自定义分辨率、90° 旋转及水平/垂直镜像导出。',
-    },
-    'image-base64': {
-      title: '图片 ↔ Base64 互转',
-      summary: '图片转 Data URL / CSS / HTML，或还原图片',
-      description: '拖入本地图片生成 Base64 Data URL，也可粘贴 Base64 字符串即时还原预览并下载为图片。',
-    },
-    'svg-to-png': {
-      title: 'SVG 预览与转 PNG',
-      summary: '实时渲染 SVG 代码并导出高清 PNG',
-      description: '粘贴或导入 SVG 源码，支持自定义导出倍率和透明/纯色背景，一键下载高分 PNG。',
-    },
-    'pdf-merge': {
-      title: 'PDF 合并',
-      summary: '将多个 PDF 按自定义顺序合并为一个文件',
-      description: '纯浏览器本地合并多个 PDF 文档，支持调整顺序与查看各文件页数，不上传任何文档。',
-    },
-    'pdf-split': {
-      title: 'PDF 拆分与页面提取',
-      summary: '按页码范围提取指定页面生成新 PDF',
-      description: '加载本地 PDF，输入类似 1-3, 5, 8-10 的页码表达式即可精确提取所需页面。',
-    },
-    'pdf-rotate': {
-      title: 'PDF 页面旋转',
-      summary: '批量将 PDF 页面顺时针旋转 90° / 180° / 270°',
-      description: '快速修正扫描件或横向 PDF 的方向，支持旋转全部页面或指定页码范围。',
-    },
-    'images-to-pdf': {
-      title: '图片转 PDF',
-      summary: '多张 PNG / JPG 图片一键排版合成 PDF',
-      description: '支持按原图尺寸或标准 A4 纸张自动适配，调整图片顺序与页边距后导出 PDF。',
-    },
     'json-formatter': {
       title: 'JSON 格式化与校验',
       summary: '美化、压缩、按键排序与语法错误定位',
@@ -216,21 +172,6 @@ export const zhCN: LocaleMessages = {
       summary: '双栏编辑 Markdown 并导出干净的 HTML',
       description: '支持标题、列表、表格、引用、代码块与链接语法的即时渲染，可一键复制或下载 HTML。',
     },
-    'color-converter': {
-      title: '颜色转换与对比度检测',
-      summary: 'HEX / RGB / HSL / HSV 互转与 WCAG 评级',
-      description: '自由取色或输入任意格式色值，自动生成明暗色阶并检测前景/背景的 WCAG AA/AAA 无障碍对比度。',
-    },
-    'gradient-generator': {
-      title: 'CSS 渐变生成器',
-      summary: '可视化编辑线性、径向与锥形渐变并复制代码',
-      description: '自由增删色标、调节角度与渐变类型，内置多组配色预设，即时生成标准 CSS 代码。',
-    },
-    'box-shadow-studio': {
-      title: 'CSS 阴影调试器',
-      summary: '实时微调柔和阴影与新粗野硬边阴影',
-      description: '直观调节 X/Y 偏移、模糊、扩散、透明度与内阴影，支持一键切换新粗野硬边阴影预设。',
-    },
     'password-generator': {
       title: '强密码生成器',
       summary: '基于 Web Crypto 安全随机数批量生成密码',
@@ -251,25 +192,10 @@ export const zhCN: LocaleMessages = {
       summary: 'PBKDF2 密钥派生 + 随机盐值与 IV 的安全文本加密',
       description: '使用浏览器原生 Web Crypto API 进行端到端本地加密，输出便携 Base64 密文包。',
     },
-    'zip-studio': {
-      title: 'ZIP 压缩与解压查看',
-      summary: '浏览 ZIP 内部文件、单独提取或打包本地文件',
-      description: '无需安装解压软件，在浏览器中直接检查 ZIP 目录结构与压缩率，或将多个文件打包为 ZIP。',
-    },
     'file-inspector': {
       title: '文件元信息与十六进制头查看',
       summary: '检测文件大小、MIME、SHA-256 与魔数 Hex Dump',
       description: '拖入任意二进制或文本文件，自动识别常见文件头魔数（PNG/PDF/ZIP/PE/ELF 等）并展示前 512 字节十六进制视图。',
-    },
-    'qr-generator': {
-      title: '二维码生成器',
-      summary: '支持链接、文本与 Wi-Fi 配网，导出 PNG / SVG',
-      description: '自定义前景色、背景色、边距与纠错等级（L/M/Q/H），支持直接下载高清 PNG 或矢量 SVG。',
-    },
-    'unit-converter': {
-      title: '常用单位换算器',
-      summary: '存储容量、长度、重量、温度与 CSS 像素换算',
-      description: '输入任意数值同步显示同类别所有单位换算结果，涵盖二进制/十进制存储单位与前端 px/rem/pt。',
     },
   },
 };

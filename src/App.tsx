@@ -1,42 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Sidebar, type ActiveRoute } from './components/Sidebar';
+import { BRAND_NAME } from './brand';
+import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { SearchModal } from './components/SearchModal';
 import { HomeView } from './components/HomeView';
 import { ToolShell } from './components/ToolShell';
 import { useTheme, useToolCollections } from './hooks/usePreferences';
 import { useI18n } from './i18n';
+import { type ActiveRoute, parseLegacyHash, parsePath, routeToPath } from './lib/routes';
 import { CATEGORIES, getToolById } from './tools/registry';
-import type { CategoryId } from './types/tool';
 
-function parseHashRoute(): ActiveRoute {
-  const hash = window.location.hash.replace(/^#\/?/, '');
-  if (!hash) return { type: 'home' };
-  const [segment, param] = hash.split('/');
-  if (segment === 'tool' && param && getToolById(param)) {
-    return { type: 'tool', toolId: param };
-  }
-  if (segment === 'category' && param && CATEGORIES.some((c) => c.id === param)) {
-    return { type: 'category', category: param as CategoryId };
-  }
-  if (segment === 'favorites') return { type: 'favorites' };
-  if (segment === 'recent') return { type: 'recent' };
-  return { type: 'home' };
-}
+const routeContext = {
+  isTool: (id: string) => Boolean(getToolById(id)),
+  isCategory: (id: string) => CATEGORIES.some((c) => c.id === id),
+};
 
-function serializeRoute(route: ActiveRoute): string {
-  switch (route.type) {
-    case 'home':
-      return '#/';
-    case 'category':
-      return `#/category/${route.category}`;
-    case 'favorites':
-      return '#/favorites';
-    case 'recent':
-      return '#/recent';
-    case 'tool':
-      return `#/tool/${route.toolId}`;
-  }
+function readLocation(): ActiveRoute {
+  const legacy = parseLegacyHash(window.location.hash);
+  if (legacy) window.history.replaceState(null, '', legacy);
+  return parsePath(window.location.pathname, routeContext);
 }
 
 export default function App() {
@@ -44,7 +26,7 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const { favorites, recent, toggleFavorite, recordRecent, clearRecent } = useToolCollections();
 
-  const [route, setRoute] = useState<ActiveRoute>(parseHashRoute);
+  const [route, setRoute] = useState<ActiveRoute>(readLocation);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -52,10 +34,11 @@ export default function App() {
   const navigate = useCallback(
     (next: ActiveRoute) => {
       setRoute(next);
-      const targetHash = serializeRoute(next);
-      if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
+      const path = routeToPath(next);
+      if (window.location.pathname !== path) {
+        window.history.pushState(null, '', path);
       }
+      document.getElementById('main')?.scrollTo(0, 0);
       if (next.type === 'tool') {
         recordRecent(next.toolId);
       }
@@ -64,13 +47,13 @@ export default function App() {
   );
 
   useEffect(() => {
-    const onHashChange = () => {
-      const next = parseHashRoute();
+    const onPopState = () => {
+      const next = readLocation();
       setRoute(next);
       if (next.type === 'tool') recordRecent(next.toolId);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, [recordRecent]);
 
   useEffect(() => {
@@ -100,7 +83,7 @@ export default function App() {
   useEffect(() => {
     document.title =
       route.type === 'tool' && currentTool
-        ? `${t.tools[currentTool.id]?.title ?? currentTool.id} · Jellykit`
+        ? `${t.tools[currentTool.id]?.title ?? currentTool.id} · ${BRAND_NAME}`
         : t.meta.appTitle;
   }, [route, currentTool, t]);
 

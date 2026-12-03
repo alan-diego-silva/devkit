@@ -5,7 +5,7 @@ import { useI18n } from '../../i18n';
 
 export default function CaseConverterTool() {
   const { pick } = useI18n();
-  const [input, setInput] = useState('jellykitMultilingual_browser-toolkit');
+  const [input, setInput] = useState('devkitMultilingual_browser-toolkit');
 
   const variants = useMemo(() => convertCases(input), [input]);
 
