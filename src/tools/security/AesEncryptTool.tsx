@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { aesGcmDecrypt, aesGcmEncrypt } from '../../lib/crypto';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 export default function AesEncryptTool() {
   const { t, tr } = useI18n();
-  const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
+  const [mode, setMode] = useToolState<'encrypt' | 'decrypt'>('mode', 'encrypt');
   const [passphrase, setPassphrase] = useState('');
-  const [input, setInput] = useState('');
+  const [input, setInput] = useToolState('input', '');
   const [output, setOutput] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);

@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { CopyButton } from '../../components/CopyButton';
 import { csvToJson, jsonToCsv } from '../../lib/codecs';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_CSV = `name,category,local_only
 Image Converter,images,true
@@ -12,10 +13,10 @@ JSON Formatter,developer,true`;
 
 export default function CsvJsonTool() {
   const { t, tr } = useI18n();
-  const [mode, setMode] = useState<'csv2json' | 'json2csv'>('csv2json');
-  const [delimiter, setDelimiter] = useState(',');
-  const [hasHeader, setHasHeader] = useState(true);
-  const [input, setInput] = useState(SAMPLE_CSV);
+  const [mode, setMode] = useToolState<'csv2json' | 'json2csv'>('mode', 'csv2json');
+  const [delimiter, setDelimiter] = useToolState('delimiter', ',');
+  const [hasHeader, setHasHeader] = useToolState('hasHeader', true);
+  const [input, setInput] = useToolState('input', SAMPLE_CSV);
 
   const result = useMemo(() => {
     if (!input.trim()) return { ok: true as const, output: '' };

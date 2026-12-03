@@ -9,7 +9,7 @@ export const fr: LocaleMessages = {
     dir: 'ltr',
     appTitle: 'DevKit · Boîte à outils dev & QA',
     appTagline: 'Pour développeurs et testeurs · Dans votre navigateur',
-    appDescription: 'Outils dev et QA pour JSON, JWT, regex, diff, cron, données de test et plus. Tout s’exécute localement dans votre navigateur.',
+    appDescription: 'Outils dev et QA pour JSON, JWT, regex, diff, cron, données de test et plus. Tout s\'exécute localement dans votre navigateur.',
   },
   nav: {
     home: 'Tous les outils',
@@ -31,8 +31,8 @@ export const fr: LocaleMessages = {
   home: {
     heroEyebrow: 'BOÎTE À OUTILS DEV & QA · OPEN SOURCE',
     heroTitle: 'Les outils dont vous avez besoin pour développer et tester.',
-    heroSubtitle: 'Formatez, décodez, comparez, validez et générez des données de test sans coller vos secrets sur le serveur d’un autre. Sans inscription, rien n’est envoyé.',
-    searchHint: 'Tapez un nom d’outil, un format ou un mot-clé (ex. JSON, JWT, regex, cron, diff, UUID)…',
+    heroSubtitle: 'Formatez, décodez, comparez, validez et générez des données de test sans coller vos secrets sur le serveur d\'un autre. Sans inscription, rien n\'est envoyé.',
+    searchHint: 'Tapez un nom d\'outil, un format ou un mot-clé (ex. JSON, JWT, regex, cron, diff, UUID)…',
     statsTools: 'Outils intégrés',
     statsCategories: 'Catégories',
     statsPrivacy: 'Confidentialité',
@@ -43,9 +43,9 @@ export const fr: LocaleMessages = {
     allCategoryFilter: 'Tous',
     emptySearchTitle: 'Aucun outil trouvé',
     emptySearchDesc: 'Essayez un autre mot-clé ou retirez le filtre de catégorie.',
-    emptyFavorites: 'Aucun favori. Cliquez sur l’étoile d’un outil pour l’épingler ici.',
+    emptyFavorites: 'Aucun favori. Cliquez sur l\'étoile d\'un outil pour l\'épingler ici.',
     emptyRecent: 'Aucun outil récent. Ouvrez un outil et il apparaîtra ici.',
-    clearRecent: 'Effacer l’historique',
+    clearRecent: 'Effacer l\'historique',
     toolCountSuffix: 'outils',
     footerNote: 'Vos fichiers et textes restent dans la mémoire du navigateur et ne sont jamais envoyés à un serveur externe.',
   },
@@ -77,7 +77,7 @@ export const fr: LocaleMessages = {
     processing: 'Traitement…',
     addFavorite: 'Ajouter aux favoris',
     removeFavorite: 'Retirer des favoris',
-    backHome: 'Retour à l’accueil',
+    backHome: 'Retour à l\'accueil',
     input: 'Entrée',
     output: 'Sortie',
     options: 'Options',
@@ -92,13 +92,13 @@ export const fr: LocaleMessages = {
     bytes: 'octets',
     characters: 'car.',
     lines: 'lignes',
-    loadingTool: 'Chargement de l’outil…',
+    loadingTool: 'Chargement de l\'outil…',
     share: 'Partager le lien',
     linkCopied: 'Lien copié',
     linkTooLong: 'Entrée trop volumineuse pour un lien',
     history: 'Historique',
-    emptyHistory: 'Rien pour l’instant. Vos saisies pour cet outil sont enregistrées ici, sur cet appareil uniquement.',
-    clearHistory: 'Effacer l’historique',
+    emptyHistory: 'Rien pour l\'instant. Vos saisies pour cet outil sont enregistrées ici, sur cet appareil uniquement.',
+    clearHistory: 'Effacer l\'historique',
     historyNote: 'Stocké uniquement dans ce navigateur. Les phrases secrètes ne sont jamais enregistrées.',
   },
   categories: {
@@ -116,7 +116,7 @@ export const fr: LocaleMessages = {
     },
     'jwt-decoder': {
       title: 'Décodeur JWT',
-      summary: 'Inspecter l’en-tête, le payload et l’expiration',
+      summary: 'Inspecter l\'en-tête, le payload et l\'expiration',
       description: 'Décodez des jetons JWT localement, inspectez les claims et affichez automatiquement les dates iat, exp et nbf.',
     },
     'regex-tester': {
@@ -130,7 +130,7 @@ export const fr: LocaleMessages = {
       description: 'Encodez et décodez du texte UTF-8 (accents et emoji compris) en Base64 standard, Base64 URL-safe, URL et entités HTML.',
     },
     'cron-parser': {
-      title: 'Analyseur d’expressions cron',
+      title: 'Analyseur d\'expressions cron',
       summary: 'Cron à 5 champs lisible et prochaines exécutions',
       description: 'Traduisez les expressions cron Unix à 5 champs en langage clair et affichez les 10 prochaines exécutions en heure locale.',
     },
@@ -156,8 +156,8 @@ export const fr: LocaleMessages = {
     },
     'diff-checker': {
       title: 'Comparateur de texte et de code',
-      summary: 'Diff ligne par ligne avec options d’ignorance',
-      description: 'Comparez deux extraits côte à côte ou en vue unifiée, avec les lignes ajoutées et supprimées surlignées et l’option d’ignorer espaces et casse.',
+      summary: 'Diff ligne par ligne avec options d\'ignorance',
+      description: 'Comparez deux extraits côte à côte ou en vue unifiée, avec les lignes ajoutées et supprimées surlignées et l\'option d\'ignorer espaces et casse.',
     },
     'word-counter': {
       title: 'Compteur de mots et fréquences',
@@ -181,7 +181,7 @@ export const fr: LocaleMessages = {
     },
     'password-generator': {
       title: 'Générateur de mots de passe forts',
-      summary: 'Mots de passe aléatoires Web Crypto avec jauge d’entropie',
+      summary: 'Mots de passe aléatoires Web Crypto avec jauge d\'entropie',
       description: 'Générez des mots de passe cryptographiquement sûrs : longueur, classes de caractères, filtre des caractères ambigus et génération par lots.',
     },
     'hash-generator': {
@@ -192,7 +192,7 @@ export const fr: LocaleMessages = {
     'uuid-generator': {
       title: 'Générateur UUID / ULID / NanoID',
       summary: 'UUID v4, ULID triables et NanoID en masse',
-      description: 'Générez jusqu’à 200 identifiants uniques à la fois, en majuscules, sans tirets, ou avec une longueur NanoID personnalisée.',
+      description: 'Générez jusqu\'à 200 identifiants uniques à la fois, en majuscules, sans tirets, ou avec une longueur NanoID personnalisée.',
     },
     'aes-encrypt': {
       title: 'Chiffrement AES-256-GCM',

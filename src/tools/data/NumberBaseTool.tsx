@@ -2,14 +2,21 @@ import { useState } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { parseBigIntBase } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 type Base = 2 | 8 | 10 | 16;
 
 export default function NumberBaseTool() {
   const { tr } = useI18n();
-  const [value, setValue] = useState<bigint | null>(BigInt(0xdeadbeef));
-  const [activeBase, setActiveBase] = useState<Base>(16);
-  const [rawInput, setRawInput] = useState('DEADBEEF');
+  const [activeBase, setActiveBase] = useToolState<Base>('activeBase', 16);
+  const [rawInput, setRawInput] = useToolState('rawInput', 'DEADBEEF');
+  const [value, setValue] = useState<bigint | null>(() => {
+    try {
+      return rawInput.trim() ? parseBigIntBase(rawInput, activeBase) : null;
+    } catch {
+      return null;
+    }
+  });
   const [error, setError] = useState('');
 
   const handleChange = (base: Base, text: string) => {

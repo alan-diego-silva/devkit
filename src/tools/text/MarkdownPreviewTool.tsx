@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { markdownToHtml } from '../../lib/text-diff';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_MD = `# DevKit
 
@@ -21,7 +22,7 @@ export const localOnly = true;
 
 export default function MarkdownPreviewTool() {
   const { t, tr } = useI18n();
-  const [md, setMd] = useState(SAMPLE_MD);
+  const [md, setMd] = useToolState('md', SAMPLE_MD);
   const html = useMemo(() => markdownToHtml(md), [md]);
 
   return (

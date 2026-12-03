@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const SAMPLE = `{
   "name": "DevKit",
@@ -27,9 +28,9 @@ function sortKeysDeep(val: unknown): unknown {
 
 export default function JsonFormatterTool() {
   const { t, tr } = useI18n();
-  const [input, setInput] = useState(SAMPLE);
-  const [indent, setIndent] = useState<'2' | '4' | 'tab'>('2');
-  const [sortKeys, setSortKeys] = useState(false);
+  const [input, setInput] = useToolState('input', SAMPLE);
+  const [indent, setIndent] = useToolState<'2' | '4' | 'tab'>('indent', '2');
+  const [sortKeys, setSortKeys] = useToolState('sortKeys', false);
 
   const parsed = useMemo(() => {
     if (!input.trim()) return { ok: true as const, value: null, formatted: '', minified: '' };
@@ -48,7 +49,7 @@ export default function JsonFormatterTool() {
     }
   }, [input, indent, sortKeys]);
 
-  const [mode, setMode] = useState<'pretty' | 'minify' | 'escape'>('pretty');
+  const [mode, setMode] = useToolState<'pretty' | 'minify' | 'escape'>('mode', 'pretty');
 
   const output = useMemo(() => {
     if (!parsed.ok) return '';

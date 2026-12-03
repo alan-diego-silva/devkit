@@ -3,16 +3,17 @@ import { RefreshCw } from 'lucide-react';
 import { CopyButton } from '../../components/CopyButton';
 import { generateNanoId, generateUlid, generateUuidV4 } from '../../lib/crypto';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 type IdKind = 'uuid' | 'ulid' | 'nanoid';
 
 export default function UuidGeneratorTool() {
   const { tr } = useI18n();
-  const [kind, setKind] = useState<IdKind>('uuid');
-  const [count, setCount] = useState(10);
-  const [uppercase, setUppercase] = useState(false);
-  const [noHyphens, setNoHyphens] = useState(false);
-  const [nanoLen, setNanoLen] = useState(21);
+  const [kind, setKind] = useToolState<IdKind>('kind', 'uuid');
+  const [count, setCount] = useToolState('count', 10);
+  const [uppercase, setUppercase] = useToolState('uppercase', false);
+  const [noHyphens, setNoHyphens] = useToolState('noHyphens', false);
+  const [nanoLen, setNanoLen] = useToolState('nanoLen', 21);
 
   const makeBatch = useCallback(
     (k: IdKind, n: number, up: boolean, strip: boolean, nLen: number) =>
@@ -25,7 +26,7 @@ export default function UuidGeneratorTool() {
     [],
   );
 
-  const [ids, setIds] = useState(() => makeBatch('uuid', 10, false, false, 21));
+  const [ids, setIds] = useState(() => makeBatch(kind, count, uppercase, noHyphens, nanoLen));
 
   const regen = (k = kind, n = count, up = uppercase, strip = noHyphens, nLen = nanoLen) => {
     setIds(makeBatch(k, n, up, strip, nLen));

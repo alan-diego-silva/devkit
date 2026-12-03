@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const PRESETS = [
   { label: 'Email', pattern: '[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}', flags: 'g' },
@@ -10,12 +11,12 @@ const PRESETS = [
 
 export default function RegexTesterTool() {
   const { tr } = useI18n();
-  const [pattern, setPattern] = useState('([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})');
-  const [flags, setFlags] = useState('g');
-  const [testText, setTestText] = useState(
+  const [pattern, setPattern] = useToolState('pattern', '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})');
+  const [flags, setFlags] = useToolState('flags', 'g');
+  const [testText, setTestText] = useToolState('testText', 
     'Contact support@devkit.test or dev@example.com for feedback.\nIP: 192.168.1.42  Color: #ffd84d',
   );
-  const [replacement, setReplacement] = useState('$1 [at] $2');
+  const [replacement, setReplacement] = useToolState('replacement', '$1 [at] $2');
 
   const toggleFlag = (f: string) => {
     setFlags((prev) => (prev.includes(f) ? prev.replace(f, '') : prev + f));

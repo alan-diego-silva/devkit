@@ -1,17 +1,18 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 export default function TextCleanerTool() {
   const { t, tr } = useI18n();
-  const [input, setInput] = useState('banana\napple\n  cherry  \napple\n\ndate\nbanana');
-  const [trimLines, setTrimLines] = useState(true);
-  const [removeEmpty, setRemoveEmpty] = useState(true);
-  const [dedupe, setDedupe] = useState(true);
-  const [caseInsensitive, setCaseInsensitive] = useState(false);
-  const [sortMode, setSortMode] = useState<'none' | 'asc' | 'desc' | 'len'>('asc');
-  const [prefix, setPrefix] = useState('');
-  const [suffix, setSuffix] = useState('');
+  const [input, setInput] = useToolState('input', 'banana\napple\n  cherry  \napple\n\ndate\nbanana');
+  const [trimLines, setTrimLines] = useToolState('trimLines', true);
+  const [removeEmpty, setRemoveEmpty] = useToolState('removeEmpty', true);
+  const [dedupe, setDedupe] = useToolState('dedupe', true);
+  const [caseInsensitive, setCaseInsensitive] = useToolState('caseInsensitive', false);
+  const [sortMode, setSortMode] = useToolState<'none' | 'asc' | 'desc' | 'len'>('sortMode', 'asc');
+  const [prefix, setPrefix] = useToolState('prefix', '');
+  const [suffix, setSuffix] = useToolState('suffix', '');
 
   const output = useMemo(() => {
     let lines = input.replace(/\r\n/g, '\n').split('\n');

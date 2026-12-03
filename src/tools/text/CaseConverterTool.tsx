@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { convertCases } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 export default function CaseConverterTool() {
   const { tr } = useI18n();
-  const [input, setInput] = useState('devkitMultilingual_browser-toolkit');
+  const [input, setInput] = useToolState('input', 'devkitMultilingual_browser-toolkit');
 
   const variants = useMemo(() => convertCases(input), [input]);
 

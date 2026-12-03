@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { computeLineDiff } from '../../lib/text-diff';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_OLD = `const config = {
   theme: "light",
@@ -19,10 +20,10 @@ const SAMPLE_NEW = `const config = {
 
 export default function DiffCheckerTool() {
   const { tr } = useI18n();
-  const [oldText, setOldText] = useState(SAMPLE_OLD);
-  const [newText, setNewText] = useState(SAMPLE_NEW);
-  const [ignoreWhitespace, setIgnoreWhitespace] = useState(false);
-  const [ignoreCase, setIgnoreCase] = useState(false);
+  const [oldText, setOldText] = useToolState('oldText', SAMPLE_OLD);
+  const [newText, setNewText] = useToolState('newText', SAMPLE_NEW);
+  const [ignoreWhitespace, setIgnoreWhitespace] = useToolState('ignoreWhitespace', false);
+  const [ignoreCase, setIgnoreCase] = useToolState('ignoreCase', false);
 
   const lines = useMemo(
     () => computeLineDiff(oldText, newText, { ignoreWhitespace, ignoreCase }),

@@ -1,14 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { decodeJwt } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_JWT =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzIwMjYiLCJuYW1lIjoiSmVsbHlraXQgRGV2Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzY0NjAwMDAwLCJleHAiOjE5MDAwMDAwMDB9.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk';
 
 export default function JwtDecoderTool() {
   const { t, tr } = useI18n();
-  const [token, setToken] = useState(SAMPLE_JWT);
+  const [token, setToken] = useToolState('token', SAMPLE_JWT);
 
   const decoded = useMemo(() => {
     if (!token.trim()) return null;

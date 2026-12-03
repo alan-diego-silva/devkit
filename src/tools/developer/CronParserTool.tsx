@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { describeCron, getNextCronRuns } from '../../lib/cron';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const PRESETS = [
   { expr: '*/5 * * * *', label: 'Every 5 min' },
@@ -12,7 +13,7 @@ const PRESETS = [
 
 export default function CronParserTool() {
   const { locale, t, tr } = useI18n();
-  const [expr, setExpr] = useState('0 9 * * 1-5');
+  const [expr, setExpr] = useToolState('expr', '0 9 * * 1-5');
 
   const analysis = useMemo(() => {
     try {

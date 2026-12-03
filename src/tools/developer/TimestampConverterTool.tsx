@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 export default function TimestampConverterTool() {
   const { t, tr } = useI18n();
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [tsInput, setTsInput] = useState(() => String(Math.floor(Date.now() / 1000)));
-  const [dateInput, setDateInput] = useState(() => new Date().toISOString().slice(0, 19));
+  const [tsInput, setTsInput] = useToolState('tsInput', () => String(Math.floor(Date.now() / 1000)));
+  const [dateInput, setDateInput] = useToolState('dateInput', () => new Date().toISOString().slice(0, 19));
 
   useEffect(() => {
     const id = setInterval(() => setNowMs(Date.now()), 1000);

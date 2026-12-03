@@ -3,10 +3,11 @@ import { RefreshCw } from 'lucide-react';
 import { CopyButton } from '../../components/CopyButton';
 import { generatePassword, type PasswordOptions } from '../../lib/crypto';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 export default function PasswordGeneratorTool() {
   const { tr } = useI18n();
-  const [opts, setOpts] = useState<PasswordOptions>({
+  const [opts, setOpts] = useToolState<PasswordOptions>('opts', {
     length: 20,
     uppercase: true,
     lowercase: true,
@@ -14,7 +15,7 @@ export default function PasswordGeneratorTool() {
     symbols: true,
     excludeAmbiguous: false,
   });
-  const [count, setCount] = useState(5);
+  const [count, setCount] = useToolState('count', 5);
   const [results, setResults] = useState(() =>
     Array.from({ length: 5 }, () => generatePassword({
       length: 20,

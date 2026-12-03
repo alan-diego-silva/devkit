@@ -112,6 +112,7 @@ export default function App() {
         <main id="main" className="flex-1 overflow-y-auto">
           {route.type === 'tool' && currentTool ? (
             <ToolShell
+              key={currentTool.id}
               tool={currentTool}
               isFavorite={favorites.includes(currentTool.id)}
               onToggleFavorite={() => toggleFavorite(currentTool.id)}

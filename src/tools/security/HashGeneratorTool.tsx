@@ -4,6 +4,7 @@ import { FileDropZone } from '../../components/FileDropZone';
 import { digestBytes, md5Bytes } from '../../lib/crypto';
 import { formatBytes } from '../../lib/format';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 interface HashSet {
   md5: string;
@@ -16,11 +17,11 @@ interface HashSet {
 export default function HashGeneratorTool() {
   const { tr } = useI18n();
   const [mode, setMode] = useState<'text' | 'file'>('text');
-  const [text, setText] = useState('DevKit');
+  const [text, setText] = useToolState('text', 'DevKit');
   const [fileInfo, setFileInfo] = useState('');
   const [hashes, setHashes] = useState<HashSet>({ md5: '', sha1: '', sha256: '', sha384: '', sha512: '' });
-  const [uppercase, setUppercase] = useState(false);
-  const [compareHash, setCompareHash] = useState('');
+  const [uppercase, setUppercase] = useToolState('uppercase', false);
+  const [compareHash, setCompareHash] = useToolState('compareHash', '');
 
   const computeAll = async (bytes: Uint8Array) => {
     const [sha1, sha256, sha384, sha512] = await Promise.all([

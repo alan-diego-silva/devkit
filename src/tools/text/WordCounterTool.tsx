@@ -1,11 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { analyzeText } from '../../lib/text-diff';
 import { formatBytes } from '../../lib/format';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 export default function WordCounterTool() {
   const { t, tr } = useI18n();
-  const [text, setText] = useState(
+  const [text, setText] = useToolState('text', 
     'DevKit is a toolkit for developers and testers. Everything runs locally in your browser, so nothing you paste here is uploaded.',
   );
 

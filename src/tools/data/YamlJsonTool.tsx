@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { CopyButton } from '../../components/CopyButton';
 import { jsonToYaml, yamlToJson } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_YAML = `app:
   name: DevKit
@@ -17,8 +18,8 @@ theme:
 
 export default function YamlJsonTool() {
   const { t } = useI18n();
-  const [mode, setMode] = useState<'yaml2json' | 'json2yaml'>('yaml2json');
-  const [input, setInput] = useState(SAMPLE_YAML);
+  const [mode, setMode] = useToolState<'yaml2json' | 'json2yaml'>('mode', 'yaml2json');
+  const [input, setInput] = useToolState('input', SAMPLE_YAML);
 
   const result = useMemo(() => {
     if (!input.trim()) return { ok: true as const, output: '' };

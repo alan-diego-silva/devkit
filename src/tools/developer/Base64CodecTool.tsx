@@ -1,16 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { CopyButton } from '../../components/CopyButton';
 import { decodeBase64Utf8, encodeBase64Utf8, escapeHtml, unescapeHtml } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
+import { useToolState } from '../../hooks/useToolState';
 
 type CodecKind = 'base64' | 'base64url' | 'url' | 'html';
 
 export default function Base64CodecTool() {
   const { t, tr } = useI18n();
-  const [kind, setKind] = useState<CodecKind>('base64');
-  const [direction, setDirection] = useState<'encode' | 'decode'>('encode');
-  const [input, setInput] = useState('Hello DevKit! Ça marche, Grüße, ¿qué tal? 🚀');
+  const [kind, setKind] = useToolState<CodecKind>('kind', 'base64');
+  const [direction, setDirection] = useToolState<'encode' | 'decode'>('direction', 'encode');
+  const [input, setInput] = useToolState('input', 'Hello DevKit! Ça marche, Grüße, ¿qué tal? 🚀');
 
   const computed = useMemo(() => {
     try {
