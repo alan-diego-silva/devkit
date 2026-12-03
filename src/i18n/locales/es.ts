@@ -191,6 +191,21 @@ export const es: LocaleMessages = {
       summary: 'Formatea archivos .feature y detecta errores comunes de BDD',
       description: 'Sangra y alinea escenarios y tablas Gherkin, y encuentra escenarios sin Entonces, nombres duplicados, columnas de Ejemplos sin usar y variables desconocidas. Palabras clave en inglés, portugués, español, francés y alemán.',
     },
+    'prompt-library': {
+      title: 'Biblioteca de prompts',
+      summary: 'Guarda prompts con {{variables}} y reutilízalos',
+      description: 'Guarda tus mejores prompts en un solo lugar con etiquetas y búsqueda, rellena las {{variables}} en un formulario y exporta o importa la biblioteca en JSON. Los prompts se quedan en este navegador.',
+    },
+    'ai-output-cleaner': {
+      title: 'Limpiador de respuestas de IA',
+      summary: 'Saca código, texto plano o JSON de las respuestas del chat',
+      description: 'Pega una respuesta de Claude, ChatGPT u otro asistente para extraer sus bloques de código, quitar el Markdown o sacar el JSON, con comillas tipográficas y caracteres invisibles limpios.',
+    },
+    'ai-json-repair': {
+      title: 'Reparador y validador de JSON de IA',
+      summary: 'Arregla el JSON roto de los modelos y compruébalo con un esquema',
+      description: 'Repara el JSON casi válido que devuelven los modelos (bloques de código, comentarios, comas finales, comillas simples, respuesta cortada), valídalo con un JSON Schema y obtén un mensaje listo para pedirle al modelo que corrija el resto.',
+    },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',
       summary: 'Separadores personalizados, campos entre comillas y vista de tabla',

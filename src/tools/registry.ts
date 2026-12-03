@@ -25,6 +25,9 @@ import {
   Sparkles,
   FlaskConical,
   MessageSquareText,
+  LibraryBig,
+  Eraser,
+  Wrench,
   FileCheck2,
   TriangleAlert,
   ListChecks,
@@ -129,6 +132,29 @@ export const TOOLS: ToolDefinition[] = [
     icon: Calculator,
     keywords: ['token', 'tokens', 'cost', 'price', 'llm', 'claude', 'gpt', 'budget'],
     component: lazy(() => import('./ai/TokenCounterTool')),
+  },
+
+  {
+    id: 'prompt-library',
+    category: 'ai',
+    icon: LibraryBig,
+    keywords: ['prompt', 'library', 'template', 'variables', 'saved prompts', 'llm', 'claude', 'chatgpt'],
+    component: lazy(() => import('./ai/PromptLibraryTool')),
+  },
+  {
+    id: 'ai-output-cleaner',
+    category: 'ai',
+    icon: Eraser,
+    keywords: ['ai', 'llm', 'markdown', 'code block', 'extract', 'clean', 'smart quotes', 'chatgpt', 'claude'],
+    component: lazy(() => import('./ai/AiOutputCleanerTool')),
+  },
+  {
+    id: 'ai-json-repair',
+    category: 'ai',
+    icon: Wrench,
+    featured: true,
+    keywords: ['json', 'repair', 'fix', 'ai', 'llm', 'structured output', 'schema', 'trailing comma'],
+    component: lazy(() => import('./ai/AiJsonValidatorTool')),
   },
 
   // QA & testing

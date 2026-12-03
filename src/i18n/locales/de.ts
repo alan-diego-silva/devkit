@@ -191,6 +191,21 @@ export const de: LocaleMessages = {
       summary: '.feature-Dateien formatieren und typische BDD-Fehler finden',
       description: 'Gherkin-Szenarien und Tabellen einrücken und ausrichten sowie Szenarien ohne Dann-Schritt, doppelte Namen, ungenutzte Beispiel-Spalten und unbekannte Platzhalter finden. Schlüsselwörter auf Englisch, Portugiesisch, Spanisch, Französisch und Deutsch.',
     },
+    'prompt-library': {
+      title: 'Prompt-Bibliothek',
+      summary: 'Prompts mit {{Variablen}} speichern und wiederverwenden',
+      description: 'Die besten Prompts an einem Ort mit Tags und Suche sammeln, {{Variablen}} in einem Formular ausfüllen und die Bibliothek als JSON exportieren oder importieren. Die Prompts bleiben in diesem Browser.',
+    },
+    'ai-output-cleaner': {
+      title: 'KI-Antwort-Bereiniger',
+      summary: 'Code, Klartext oder JSON aus Chat-Antworten holen',
+      description: 'Eine Antwort von Claude, ChatGPT oder einem anderen Assistenten einfügen, um Codeblöcke zu extrahieren, Markdown zu entfernen oder das JSON herauszuholen, mit bereinigten typografischen Anführungszeichen und unsichtbaren Zeichen.',
+    },
+    'ai-json-repair': {
+      title: 'KI-JSON-Reparatur und -Validator',
+      summary: 'Kaputtes JSON von Modellen reparieren und gegen ein Schema prüfen',
+      description: 'Das fast gültige JSON reparieren, das Modelle liefern (Codeblöcke, Kommentare, abschließende Kommas, einfache Anführungszeichen, abgeschnittene Ausgabe), gegen ein JSON Schema prüfen und eine fertige Nachricht erhalten, mit der das Modell den Rest korrigiert.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON-Konverter',
       summary: 'Eigene Trennzeichen, Felder in Anführungszeichen, Tabellenvorschau',
