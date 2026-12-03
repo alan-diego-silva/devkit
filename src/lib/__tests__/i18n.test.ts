@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { LOCALES, SUPPORTED_LOCALES, translate } from '../../i18n';
 import { UI_STRINGS } from '../../i18n/ui-strings';
 
-const TOOLS_DIR = path.resolve(__dirname, '../../tools');
+const TOOLS_DIR = path.resolve('src/tools');
 
 function toolSources(): string[] {
   const out: string[] = [];
