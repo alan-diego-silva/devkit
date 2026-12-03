@@ -4,7 +4,7 @@ import { convertCases } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
 
 export default function CaseConverterTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [input, setInput] = useState('devkitMultilingual_browser-toolkit');
 
   const variants = useMemo(() => convertCases(input), [input]);
@@ -12,7 +12,7 @@ export default function CaseConverterTool() {
   return (
     <div className="space-y-4">
       <div>
-        <label className="jk-label mb-1.5 block">{pick('输入变量名或英文短语', 'Identifier or Phrase')}</label>
+        <label className="jk-label mb-1.5 block">{tr('Identifier or Phrase')}</label>
         <input
           type="text"
           value={input}

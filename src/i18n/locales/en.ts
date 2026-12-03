@@ -21,7 +21,7 @@ export const en: LocaleMessages = {
     expandSidebar: 'Expand sidebar',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
-    searchPlaceholder: 'Search tools in any supported language…',
+    searchPlaceholder: 'Search tools…',
     searchShortcut: 'Ctrl K',
     localBadge: '100% Local · No Upload',
     toggleTheme: 'Toggle light/dark theme',
@@ -42,7 +42,7 @@ export const en: LocaleMessages = {
     favoritesTitle: 'Pinned Favorites',
     allCategoryFilter: 'All',
     emptySearchTitle: 'No matching tools found',
-    emptySearchDesc: 'Try another keyword in English or Chinese, or clear your category filter.',
+    emptySearchDesc: 'Try another keyword, or clear your category filter.',
     emptyFavorites: 'No favorites yet. Click the star icon on any tool to pin it here.',
     emptyRecent: 'No recent tools yet. Open any tool and it will appear here automatically.',
     clearRecent: 'Clear history',
@@ -93,13 +93,20 @@ export const en: LocaleMessages = {
     characters: 'chars',
     lines: 'lines',
     loadingTool: 'Loading tool module…',
+    share: 'Share link',
+    linkCopied: 'Link copied',
+    linkTooLong: 'Input is too large to fit in a link',
+    history: 'History',
+    emptyHistory: 'Nothing yet. Your inputs for this tool are saved here, on this device only.',
+    clearHistory: 'Clear history',
+    historyNote: 'Stored only in this browser. Passphrases are never saved.',
   },
   categories: {
     developer: { name: 'Developer', description: 'JSON, JWT, Regex, codecs, Cron & timestamps' },
     data: { name: 'Data', description: 'CSV/JSON/YAML conversion, number bases & diff checker' },
     text: { name: 'Text', description: 'Word counter, case converter, line cleaner & Markdown' },
     security: { name: 'Security', description: 'Password generator, hashing, UUID/ULID & AES-GCM' },
-    files: { name: 'Files', description: 'ZIP archiver/inspector & binary magic-bytes hex dump' },
+    files: { name: 'Files', description: 'File signatures, MIME detection & hex dump' },
   },
   tools: {
     'json-formatter': {
@@ -120,7 +127,7 @@ export const en: LocaleMessages = {
     'base64-codec': {
       title: 'Base64 / URL / HTML Codec',
       summary: 'UTF-8 safe Base64, URL & HTML entity encoding',
-      description: 'Encode and decode UTF-8 text (including CJK and emoji) across Standard Base64, URL-Safe Base64, URL, and HTML entities.',
+      description: 'Encode and decode UTF-8 text (including accents and emoji) across Standard Base64, URL-Safe Base64, URL, and HTML entities.',
     },
     'cron-parser': {
       title: 'Cron Expression Parser',
@@ -154,8 +161,8 @@ export const en: LocaleMessages = {
     },
     'word-counter': {
       title: 'Word & Frequency Counter',
-      summary: 'Count CJK chars, words, UTF-8 bytes & read time',
-      description: 'Analyze character counts, CJK ideographs, words, lines, paragraphs, UTF-8 byte length, reading time, and top terms.',
+      summary: 'Count words, characters, UTF-8 bytes & read time',
+      description: 'Analyze character counts, words, lines, paragraphs, UTF-8 byte length, reading time, and top terms.',
     },
     'case-converter': {
       title: 'Case Converter',

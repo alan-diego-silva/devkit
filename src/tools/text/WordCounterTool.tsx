@@ -4,24 +4,23 @@ import { formatBytes } from '../../lib/format';
 import { useI18n } from '../../i18n';
 
 export default function WordCounterTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [text, setText] = useState(
-    'DevKit 开发与测试工具箱：所有计算都在浏览器本地完成，支持中文与 English 无缝切换。',
+    'DevKit is a toolkit for developers and testers. Everything runs locally in your browser, so nothing you paste here is uploaded.',
   );
 
   const stats = useMemo(() => analyzeText(text), [text]);
 
   const cards = [
-    { label: pick('总字符数', 'Characters'), value: stats.chars },
-    { label: pick('不含空白字符', 'No Whitespace'), value: stats.charsNoSpaces },
-    { label: pick('中文汉字', 'CJK Chars'), value: stats.cjkChars },
-    { label: pick('英文词/数字', 'Words'), value: stats.latinWords },
-    { label: pick('行数', 'Lines'), value: stats.lines },
-    { label: pick('段落数', 'Paragraphs'), value: stats.paragraphs },
-    { label: pick('UTF-8 体积', 'UTF-8 Size'), value: formatBytes(stats.utf8Bytes) },
+    { label: tr('Characters'), value: stats.chars },
+    { label: tr('No Whitespace'), value: stats.charsNoSpaces },
+    { label: tr('Words'), value: stats.latinWords },
+    { label: tr('Lines'), value: stats.lines },
+    { label: tr('Paragraphs'), value: stats.paragraphs },
+    { label: tr('UTF-8 Size'), value: formatBytes(stats.utf8Bytes) },
     {
-      label: pick('预计阅读', 'Read Time'),
-      value: pick(`约 ${stats.readingMinutes} 分钟`, `~${stats.readingMinutes} min`),
+      label: tr('Read Time'),
+      value: tr('~{minutes} min', { minutes: stats.readingMinutes }),
     },
   ];
 
@@ -47,14 +46,14 @@ export default function WordCounterTool() {
           rows={9}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={pick('在此粘贴或输入任意文本…', 'Type or paste text here…')}
+          placeholder={tr('Type or paste text here…')}
           className="jk-textarea"
         />
       </div>
 
       {stats.topKeywords.length > 0 && (
         <div className="space-y-2">
-          <div className="jk-label">{pick('高频词 Top 10', 'Top Keywords')}</div>
+          <div className="jk-label">{tr('Top Keywords')}</div>
           <div className="flex flex-wrap gap-2">
             {stats.topKeywords.map((kw) => (
               <span key={kw.word} className="jk-badge">

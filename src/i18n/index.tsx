@@ -1,14 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { zhCN } from './locales/zh-CN';
 import { en } from './locales/en';
+import { fr } from './locales/fr';
+import { de } from './locales/de';
+import { es } from './locales/es';
+import { pt } from './locales/pt';
+import { UI_STRINGS } from './ui-strings';
 import type { LocaleCode, LocaleMessages } from './types';
 
-export const LOCALES: Record<LocaleCode, LocaleMessages> = {
-  en,
-  'zh-CN': zhCN,
-};
+export const LOCALES: Record<LocaleCode, LocaleMessages> = { en, fr, de, es, pt };
 
-export const SUPPORTED_LOCALES: LocaleCode[] = ['en', 'zh-CN'];
+export const SUPPORTED_LOCALES: LocaleCode[] = ['en', 'fr', 'de', 'es', 'pt'];
 
 const STORAGE_KEY = 'devkit-locale';
 
@@ -20,19 +21,27 @@ function detectInitialLocale(): LocaleCode {
     // Ignore storage access failures in private/restricted modes.
   }
   if (typeof navigator !== 'undefined') {
-    const lang = navigator.language.toLowerCase();
-    if (lang.startsWith('zh')) return 'zh-CN';
+    const lang = navigator.language.toLowerCase().slice(0, 2);
+    if (lang in LOCALES) return lang as LocaleCode;
   }
   return 'en';
+}
+
+export type TrVars = Record<string, string | number>;
+
+/** Translate an in-tool label. Falls back to the English key when no translation exists. */
+export function translate(locale: LocaleCode, text: string, vars?: TrVars): string {
+  const translated = locale === 'en' ? text : (UI_STRINGS[text]?.[locale] ?? text);
+  if (!vars) return translated;
+  return translated.replace(/\{(\w+)\}/g, (m, key: string) => (key in vars ? String(vars[key]) : m));
 }
 
 interface I18nContextValue {
   locale: LocaleCode;
   t: LocaleMessages;
   setLocale: (next: LocaleCode) => void;
-  toggleLocale: () => void;
-  /** Convenience helper for inline tool micro-labels (ZH for zh-CN, EN fallback for other locales) */
-  pick: (zhText: string, enText: string) => string;
+  /** Translate an in-tool label given in English, with optional `{name}` placeholders. */
+  tr: (text: string, vars?: TrVars) => string;
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -50,19 +59,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => {
-      const idx = SUPPORTED_LOCALES.indexOf(prev);
-      const next = SUPPORTED_LOCALES[(idx + 1) % SUPPORTED_LOCALES.length];
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore storage failures.
-      }
-      return next;
-    });
-  }, []);
-
   const t = LOCALES[locale];
 
   useEffect(() => {
@@ -70,15 +66,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = t.meta.dir;
   }, [t.meta.htmlLang, t.meta.dir]);
 
-  const pick = useCallback(
-    (zhText: string, enText: string) => (locale === 'zh-CN' ? zhText : enText),
-    [locale],
-  );
+  const tr = useCallback((text: string, vars?: TrVars) => translate(locale, text, vars), [locale]);
 
-  const value = useMemo(
-    () => ({ locale, t, setLocale, toggleLocale, pick }),
-    [locale, t, setLocale, toggleLocale, pick],
-  );
+  const value = useMemo(() => ({ locale, t, setLocale, tr }), [locale, t, setLocale, tr]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

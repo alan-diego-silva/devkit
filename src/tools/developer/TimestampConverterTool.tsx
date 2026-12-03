@@ -3,7 +3,7 @@ import { CopyButton } from '../../components/CopyButton';
 import { useI18n } from '../../i18n';
 
 export default function TimestampConverterTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [tsInput, setTsInput] = useState(() => String(Math.floor(Date.now() / 1000)));
   const [dateInput, setDateInput] = useState(() => new Date().toISOString().slice(0, 19));
@@ -31,19 +31,19 @@ export default function TimestampConverterTool() {
     <div className="space-y-5">
       <div className="jk-card-flat flex flex-wrap items-center justify-between gap-3 bg-[var(--paper-2)] p-4">
         <div>
-          <div className="jk-label">{pick('当前 Unix 时间戳', 'Current Unix Timestamp')}</div>
+          <div className="jk-label">{tr('Current Unix Timestamp')}</div>
           <div className="mt-1 font-mono text-2xl font-black">{Math.floor(nowMs / 1000)}</div>
           <div className="font-mono text-xs text-[var(--ink-3)]">{nowMs} ms</div>
         </div>
         <div className="flex gap-2">
-          <CopyButton text={String(Math.floor(nowMs / 1000))} label={pick('复制秒', 'Copy Sec')} />
-          <CopyButton text={String(nowMs)} label={pick('复制毫秒', 'Copy Ms')} />
+          <CopyButton text={String(Math.floor(nowMs / 1000))} label={tr('Copy Sec')} />
+          <CopyButton text={String(nowMs)} label={tr('Copy Ms')} />
         </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="jk-card-flat space-y-3 p-4">
-          <div className="jk-label">{pick('时间戳 → 日期时间', 'Timestamp → Date')}</div>
+          <div className="jk-label">{tr('Timestamp → Date')}</div>
           <input
             type="text"
             value={tsInput}
@@ -54,7 +54,7 @@ export default function TimestampConverterTool() {
           {parsedFromTs ? (
             <div className="space-y-1.5 font-mono text-xs">
               <div className="flex justify-between gap-2">
-                <span className="text-[var(--ink-3)]">{pick('本地时间', 'Local')}:</span>
+                <span className="text-[var(--ink-3)]">{tr('Local')}:</span>
                 <span className="font-bold">{parsedFromTs.toLocaleString(t.meta.htmlLang)}</span>
               </div>
               <div className="flex justify-between gap-2">
@@ -67,12 +67,12 @@ export default function TimestampConverterTool() {
               </div>
             </div>
           ) : (
-            <div className="text-xs text-[var(--danger)]">{pick('请输入有效数字时间戳', 'Enter a valid numeric timestamp')}</div>
+            <div className="text-xs text-[var(--danger)]">{tr('Enter a valid numeric timestamp')}</div>
           )}
         </div>
 
         <div className="jk-card-flat space-y-3 p-4">
-          <div className="jk-label">{pick('日期时间 → 时间戳', 'Date → Timestamp')}</div>
+          <div className="jk-label">{tr('Date → Timestamp')}</div>
           <input
             type="datetime-local"
             step="1"
@@ -83,11 +83,11 @@ export default function TimestampConverterTool() {
           {parsedFromDate && (
             <div className="space-y-1.5 font-mono text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[var(--ink-3)]">{pick('秒 (Seconds)', 'Seconds')}:</span>
+                <span className="text-[var(--ink-3)]">{tr('Seconds')}:</span>
                 <span className="font-bold">{Math.floor(parsedFromDate.getTime() / 1000)}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[var(--ink-3)]">{pick('毫秒 (Millis)', 'Milliseconds')}:</span>
+                <span className="text-[var(--ink-3)]">{tr('Milliseconds')}:</span>
                 <span className="font-bold">{parsedFromDate.getTime()}</span>
               </div>
               <div className="flex items-center justify-between">

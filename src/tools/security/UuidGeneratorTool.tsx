@@ -7,7 +7,7 @@ import { useI18n } from '../../i18n';
 type IdKind = 'uuid' | 'ulid' | 'nanoid';
 
 export default function UuidGeneratorTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [kind, setKind] = useState<IdKind>('uuid');
   const [count, setCount] = useState(10);
   const [uppercase, setUppercase] = useState(false);
@@ -56,7 +56,7 @@ export default function UuidGeneratorTool() {
 
         <div className="ml-auto flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-1.5 text-xs font-bold">
-            <span>{pick('数量', 'Count')}</span>
+            <span>{tr('Count')}</span>
             <input
               type="number"
               min={1}
@@ -73,7 +73,7 @@ export default function UuidGeneratorTool() {
 
           {kind === 'nanoid' && (
             <label className="flex items-center gap-1.5 text-xs font-bold">
-              <span>{pick('长度', 'Size')}</span>
+              <span>{tr('Size')}</span>
               <input
                 type="number"
                 min={6}
@@ -99,7 +99,7 @@ export default function UuidGeneratorTool() {
                   regen(kind, count, uppercase, e.target.checked);
                 }}
               />
-              <span>{pick('去除横杠', 'No hyphens')}</span>
+              <span>{tr('No hyphens')}</span>
             </label>
           )}
 
@@ -113,7 +113,7 @@ export default function UuidGeneratorTool() {
                   regen(kind, count, e.target.checked, noHyphens);
                 }}
               />
-              <span>{pick('大写', 'UPPER')}</span>
+              <span>{tr('UPPER')}</span>
             </label>
           )}
         </div>
@@ -122,9 +122,9 @@ export default function UuidGeneratorTool() {
       <div className="flex gap-2">
         <button type="button" onClick={() => regen()} className="jk-btn jk-btn-primary text-xs">
           <RefreshCw className="size-3.5" />
-          <span>{pick('批量生成', 'Generate')}</span>
+          <span>{tr('Generate')}</span>
         </button>
-        <CopyButton text={ids.join('\n')} label={pick('复制全部', 'Copy All')} className="text-xs" />
+        <CopyButton text={ids.join('\n')} label={tr('Copy All')} className="text-xs" />
       </div>
 
       <textarea rows={12} readOnly value={ids.join('\n')} className="jk-textarea" />

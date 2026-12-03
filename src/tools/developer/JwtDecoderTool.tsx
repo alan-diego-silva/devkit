@@ -7,7 +7,7 @@ const SAMPLE_JWT =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzIwMjYiLCJuYW1lIjoiSmVsbHlraXQgRGV2Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzY0NjAwMDAwLCJleHAiOjE5MDAwMDAwMDB9.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk';
 
 export default function JwtDecoderTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [token, setToken] = useState(SAMPLE_JWT);
 
   const decoded = useMemo(() => {
@@ -70,7 +70,7 @@ export default function JwtDecoderTool() {
                   <span>{c.local}</span>
                   {c.key === 'exp' && (
                     <span className={c.expired ? 'text-[var(--danger)]' : 'text-[var(--success)]'}>
-                      ({c.expired ? pick('已过期', 'Expired') : pick('有效期内', 'Active')})
+                      ({c.expired ? tr('Expired') : tr('Active')})
                     </span>
                   )}
                 </div>
@@ -107,7 +107,7 @@ export default function JwtDecoderTool() {
           </div>
 
           <div className="jk-card-flat bg-[var(--paper-2)] p-3 font-mono text-xs break-all">
-            <span className="jk-label mr-2">Signature:</span>
+            <span className="jk-label mr-2">{tr('Signature')}:</span>
             <span>{decoded.data.signature}</span>
           </div>
         </>

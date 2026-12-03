@@ -26,7 +26,7 @@ function sortKeysDeep(val: unknown): unknown {
 }
 
 export default function JsonFormatterTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [input, setInput] = useState(SAMPLE);
   const [indent, setIndent] = useState<'2' | '4' | 'tab'>('2');
   const [sortKeys, setSortKeys] = useState(false);
@@ -67,7 +67,7 @@ export default function JsonFormatterTool() {
           {t.common.minify}
         </button>
         <button type="button" onClick={() => setMode('escape')} className={`jk-btn text-xs ${mode === 'escape' ? 'jk-btn-primary' : ''}`}>
-          {pick('字符串转义', 'Escape String')}
+          {tr('Escape String')}
         </button>
 
         <select
@@ -75,14 +75,14 @@ export default function JsonFormatterTool() {
           onChange={(e) => setIndent(e.target.value as '2' | '4' | 'tab')}
           className="jk-select w-auto text-xs"
         >
-          <option value="2">2 {pick('空格', 'spaces')}</option>
-          <option value="4">4 {pick('空格', 'spaces')}</option>
+          <option value="2">2 {tr('spaces')}</option>
+          <option value="4">4 {tr('spaces')}</option>
           <option value="tab">Tab</option>
         </select>
 
         <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
           <input type="checkbox" checked={sortKeys} onChange={(e) => setSortKeys(e.target.checked)} />
-          <span>{pick('按 Key 排序', 'Sort Keys')}</span>
+          <span>{tr('Sort Keys')}</span>
         </label>
 
         <div className="ml-auto flex gap-2">

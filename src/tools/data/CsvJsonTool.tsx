@@ -11,7 +11,7 @@ PDF Merge,pdf,true
 JSON Formatter,developer,true`;
 
 export default function CsvJsonTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [mode, setMode] = useState<'csv2json' | 'json2csv'>('csv2json');
   const [delimiter, setDelimiter] = useState(',');
   const [hasHeader, setHasHeader] = useState(true);
@@ -61,15 +61,15 @@ export default function CsvJsonTool() {
         </button>
 
         <select value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="jk-select w-auto text-xs">
-          <option value=",">{pick('逗号 (,)', 'Comma (,)')}</option>
-          <option value=";">{pick('分号 (;)', 'Semicolon (;)')}</option>
-          <option value={'\t'}>{pick('制表符 (Tab)', 'Tab (\\t)')}</option>
+          <option value=",">{tr('Comma (,)')}</option>
+          <option value=";">{tr('Semicolon (;)')}</option>
+          <option value={'\t'}>{tr('Tab (\\t)')}</option>
         </select>
 
         {mode === 'csv2json' && (
           <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
             <input type="checkbox" checked={hasHeader} onChange={(e) => setHasHeader(e.target.checked)} />
-            <span>{pick('首行为表头', 'First row is header')}</span>
+            <span>{tr('First row is header')}</span>
           </label>
         )}
       </div>

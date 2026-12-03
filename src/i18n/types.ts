@@ -1,6 +1,6 @@
 import type { CategoryId } from '../types/tool';
 
-export type LocaleCode = 'en' | 'zh-CN';
+export type LocaleCode = 'en' | 'fr' | 'de' | 'es' | 'pt';
 
 export interface ToolLocaleText {
   title: string;
@@ -106,6 +106,13 @@ export interface LocaleMessages {
     characters: string;
     lines: string;
     loadingTool: string;
+    share: string;
+    linkCopied: string;
+    linkTooLong: string;
+    history: string;
+    emptyHistory: string;
+    clearHistory: string;
+    historyNote: string;
   };
   categories: Record<CategoryId, CategoryLocaleText>;
   tools: Record<string, ToolLocaleText>;

@@ -17,7 +17,7 @@ interface InspectedFile {
 }
 
 export default function FileInspectorTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [info, setInfo] = useState<InspectedFile | null>(null);
 
   const inspect = async (files: File[]) => {
@@ -42,30 +42,30 @@ export default function FileInspectorTool() {
     <div className="space-y-5">
       <FileDropZone
         onFiles={inspect}
-        hint={pick('拖入任意文件检查魔数类型、SHA-256 摘要与前 512 字节 Hex Dump', 'Drop any file to inspect magic signature, SHA-256, and first 512 bytes hex dump')}
+        hint={tr('Drop any file to inspect magic signature, SHA-256, and first 512 bytes hex dump')}
       />
 
       {info && (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <div className="jk-card-flat bg-[var(--paper-2)] p-3">
-              <div className="jk-label">{pick('文件名', 'File Name')}</div>
+              <div className="jk-label">{tr('File Name')}</div>
               <div className="mt-1 truncate text-sm font-bold">{info.name}</div>
             </div>
             <div className="jk-card-flat bg-[var(--paper-2)] p-3">
-              <div className="jk-label">{pick('大小', 'Size')}</div>
+              <div className="jk-label">{tr('Size')}</div>
               <div className="mt-1 font-mono text-sm font-bold">
                 {formatBytes(info.size)} ({info.size.toLocaleString()} B)
               </div>
             </div>
             <div className="jk-card-flat bg-[var(--paper-2)] p-3">
-              <div className="jk-label">{pick('魔数识别 (Magic Bytes)', 'Detected Signature')}</div>
+              <div className="jk-label">{tr('Detected Signature')}</div>
               <div className="mt-1 text-sm font-bold">
-                {info.detected ? info.detected.label : pick('纯文本或未知二进制', 'Plain text / Unknown binary')}
+                {info.detected ? info.detected.label : tr('Plain text / Unknown binary')}
               </div>
             </div>
             <div className="jk-card-flat bg-[var(--paper-2)] p-3">
-              <div className="jk-label">{pick('声明 MIME', 'Declared MIME')}</div>
+              <div className="jk-label">{tr('Declared MIME')}</div>
               <div className="mt-1 font-mono text-xs font-bold">{info.declaredMime}</div>
             </div>
             <div className="jk-card-flat bg-[var(--paper-2)] p-3 sm:col-span-2">
@@ -79,7 +79,7 @@ export default function FileInspectorTool() {
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="jk-label">{pick('文件头十六进制视图（前 512 字节）', 'Header Hex Dump (First 512 Bytes)')}</span>
+              <span className="jk-label">{tr('Header Hex Dump (First 512 Bytes)')}</span>
               <CopyButton text={info.hexDump} className="px-2.5 py-1 text-xs" />
             </div>
             <pre className="jk-card-flat overflow-x-auto bg-[var(--field)] p-3.5 font-mono text-xs leading-relaxed">

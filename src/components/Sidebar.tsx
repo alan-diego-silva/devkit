@@ -211,7 +211,7 @@ export function Sidebar({
   return (
     <>
       <aside
-        aria-label="Main navigation"
+        aria-label={t.nav.categories}
         className={`relative z-10 hidden h-full shrink-0 flex-col border-e-2 border-[var(--ink)] bg-[var(--paper-2)] transition-[width] duration-150 md:flex ${
           collapsed ? 'w-[68px]' : 'w-[var(--sidebar-width)]'
         }`}

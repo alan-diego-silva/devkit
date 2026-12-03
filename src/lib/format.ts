@@ -52,7 +52,7 @@ export function parsePageRanges(expr: string, totalPages: number): number[] {
   const trimmed = expr.trim();
   if (!trimmed) return [];
   const result = new Set<number>();
-  const tokens = trimmed.split(/[,，\s]+/).filter(Boolean);
+  const tokens = trimmed.split(/[,\s]+/).filter(Boolean);
   for (const token of tokens) {
     const rangeMatch = /^(\d+)\s*-\s*(\d+)$/.exec(token);
     if (rangeMatch) {

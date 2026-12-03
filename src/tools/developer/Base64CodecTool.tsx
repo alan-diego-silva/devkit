@@ -7,10 +7,10 @@ import { useI18n } from '../../i18n';
 type CodecKind = 'base64' | 'base64url' | 'url' | 'html';
 
 export default function Base64CodecTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [kind, setKind] = useState<CodecKind>('base64');
   const [direction, setDirection] = useState<'encode' | 'decode'>('encode');
-  const [input, setInput] = useState('Hello DevKit! 你好，世界 🚀');
+  const [input, setInput] = useState('Hello DevKit! Ça marche, Grüße, ¿qué tal? 🚀');
 
   const computed = useMemo(() => {
     try {
@@ -99,7 +99,7 @@ export default function Base64CodecTool() {
             <textarea rows={10} readOnly value={computed.out} className="jk-textarea" />
           ) : (
             <div className="rounded-md border-2 border-[var(--danger)] bg-[var(--danger-soft)] p-3 font-mono text-xs text-[var(--danger)]">
-              {pick('解码失败：', 'Decode failed: ')} {computed.error}
+              {tr('Decode failed: ')} {computed.error}
             </div>
           )}
         </div>

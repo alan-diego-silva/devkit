@@ -14,7 +14,7 @@ interface HashSet {
 }
 
 export default function HashGeneratorTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [mode, setMode] = useState<'text' | 'file'>('text');
   const [text, setText] = useState('DevKit');
   const [fileInfo, setFileInfo] = useState('');
@@ -60,18 +60,18 @@ export default function HashGeneratorTool() {
           onClick={() => setMode('text')}
           className={`jk-btn text-xs ${mode === 'text' ? 'jk-btn-primary' : ''}`}
         >
-          {pick('文本哈希', 'Text Input')}
+          {tr('Text Input')}
         </button>
         <button
           type="button"
           onClick={() => setMode('file')}
           className={`jk-btn text-xs ${mode === 'file' ? 'jk-btn-primary' : ''}`}
         >
-          {pick('文件校验', 'Local File')}
+          {tr('Local File')}
         </button>
         <label className="ml-auto inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
           <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} />
-          <span>{pick('大写十六进制', 'UPPERCASE')}</span>
+          <span>{tr('UPPERCASE')}</span>
         </label>
       </div>
 
@@ -105,12 +105,12 @@ export default function HashGeneratorTool() {
       </div>
 
       <div className="space-y-1.5 pt-2">
-        <label className="jk-label">{pick('哈希一致性比对（粘贴期望校验值）', 'Verify Against Expected Checksum')}</label>
+        <label className="jk-label">{tr('Verify Against Expected Checksum')}</label>
         <input
           type="text"
           value={compareHash}
           onChange={(e) => setCompareHash(e.target.value)}
-          placeholder={pick('粘贴 MD5 / SHA-256 等摘要自动比对…', 'Paste expected hash to verify…')}
+          placeholder={tr('Paste expected hash to verify…')}
           className="jk-input font-mono text-xs"
         />
         {normalizedCompare && (
@@ -120,8 +120,8 @@ export default function HashGeneratorTool() {
             }`}
           >
             {matchedAlgo
-              ? pick(`✓ 校验一致（匹配 ${matchedAlgo}）`, `✓ Match confirmed (${matchedAlgo})`)
-              : pick('✗ 与以上任意哈希值均不匹配', '✗ Does not match any computed digest')}
+              ? tr('✓ Match confirmed ({algo})', { algo: matchedAlgo })
+              : tr('✗ Does not match any computed digest')}
           </div>
         )}
       </div>

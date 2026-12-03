@@ -9,7 +9,7 @@ const SAMPLE_YAML = `app:
   version: 1.0
   localOnly: true
 languages:
-  - zh-CN
+  - fr
   - en
 theme:
   paper: "#f4f0e8"

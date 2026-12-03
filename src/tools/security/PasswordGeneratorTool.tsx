@@ -5,7 +5,7 @@ import { generatePassword, type PasswordOptions } from '../../lib/crypto';
 import { useI18n } from '../../i18n';
 
 export default function PasswordGeneratorTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [opts, setOpts] = useState<PasswordOptions>({
     length: 20,
     uppercase: true,
@@ -42,17 +42,17 @@ export default function PasswordGeneratorTool() {
   const entropy = results[0]?.entropyBits ?? 0;
   const strength =
     entropy >= 100
-      ? { label: pick('极强', 'Very Strong'), color: 'var(--success)' }
+      ? { label: tr('Very Strong'), color: 'var(--success)' }
       : entropy >= 65
-        ? { label: pick('强', 'Strong'), color: 'var(--blue)' }
-        : { label: pick('中等', 'Moderate'), color: 'var(--warning)' };
+        ? { label: tr('Strong'), color: 'var(--blue)' }
+        : { label: tr('Moderate'), color: 'var(--warning)' };
 
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="jk-label mb-1 block">
-            {pick('密码长度', 'Length')}: {opts.length}
+            {tr('Length')}: {opts.length}
           </label>
           <input
             type="range"
@@ -65,7 +65,7 @@ export default function PasswordGeneratorTool() {
         </div>
         <div>
           <label className="jk-label mb-1 block">
-            {pick('生成数量', 'Batch Count')}: {count}
+            {tr('Batch Count')}: {count}
           </label>
           <input
             type="range"
@@ -89,7 +89,7 @@ export default function PasswordGeneratorTool() {
             ['lowercase', 'a-z'],
             ['numbers', '0-9'],
             ['symbols', '!@#$%'],
-            ['excludeAmbiguous', pick('排除易混淆字符 (0O1lI)', 'Exclude ambiguous (0O1lI)')],
+            ['excludeAmbiguous', tr('Exclude ambiguous (0O1lI)')],
           ] as const
         ).map(([k, label]) => (
           <label key={k} className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
@@ -113,11 +113,11 @@ export default function PasswordGeneratorTool() {
         <div className="flex gap-2">
           <button type="button" onClick={() => regenerate()} className="jk-btn jk-btn-primary text-xs">
             <RefreshCw className="size-3.5" />
-            <span>{pick('重新生成', 'Regenerate')}</span>
+            <span>{tr('Regenerate')}</span>
           </button>
           <CopyButton
             text={results.map((r) => r.password).join('\n')}
-            label={pick('复制全部', 'Copy All')}
+            label={tr('Copy All')}
             className="text-xs"
           />
         </div>

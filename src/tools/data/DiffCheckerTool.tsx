@@ -11,14 +11,14 @@ const SAMPLE_OLD = `const config = {
 
 const SAMPLE_NEW = `const config = {
   theme: "dark",
-  lang: "zh-CN",
-  locales: ["zh-CN", "en"],
+  lang: "en",
+  locales: ["en", "fr", "de"],
   uploads: false,
   tools: 33
 };`;
 
 export default function DiffCheckerTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [oldText, setOldText] = useState(SAMPLE_OLD);
   const [newText, setNewText] = useState(SAMPLE_NEW);
   const [ignoreWhitespace, setIgnoreWhitespace] = useState(false);
@@ -41,11 +41,11 @@ export default function DiffCheckerTool() {
             checked={ignoreWhitespace}
             onChange={(e) => setIgnoreWhitespace(e.target.checked)}
           />
-          <span>{pick('忽略首尾与连续空白', 'Ignore whitespace')}</span>
+          <span>{tr('Ignore whitespace')}</span>
         </label>
         <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold">
           <input type="checkbox" checked={ignoreCase} onChange={(e) => setIgnoreCase(e.target.checked)} />
-          <span>{pick('忽略大小写', 'Ignore case')}</span>
+          <span>{tr('Ignore case')}</span>
         </label>
         <div className="ml-auto flex gap-2">
           <span className="jk-badge text-[var(--success)]">+{added}</span>
@@ -55,11 +55,11 @@ export default function DiffCheckerTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-1.5">
-          <label className="jk-label">{pick('原文本 (Original)', 'Original')}</label>
+          <label className="jk-label">{tr('Original')}</label>
           <textarea rows={8} value={oldText} onChange={(e) => setOldText(e.target.value)} className="jk-textarea" />
         </div>
         <div className="space-y-1.5">
-          <label className="jk-label">{pick('新文本 (Modified)', 'Modified')}</label>
+          <label className="jk-label">{tr('Modified')}</label>
           <textarea rows={8} value={newText} onChange={(e) => setNewText(e.target.value)} className="jk-textarea" />
         </div>
       </div>

@@ -19,8 +19,8 @@ import { LOCALES, SUPPORTED_LOCALES } from '../../i18n';
 import { CATEGORIES, TOOLS } from '../../tools/registry';
 
 describe('codecs', () => {
-  it('roundtrips UTF-8 Base64 including CJK and emoji', () => {
-    const sample = 'DevKit 汉化多语言 🚀';
+  it('roundtrips UTF-8 Base64 including accents and emoji', () => {
+    const sample = 'DevKit Ünïcödé çà 🚀';
     expect(decodeBase64Utf8(encodeBase64Utf8(sample))).toBe(sample);
     expect(decodeBase64Utf8(encodeBase64Utf8(sample, true))).toBe(sample);
   });
@@ -44,9 +44,9 @@ describe('codecs', () => {
   });
 
   it('converts YAML <-> JSON cleanly', () => {
-    const yaml = 'app:\n  name: DevKit\n  local: true\nlocales:\n  - zh-CN\n  - en';
+    const yaml = 'app:\n  name: DevKit\n  local: true\nlocales:\n  - fr\n  - en';
     const obj = yamlToJson(yaml);
-    expect(obj).toEqual({ app: { name: 'DevKit', local: true }, locales: ['zh-CN', 'en'] });
+    expect(obj).toEqual({ app: { name: 'DevKit', local: true }, locales: ['fr', 'en'] });
     expect(yamlToJson(jsonToYaml(obj))).toEqual(obj);
   });
 
@@ -67,9 +67,9 @@ describe('crypto & ids', () => {
   });
 
   it('encrypts and decrypts AES-256-GCM payloads', async () => {
-    const cipher = await aesGcmEncrypt('绝密文本 / Secret 123', 'strong-pass');
+    const cipher = await aesGcmEncrypt('Très secret / Secret 123', 'strong-pass');
     const plain = await aesGcmDecrypt(cipher, 'strong-pass');
-    expect(plain).toBe('绝密文本 / Secret 123');
+    expect(plain).toBe('Très secret / Secret 123');
     await expect(aesGcmDecrypt(cipher, 'wrong-pass')).rejects.toThrow();
   });
 
@@ -91,7 +91,7 @@ describe('crypto & ids', () => {
 
 describe('cron, diff, text, ranges & magic bytes', () => {
   it('has complete translations in every locale for every category and tool', () => {
-    expect(SUPPORTED_LOCALES).toEqual(['en', 'zh-CN']);
+    expect(SUPPORTED_LOCALES).toEqual(['en', 'fr', 'de', 'es', 'pt']);
     for (const code of SUPPORTED_LOCALES) {
       const pack = LOCALES[code];
       expect(pack.meta.label.length).toBeGreaterThan(0);

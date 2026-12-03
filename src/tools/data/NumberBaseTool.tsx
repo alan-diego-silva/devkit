@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n';
 type Base = 2 | 8 | 10 | 16;
 
 export default function NumberBaseTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [value, setValue] = useState<bigint | null>(BigInt(0xdeadbeef));
   const [activeBase, setActiveBase] = useState<Base>(16);
   const [rawInput, setRawInput] = useState('DEADBEEF');
@@ -37,10 +37,10 @@ export default function NumberBaseTool() {
   const bitLength = value !== null ? (value < 0n ? (-value).toString(2).length : value.toString(2).length) : 0;
 
   const bases: Array<{ base: Base; label: string; prefix: string }> = [
-    { base: 16, label: pick('十六进制 (HEX)', 'Hexadecimal (Base 16)'), prefix: '0x' },
-    { base: 10, label: pick('十进制 (DEC)', 'Decimal (Base 10)'), prefix: '' },
-    { base: 8, label: pick('八进制 (OCT)', 'Octal (Base 8)'), prefix: '0o' },
-    { base: 2, label: pick('二进制 (BIN)', 'Binary (Base 2)'), prefix: '0b' },
+    { base: 16, label: tr('Hexadecimal (Base 16)'), prefix: '0x' },
+    { base: 10, label: tr('Decimal (Base 10)'), prefix: '' },
+    { base: 8, label: tr('Octal (Base 8)'), prefix: '0o' },
+    { base: 2, label: tr('Binary (Base 2)'), prefix: '0b' },
   ];
 
   return (
@@ -74,10 +74,10 @@ export default function NumberBaseTool() {
       {value !== null && (
         <div className="flex flex-wrap gap-2 pt-2">
           <span className="jk-badge">
-            {pick('位宽', 'Bit Length')}: {bitLength} bit
+            {tr('Bit Length')}: {bitLength} bit
           </span>
           <span className="jk-badge">
-            {pick('字节数', 'Bytes')}: {Math.ceil(bitLength / 8)}
+            {tr('Bytes')}: {Math.ceil(bitLength / 8)}
           </span>
         </div>
       )}

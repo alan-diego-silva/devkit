@@ -2,14 +2,14 @@ import { useMemo, useState } from 'react';
 import { useI18n } from '../../i18n';
 
 const PRESETS = [
-  { labelZh: '邮箱', labelEn: 'Email', pattern: '[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}', flags: 'g' },
-  { labelZh: 'IPv4 地址', labelEn: 'IPv4', pattern: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', flags: 'g' },
-  { labelZh: 'URL 链接', labelEn: 'URL', pattern: 'https?:\\/\\/[^\\s]+', flags: 'g' },
-  { labelZh: '十六进制色值', labelEn: 'Hex Color', pattern: '#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\b', flags: 'g' },
+  { label: 'Email', pattern: '[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}', flags: 'g' },
+  { label: 'IPv4', pattern: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b', flags: 'g' },
+  { label: 'URL', pattern: 'https?:\\/\\/[^\\s]+', flags: 'g' },
+  { label: 'Hex Color', pattern: '#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\b', flags: 'g' },
 ];
 
 export default function RegexTesterTool() {
-  const { pick } = useI18n();
+  const { tr } = useI18n();
   const [pattern, setPattern] = useState('([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})');
   const [flags, setFlags] = useState('g');
   const [testText, setTestText] = useState(
@@ -48,7 +48,7 @@ export default function RegexTesterTool() {
       <div className="flex flex-wrap gap-2">
         {PRESETS.map((p) => (
           <button
-            key={p.labelEn}
+            key={p.label}
             type="button"
             onClick={() => {
               setPattern(p.pattern);
@@ -56,7 +56,7 @@ export default function RegexTesterTool() {
             }}
             className="jk-badge cursor-pointer hover:bg-[var(--yellow)] hover:text-[#111]"
           >
-            {pick(p.labelZh, p.labelEn)}
+            {tr(p.label)}
           </button>
         ))}
       </div>
@@ -95,7 +95,7 @@ export default function RegexTesterTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-1.5">
-          <label className="jk-label">{pick('测试文本', 'Test Text')}</label>
+          <label className="jk-label">{tr('Test Text')}</label>
           <textarea
             rows={7}
             value={testText}
@@ -105,7 +105,7 @@ export default function RegexTesterTool() {
         </div>
 
         <div className="space-y-1.5">
-          <label className="jk-label">{pick('替换模板与预览', 'Replace Template & Preview')}</label>
+          <label className="jk-label">{tr('Replace Template & Preview')}</label>
           <input
             type="text"
             value={replacement}
@@ -119,19 +119,19 @@ export default function RegexTesterTool() {
       {result.ok && (
         <div className="space-y-2">
           <div className="jk-label">
-            {pick(`匹配结果 (${result.matches.length})`, `Matches (${result.matches.length})`)}
+            {tr('Matches ({count})', { count: result.matches.length })}
           </div>
           {result.matches.length === 0 ? (
-            <div className="text-xs text-[var(--ink-3)]">{pick('暂无匹配项', 'No matches')}</div>
+            <div className="text-xs text-[var(--ink-3)]">{tr('No matches')}</div>
           ) : (
             <div className="overflow-x-auto rounded-lg border-2 border-[var(--ink)]">
               <table className="w-full text-left font-mono text-xs">
                 <thead className="border-b-2 border-[var(--ink)] bg-[var(--paper-2)]">
                   <tr>
                     <th className="px-3 py-2">#</th>
-                    <th className="px-3 py-2">{pick('位置', 'Index')}</th>
-                    <th className="px-3 py-2">{pick('匹配文本', 'Match')}</th>
-                    <th className="px-3 py-2">{pick('捕获组', 'Groups')}</th>
+                    <th className="px-3 py-2">{tr('Index')}</th>
+                    <th className="px-3 py-2">{tr('Match')}</th>
+                    <th className="px-3 py-2">{tr('Groups')}</th>
                   </tr>
                 </thead>
                 <tbody>

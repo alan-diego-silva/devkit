@@ -4,7 +4,7 @@ import { aesGcmDecrypt, aesGcmEncrypt } from '../../lib/crypto';
 import { useI18n } from '../../i18n';
 
 export default function AesEncryptTool() {
-  const { t, pick } = useI18n();
+  const { t, tr } = useI18n();
   const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
   const [passphrase, setPassphrase] = useState('');
   const [input, setInput] = useState('');
@@ -25,8 +25,8 @@ export default function AesEncryptTool() {
       setOutput('');
       setError(
         mode === 'encrypt'
-          ? pick('加密失败，请检查口令是否已填写', 'Encryption failed; check passphrase')
-          : pick('解密失败：口令错误或密文已损坏', 'Decryption failed: wrong passphrase or corrupted payload'),
+          ? tr('Encryption failed; check passphrase')
+          : tr('Decryption failed: wrong passphrase or corrupted payload'),
       );
     } finally {
       setBusy(false);
@@ -53,12 +53,12 @@ export default function AesEncryptTool() {
       </div>
 
       <div>
-        <label className="jk-label mb-1 block">{pick('加密口令 (Passphrase)', 'Passphrase')}</label>
+        <label className="jk-label mb-1 block">{tr('Passphrase')}</label>
         <input
           type="password"
           value={passphrase}
           onChange={(e) => setPassphrase(e.target.value)}
-          placeholder={pick('输入用于 PBKDF2-SHA256 派生的口令…', 'Enter passphrase for PBKDF2-SHA256 key derivation…')}
+          placeholder={tr('Enter passphrase for PBKDF2-SHA256 key derivation…')}
           className="jk-input"
         />
       </div>
@@ -66,7 +66,7 @@ export default function AesEncryptTool() {
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-1.5">
           <label className="jk-label">
-            {mode === 'encrypt' ? pick('明文', 'Plaintext') : pick('密文 (Base64)', 'Ciphertext (Base64)')}
+            {mode === 'encrypt' ? tr('Plaintext') : tr('Ciphertext (Base64)')}
           </label>
           <textarea rows={8} value={input} onChange={(e) => setInput(e.target.value)} className="jk-textarea" />
         </div>
