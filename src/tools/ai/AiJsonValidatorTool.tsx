@@ -44,7 +44,7 @@ const SAMPLE_SCHEMA = `{
 }`;
 
 export default function AiJsonValidatorTool() {
-  const { t, tr } = useI18n();
+  const { t, tr, trn } = useI18n();
   const [reply, setReply] = useToolState('reply', () => `${tr('Here is the extracted order:')}\n\n${SAMPLE_JSON}`);
   const [schemaText, setSchemaText] = useToolState('schema', SAMPLE_SCHEMA);
 
@@ -85,7 +85,7 @@ export default function AiJsonValidatorTool() {
               {repaired.error ? (
                 <span className="text-[var(--danger)]">✗ {tr('Could not repair the JSON')}</span>
               ) : repaired.fixes.length ? (
-                <span className="text-[var(--warning)]">{tr('Repaired: {count} fixes', { count: repaired.fixes.length })}</span>
+                <span className="text-[var(--warning)]">{trn('Repaired: {count} fix', 'Repaired: {count} fixes', repaired.fixes.length)}</span>
               ) : (
                 <span className="text-[var(--success)]">✓ {tr('Already valid JSON')}</span>
               )}
@@ -115,7 +115,7 @@ export default function AiJsonValidatorTool() {
             <p className="font-bold text-[var(--success)]">✓ {tr('Valid: the JSON matches the schema')}</p>
           ) : (
             <>
-              <p className="font-bold text-[var(--danger)]">✗ {tr('{count} problems found', { count: validation.errors.length })}</p>
+              <p className="font-bold text-[var(--danger)]">✗ {trn('{count} problem found', '{count} problems found', validation.errors.length)}</p>
               <ul className="space-y-1 font-mono text-xs">
                 {validation.errors.map((e, i) => (
                   <li key={i}>

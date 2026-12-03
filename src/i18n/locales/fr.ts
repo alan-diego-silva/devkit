@@ -206,6 +206,41 @@ export const fr: LocaleMessages = {
       summary: 'Corriger le JSON cassé des modèles et le vérifier avec un schéma',
       description: 'Réparez le JSON presque valide renvoyé par les modèles (blocs de code, commentaires, virgules finales, apostrophes, réponse coupée), validez-le avec un JSON Schema et obtenez un message prêt à envoyer pour que le modèle corrige le reste.',
     },
+    'url-parser': {
+      title: 'Analyseur d\'URL et éditeur de paramètres',
+      summary: 'Découper une URL et modifier ses paramètres',
+      description: 'Affichez le schéma, l\'hôte, le port, le chemin, le fragment et chaque paramètre décodé, puis modifiez, ajoutez ou supprimez des paramètres et récupérez une URL correctement encodée.',
+    },
+    'http-status': {
+      title: 'Codes de statut HTTP',
+      summary: 'Ce que signifie chaque code, en termes simples',
+      description: 'Référence des codes de statut HTTP avec recherche et une courte explication pour chacun, de 100 Continue à 505, filtrable par classe.',
+    },
+    'regex-from-examples': {
+      title: 'Regex à partir d\'exemples',
+      summary: 'Générer une expression régulière à partir de valeurs',
+      description: 'Collez des valeurs qui doivent correspondre (et éventuellement d\'autres qui ne doivent pas) pour obtenir une expression régulière, vérifiez-la sur chaque exemple et ouvrez-la dans le testeur de regex.',
+    },
+    'selector-tester': {
+      title: 'Testeur de sélecteurs CSS et XPath',
+      summary: 'Tester des sélecteurs sur du HTML et obtenir des locators Playwright',
+      description: 'Collez du HTML et essayez des sélecteurs CSS ou XPath pour voir ce qu\'ils trouvent, avec un locator Playwright suggéré pour chaque élément à partir des test ids, rôles et libellés.',
+    },
+    'sql-formatter': {
+      title: 'Formateur SQL',
+      summary: 'Formater ou minifier du SQL pour 10 dialectes',
+      description: 'Formatez du SQL pour PostgreSQL, MySQL, SQL Server, Oracle, SQLite, BigQuery et d\'autres, choisissez la casse des mots-clés et l\'indentation, ou minifiez-le sur une ligne.',
+    },
+    'xml-json': {
+      title: 'Convertisseur XML ↔ JSON',
+      summary: 'Convertir XML en JSON et inversement, attributs compris',
+      description: 'Convertissez des documents XML en JSON avec attributs et valeurs typées, ou générez du XML à partir de JSON, avec des messages d\'erreur qui indiquent la ligne.',
+    },
+    'json-diff': {
+      title: 'Comparateur JSON',
+      summary: 'Comparer deux JSON sans tenir compte de l\'ordre des clés',
+      description: 'Trouvez ce qui a été ajouté, supprimé ou modifié entre deux documents JSON, par chemin, sans tenir compte de l\'ordre des clés et éventuellement des tableaux. Pratique pour les réponses d\'API et les snapshots.',
+    },
     'csv-json-converter': {
       title: 'Convertisseur CSV ↔ JSON',
       summary: 'Séparateurs personnalisés, champs entre guillemets et aperçu',

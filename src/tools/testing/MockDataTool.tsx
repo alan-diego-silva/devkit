@@ -18,7 +18,7 @@ type Format = 'json' | 'csv' | 'sql';
 const MAX_ROWS = 10000;
 
 export default function MockDataTool() {
-  const { t, tr } = useI18n();
+  const { t, tr, trn } = useI18n();
   const [schema, setSchema] = useToolState('schema', SAMPLE_SCHEMA);
   const [count, setCount] = useToolState('count', 10);
   const [seed, setSeed] = useToolState('seed', 42);
@@ -115,7 +115,7 @@ export default function MockDataTool() {
         <div>
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <span className="jk-label">
-              {t.common.output} · {tr('{count} rows', { count: rows.length })}
+              {t.common.output} · {trn('{count} row', '{count} rows', rows.length)}
             </span>
             <div className="flex gap-2">
               <CopyButton text={output} className="px-2.5 py-1 text-xs" />

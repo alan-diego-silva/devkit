@@ -97,7 +97,7 @@ Beispiele:
 };
 
 export default function GherkinTool() {
-  const { t, tr, locale } = useI18n();
+  const { t, tr, locale, trn } = useI18n();
   const [source, setSource] = useToolState('source', () => SAMPLES[locale]);
 
   const lang = useMemo(() => detectLanguage(source), [source]);
@@ -133,8 +133,8 @@ export default function GherkinTool() {
         ) : (
           <>
             <p className="mb-2 font-bold">
-              {tr('{count} problems found', { count: issues.length })}
-              {errors > 0 && <span className="text-[var(--danger)]"> · {tr('{count} errors', { count: errors })}</span>}
+              {trn('{count} problem found', '{count} problems found', issues.length)}
+              {errors > 0 && <span className="text-[var(--danger)]"> · {trn('{count} error', '{count} errors', errors)}</span>}
             </p>
             <ul className="space-y-1 text-sm">
               {issues.map((issue, i) => (

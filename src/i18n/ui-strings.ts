@@ -5,6 +5,7 @@
  */
 import { AI_STRINGS } from './ui-strings-ai';
 import { QA_STRINGS } from './ui-strings-qa';
+import { UTIL_STRINGS } from './ui-strings-utils';
 
 export type TranslatedLocale = 'fr' | 'de' | 'es' | 'pt';
 type Row = Record<TranslatedLocale, string>;
@@ -12,6 +13,7 @@ type Row = Record<TranslatedLocale, string>;
 export const UI_STRINGS: Record<string, Row> = {
   ...QA_STRINGS,
   ...AI_STRINGS,
+  ...UTIL_STRINGS,
   '5-Field Cron Expression (min hour dom month dow)': {
     fr: 'Expression cron à 5 champs (min heure jour mois jour-sem.)',
     de: 'Cron-Ausdruck mit 5 Feldern (Min Std Tag Monat Wochentag)',

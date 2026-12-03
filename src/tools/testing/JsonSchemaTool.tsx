@@ -36,7 +36,7 @@ function parse(label: string, text: string): { value?: unknown; error?: string }
 }
 
 export default function JsonSchemaTool() {
-  const { t, tr } = useI18n();
+  const { t, tr, trn } = useI18n();
   const [mode, setMode] = useToolState<Mode>('mode', 'validate');
   const [schemaText, setSchemaText] = useToolState('schema', SAMPLE_SCHEMA);
   const [dataText, setDataText] = useToolState('data', SAMPLE_DATA);
@@ -99,7 +99,7 @@ export default function JsonSchemaTool() {
             ) : (
               <>
                 <p className="mb-2 font-bold text-[var(--danger)]">
-                  ✗ {tr('{count} problems found', { count: validation.result?.errors.length ?? 0 })}
+                  ✗ {trn('{count} problem found', '{count} problems found', validation.result?.errors.length ?? 0)}
                 </p>
                 <ul className="space-y-1 font-mono text-xs">
                   {validation.result?.errors.map((e, i) => (

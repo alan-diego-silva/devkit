@@ -33,7 +33,11 @@ function usedStrings(): string[] {
   const TR = /\btr\('((?:[^'\\]|\\.)*)'/g;
   const MSG = /\bmsg\('((?:[^'\\]|\\.)*)'/g;
   const LABEL = /\blabel: '((?:[^'\\]|\\.)*)'/g;
-  for (const src of toolSources()) for (const re of [TR, MSG, LABEL]) for (const m of src.matchAll(re)) found.add(unescape(m[1]));
+  const TRN = /\btrn\('((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'/g;
+  for (const src of toolSources()) {
+    for (const re of [TR, MSG, LABEL]) for (const m of src.matchAll(re)) found.add(unescape(m[1]));
+    for (const m of src.matchAll(TRN)) [m[1], m[2]].forEach((s) => found.add(unescape(s)));
+  }
   for (const src of sources(LIB_DIR)) for (const m of src.matchAll(MSG)) found.add(unescape(m[1]));
   return [...found];
 }

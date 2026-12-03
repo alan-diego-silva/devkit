@@ -206,6 +206,41 @@ export const en: LocaleMessages = {
       summary: 'Fix broken JSON from models and check it against a schema',
       description: 'Repair the almost-valid JSON that models return (code fences, comments, trailing commas, single quotes, cut-off output), validate it against a JSON Schema, and get a ready-made message asking the model to fix the rest.',
     },
+    'url-parser': {
+      title: 'URL Parser & Query Editor',
+      summary: 'Split a URL into parts and edit its parameters',
+      description: 'See the scheme, host, port, path, fragment and every query parameter decoded, then edit, add or remove parameters and get a correctly encoded URL back.',
+    },
+    'http-status': {
+      title: 'HTTP Status Codes',
+      summary: 'What every status code means, in plain words',
+      description: 'Searchable reference of HTTP status codes with a short explanation of each, from 100 Continue to 505, filterable by class.',
+    },
+    'regex-from-examples': {
+      title: 'Regex from Examples',
+      summary: 'Generate a regular expression from sample values',
+      description: 'Paste values that should match (and optionally ones that should not) to get a regular expression, check it against every example, and open it in the regex tester.',
+    },
+    'selector-tester': {
+      title: 'CSS & XPath Selector Tester',
+      summary: 'Test selectors on HTML and get Playwright locators',
+      description: 'Paste HTML and try CSS or XPath selectors to see what they match, with a suggested Playwright locator for each element based on test ids, roles and labels.',
+    },
+    'sql-formatter': {
+      title: 'SQL Formatter',
+      summary: 'Format or minify SQL for 10 database dialects',
+      description: 'Format SQL for PostgreSQL, MySQL, SQL Server, Oracle, SQLite, BigQuery and more, choose keyword case and indentation, or minify it to a single line.',
+    },
+    'xml-json': {
+      title: 'XML ↔ JSON Converter',
+      summary: 'Convert XML to JSON and back, attributes included',
+      description: 'Convert XML documents to JSON with attributes and typed values, or build XML from JSON, with clear error messages that point to the line.',
+    },
+    'json-diff': {
+      title: 'JSON Compare',
+      summary: 'Compare two JSON documents, ignoring key order',
+      description: 'Find what was added, removed or changed between two JSON documents by path, ignoring key order and optionally array order. Useful for API responses and snapshots.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON Converter',
       summary: 'Custom delimiters, quoted fields & table preview',

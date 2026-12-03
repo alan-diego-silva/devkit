@@ -1,0 +1,368 @@
+/** Translations for the converters and utilities (SQL, XML, JSON compare, URL, HTTP, selectors, regex). */
+import type { TranslatedLocale } from './ui-strings';
+
+type Row = Record<TranslatedLocale, string>;
+
+export const UTIL_STRINGS: Record<string, Row> = {
+  // ---------- Singular forms used by trn() ----------
+  'Repaired: {count} fix': { fr: 'Réparé : {count} correction', de: 'Repariert: {count} Korrektur', es: 'Reparado: {count} corrección', pt: 'Consertado: {count} correção' },
+  '{count} problem found': { fr: '{count} problème trouvé', de: '{count} Problem gefunden', es: '{count} problema encontrado', pt: '{count} problema encontrado' },
+  '{count} code block found': { fr: '{count} bloc de code trouvé', de: '{count} Codeblock gefunden', es: '{count} bloque de código encontrado', pt: '{count} bloco de código encontrado' },
+  '{count} example is not handled correctly': {
+    fr: '{count} exemple n\'est pas bien traité',
+    de: '{count} Beispiel wird nicht richtig behandelt',
+    es: '{count} ejemplo no se trata correctamente',
+    pt: '{count} exemplo não é tratado corretamente',
+  },
+  '{count} error': { fr: '{count} erreur', de: '{count} Fehler', es: '{count} error', pt: '{count} erro' },
+  '{count} row': { fr: '{count} ligne', de: '{count} Zeile', es: '{count} fila', pt: '{count} linha' },
+  '{count} element matches': { fr: '{count} élément correspond', de: '{count} Element passt', es: '{count} elemento coincide', pt: '{count} elemento encontrado' },
+
+  // ---------- JSON compare ----------
+  added: { fr: 'ajouté', de: 'hinzugefügt', es: 'añadido', pt: 'adicionado' },
+  removed: { fr: 'supprimé', de: 'entfernt', es: 'eliminado', pt: 'removido' },
+  changed: { fr: 'modifié', de: 'geändert', es: 'cambiado', pt: 'alterado' },
+  'Ignore array order': { fr: 'Ignorer l\'ordre des tableaux', de: 'Array-Reihenfolge ignorieren', es: 'Ignorar el orden de los arrays', pt: 'Ignorar a ordem dos arrays' },
+  'Equivalent JSON (key order ignored)': {
+    fr: 'JSON équivalents (ordre des clés ignoré)',
+    de: 'Gleichwertiges JSON (Schlüsselreihenfolge ignoriert)',
+    es: 'JSON equivalentes (orden de claves ignorado)',
+    pt: 'JSON equivalentes (ordem das chaves ignorada)',
+  },
+
+  // ---------- SQL ----------
+  Dialect: { fr: 'Dialecte', de: 'Dialekt', es: 'Dialecto', pt: 'Dialeto' },
+  lowercase: { fr: 'minuscules', de: 'kleinbuchstaben', es: 'minúsculas', pt: 'minúsculas' },
+  'Keep as typed': { fr: 'Garder tel quel', de: 'Wie eingegeben', es: 'Como está escrito', pt: 'Como foi digitado' },
+  Indent: { fr: 'Indentation', de: 'Einrückung', es: 'Sangría', pt: 'Indentação' },
+  'One line (minify)': { fr: 'Une ligne (minifier)', de: 'Eine Zeile (minifizieren)', es: 'Una línea (minificar)', pt: 'Uma linha (minificar)' },
+
+  // ---------- XML ↔ JSON ----------
+  'Keep attributes (as @_name)': { fr: 'Garder les attributs (en @_nom)', de: 'Attribute behalten (als @_name)', es: 'Mantener atributos (como @_nombre)', pt: 'Manter atributos (como @_nome)' },
+  'Convert numbers and booleans': { fr: 'Convertir nombres et booléens', de: 'Zahlen und Booleans umwandeln', es: 'Convertir números y booleanos', pt: 'Converter números e booleanos' },
+
+  // ---------- HTTP status ----------
+  Informational: { fr: 'Information', de: 'Information', es: 'Informativo', pt: 'Informativo' },
+  Success: { fr: 'Succès', de: 'Erfolg', es: 'Éxito', pt: 'Sucesso' },
+  Redirection: { fr: 'Redirection', de: 'Umleitung', es: 'Redirección', pt: 'Redirecionamento' },
+  'Client error': { fr: 'Erreur client', de: 'Client-Fehler', es: 'Error del cliente', pt: 'Erro do cliente' },
+  'Server error': { fr: 'Erreur serveur', de: 'Server-Fehler', es: 'Error del servidor', pt: 'Erro do servidor' },
+  'Search by code, name or meaning': { fr: 'Rechercher par code, nom ou signification', de: 'Nach Code, Name oder Bedeutung suchen', es: 'Buscar por código, nombre o significado', pt: 'Buscar por código, nome ou significado' },
+  Class: { fr: 'Classe', de: 'Klasse', es: 'Clase', pt: 'Classe' },
+  'No status code matches.': { fr: 'Aucun code ne correspond.', de: 'Kein Statuscode passt.', es: 'Ningún código coincide.', pt: 'Nenhum código encontrado.' },
+  'The server got the request headers; the client can send the body.': {
+    fr: 'Le serveur a reçu les en-têtes ; le client peut envoyer le corps.',
+    de: 'Der Server hat die Header erhalten; der Client kann den Body senden.',
+    es: 'El servidor recibió las cabeceras; el cliente puede enviar el cuerpo.',
+    pt: 'O servidor recebeu os cabeçalhos; o cliente pode enviar o corpo.',
+  },
+  'The server is switching protocols, for example to WebSocket.': {
+    fr: 'Le serveur change de protocole, par exemple vers WebSocket.',
+    de: 'Der Server wechselt das Protokoll, zum Beispiel zu WebSocket.',
+    es: 'El servidor cambia de protocolo, por ejemplo a WebSocket.',
+    pt: 'O servidor está trocando de protocolo, por exemplo para WebSocket.',
+  },
+  'Preload hints sent before the final response.': {
+    fr: 'Indications de préchargement envoyées avant la réponse finale.',
+    de: 'Preload-Hinweise vor der eigentlichen Antwort.',
+    es: 'Pistas de precarga enviadas antes de la respuesta final.',
+    pt: 'Dicas de pré-carregamento enviadas antes da resposta final.',
+  },
+  'The request succeeded.': { fr: 'La requête a réussi.', de: 'Die Anfrage war erfolgreich.', es: 'La petición tuvo éxito.', pt: 'A requisição deu certo.' },
+  'A new resource was created; the Location header usually points to it.': {
+    fr: 'Une nouvelle ressource a été créée ; l\'en-tête Location pointe généralement vers elle.',
+    de: 'Eine neue Ressource wurde angelegt; der Location-Header zeigt meist darauf.',
+    es: 'Se creó un recurso nuevo; la cabecera Location suele apuntar a él.',
+    pt: 'Um novo recurso foi criado; o cabeçalho Location costuma apontar para ele.',
+  },
+  'The request was accepted for processing, which has not finished yet.': {
+    fr: 'La requête a été acceptée, mais son traitement n\'est pas terminé.',
+    de: 'Die Anfrage wurde angenommen, die Verarbeitung ist noch nicht fertig.',
+    es: 'La petición se aceptó, pero su procesamiento aún no ha terminado.',
+    pt: 'A requisição foi aceita, mas o processamento ainda não terminou.',
+  },
+  'Success with no response body, common for DELETE and PUT.': {
+    fr: 'Succès sans corps de réponse, fréquent pour DELETE et PUT.',
+    de: 'Erfolg ohne Antwort-Body, üblich bei DELETE und PUT.',
+    es: 'Éxito sin cuerpo de respuesta, habitual en DELETE y PUT.',
+    pt: 'Sucesso sem corpo de resposta, comum em DELETE e PUT.',
+  },
+  'Only part of the resource was sent, as asked by a Range header.': {
+    fr: 'Seule une partie de la ressource a été envoyée, comme demandé par un en-tête Range.',
+    de: 'Nur ein Teil der Ressource wurde gesendet, wie per Range-Header verlangt.',
+    es: 'Solo se envió una parte del recurso, como pidió una cabecera Range.',
+    pt: 'Só parte do recurso foi enviada, como pedido por um cabeçalho Range.',
+  },
+  'The resource has a new permanent URL. Clients may change POST to GET.': {
+    fr: 'La ressource a une nouvelle URL permanente. Les clients peuvent transformer POST en GET.',
+    de: 'Die Ressource hat eine neue dauerhafte URL. Clients dürfen POST zu GET ändern.',
+    es: 'El recurso tiene una nueva URL permanente. Los clientes pueden cambiar POST por GET.',
+    pt: 'O recurso tem uma nova URL permanente. Os clientes podem trocar POST por GET.',
+  },
+  'Temporary redirect. Clients may change POST to GET.': {
+    fr: 'Redirection temporaire. Les clients peuvent transformer POST en GET.',
+    de: 'Vorübergehende Umleitung. Clients dürfen POST zu GET ändern.',
+    es: 'Redirección temporal. Los clientes pueden cambiar POST por GET.',
+    pt: 'Redirecionamento temporário. Os clientes podem trocar POST por GET.',
+  },
+  'Go to another URL with GET, typically after a form POST.': {
+    fr: 'Aller vers une autre URL en GET, typiquement après l\'envoi d\'un formulaire en POST.',
+    de: 'Mit GET zu einer anderen URL gehen, typischerweise nach einem Formular-POST.',
+    es: 'Ir a otra URL con GET, normalmente tras enviar un formulario con POST.',
+    pt: 'Ir para outra URL com GET, normalmente depois do POST de um formulário.',
+  },
+  'The cached copy is still valid; no body is sent.': {
+    fr: 'La copie en cache est toujours valable ; aucun corps n\'est envoyé.',
+    de: 'Die Kopie im Cache ist noch gültig; es wird kein Body gesendet.',
+    es: 'La copia en caché sigue siendo válida; no se envía cuerpo.',
+    pt: 'A cópia em cache ainda vale; nenhum corpo é enviado.',
+  },
+  'Temporary redirect that keeps the method and body.': {
+    fr: 'Redirection temporaire qui conserve la méthode et le corps.',
+    de: 'Vorübergehende Umleitung, die Methode und Body beibehält.',
+    es: 'Redirección temporal que mantiene el método y el cuerpo.',
+    pt: 'Redirecionamento temporário que mantém o método e o corpo.',
+  },
+  'Permanent redirect that keeps the method and body.': {
+    fr: 'Redirection permanente qui conserve la méthode et le corps.',
+    de: 'Dauerhafte Umleitung, die Methode und Body beibehält.',
+    es: 'Redirección permanente que mantiene el método y el cuerpo.',
+    pt: 'Redirecionamento permanente que mantém o método e o corpo.',
+  },
+  'The request is malformed: invalid syntax, JSON or parameters.': {
+    fr: 'La requête est mal formée : syntaxe, JSON ou paramètres invalides.',
+    de: 'Die Anfrage ist fehlerhaft: ungültige Syntax, JSON oder Parameter.',
+    es: 'La petición está mal formada: sintaxis, JSON o parámetros no válidos.',
+    pt: 'A requisição está malformada: sintaxe, JSON ou parâmetros inválidos.',
+  },
+  'Authentication is missing or invalid. Log in or send valid credentials.': {
+    fr: 'Authentification absente ou invalide. Connectez-vous ou envoyez des identifiants valides.',
+    de: 'Authentifizierung fehlt oder ist ungültig. Anmelden oder gültige Zugangsdaten senden.',
+    es: 'Falta la autenticación o no es válida. Inicia sesión o envía credenciales válidas.',
+    pt: 'A autenticação está faltando ou é inválida. Faça login ou envie credenciais válidas.',
+  },
+  'The server knows who you are, but you are not allowed to do this.': {
+    fr: 'Le serveur sait qui vous êtes, mais vous n\'avez pas le droit de faire ceci.',
+    de: 'Der Server weiß, wer du bist, aber du darfst das nicht.',
+    es: 'El servidor sabe quién eres, pero no tienes permiso para hacer esto.',
+    pt: 'O servidor sabe quem você é, mas você não tem permissão para isso.',
+  },
+  'No resource exists at this URL, or it is hidden from you.': {
+    fr: 'Aucune ressource n\'existe à cette URL, ou elle vous est cachée.',
+    de: 'Unter dieser URL gibt es keine Ressource, oder sie ist für dich verborgen.',
+    es: 'No existe ningún recurso en esta URL, o está oculto para ti.',
+    pt: 'Não existe recurso nesta URL, ou ele está escondido de você.',
+  },
+  'The URL exists but does not support this HTTP method.': {
+    fr: 'L\'URL existe mais n\'accepte pas cette méthode HTTP.',
+    de: 'Die URL existiert, unterstützt aber diese HTTP-Methode nicht.',
+    es: 'La URL existe pero no admite este método HTTP.',
+    pt: 'A URL existe, mas não aceita este método HTTP.',
+  },
+  'The server cannot produce a format listed in the Accept header.': {
+    fr: 'Le serveur ne peut produire aucun format de l\'en-tête Accept.',
+    de: 'Der Server kann kein Format aus dem Accept-Header liefern.',
+    es: 'El servidor no puede producir ningún formato de la cabecera Accept.',
+    pt: 'O servidor não consegue gerar nenhum formato do cabeçalho Accept.',
+  },
+  'The client took too long to send the request.': {
+    fr: 'Le client a mis trop de temps à envoyer la requête.',
+    de: 'Der Client hat zu lange zum Senden der Anfrage gebraucht.',
+    es: 'El cliente tardó demasiado en enviar la petición.',
+    pt: 'O cliente demorou demais para enviar a requisição.',
+  },
+  'The request conflicts with the current state, such as a duplicate or an edit conflict.': {
+    fr: 'La requête entre en conflit avec l\'état actuel, comme un doublon ou un conflit de modification.',
+    de: 'Die Anfrage steht im Konflikt mit dem aktuellen Zustand, etwa ein Duplikat oder ein Bearbeitungskonflikt.',
+    es: 'La petición choca con el estado actual, como un duplicado o un conflicto de edición.',
+    pt: 'A requisição conflita com o estado atual, como um duplicado ou um conflito de edição.',
+  },
+  'The resource was removed on purpose and will not come back.': {
+    fr: 'La ressource a été supprimée volontairement et ne reviendra pas.',
+    de: 'Die Ressource wurde absichtlich entfernt und kommt nicht zurück.',
+    es: 'El recurso se eliminó a propósito y no volverá.',
+    pt: 'O recurso foi removido de propósito e não vai voltar.',
+  },
+  'A Content-Length header is required.': {
+    fr: 'Un en-tête Content-Length est obligatoire.',
+    de: 'Ein Content-Length-Header ist erforderlich.',
+    es: 'Se necesita una cabecera Content-Length.',
+    pt: 'É obrigatório um cabeçalho Content-Length.',
+  },
+  'A condition such as If-Match failed, often a version check.': {
+    fr: 'Une condition comme If-Match a échoué, souvent un contrôle de version.',
+    de: 'Eine Bedingung wie If-Match ist fehlgeschlagen, oft eine Versionsprüfung.',
+    es: 'Falló una condición como If-Match, a menudo una comprobación de versión.',
+    pt: 'Uma condição como If-Match falhou, muitas vezes uma checagem de versão.',
+  },
+  'The request body is bigger than the server accepts.': {
+    fr: 'Le corps de la requête dépasse la taille acceptée par le serveur.',
+    de: 'Der Anfrage-Body ist größer, als der Server annimmt.',
+    es: 'El cuerpo de la petición es más grande de lo que acepta el servidor.',
+    pt: 'O corpo da requisição é maior do que o servidor aceita.',
+  },
+  'The URL is longer than the server accepts.': {
+    fr: 'L\'URL est plus longue que ce que le serveur accepte.',
+    de: 'Die URL ist länger, als der Server annimmt.',
+    es: 'La URL es más larga de lo que acepta el servidor.',
+    pt: 'A URL é maior do que o servidor aceita.',
+  },
+  'The body format is not supported; check the Content-Type header.': {
+    fr: 'Le format du corps n\'est pas pris en charge ; vérifiez l\'en-tête Content-Type.',
+    de: 'Das Body-Format wird nicht unterstützt; Content-Type-Header prüfen.',
+    es: 'El formato del cuerpo no es compatible; revisa la cabecera Content-Type.',
+    pt: 'O formato do corpo não é aceito; confira o cabeçalho Content-Type.',
+  },
+  'A joke from an April Fools\' RFC, sometimes used for requests a server refuses on purpose.': {
+    fr: 'Une blague d\'un RFC du 1er avril, parfois utilisée pour des requêtes qu\'un serveur refuse exprès.',
+    de: 'Ein Scherz aus einem Aprilscherz-RFC, manchmal für Anfragen genutzt, die ein Server absichtlich ablehnt.',
+    es: 'Una broma de un RFC del Día de los Inocentes, a veces usada para peticiones que un servidor rechaza a propósito.',
+    pt: 'Uma piada de um RFC de 1º de abril, às vezes usada para requisições que um servidor recusa de propósito.',
+  },
+  'The syntax is fine but the data fails validation.': {
+    fr: 'La syntaxe est correcte mais les données ne passent pas la validation.',
+    de: 'Die Syntax stimmt, aber die Daten bestehen die Validierung nicht.',
+    es: 'La sintaxis es correcta pero los datos no pasan la validación.',
+    pt: 'A sintaxe está certa, mas os dados não passam na validação.',
+  },
+  'The server will not process a request that might be replayed.': {
+    fr: 'Le serveur refuse une requête qui pourrait être rejouée.',
+    de: 'Der Server verarbeitet keine Anfrage, die wiederholt werden könnte.',
+    es: 'El servidor no procesará una petición que podría repetirse.',
+    pt: 'O servidor não processa uma requisição que pode ser repetida.',
+  },
+  'The server requires a conditional request, such as If-Match.': {
+    fr: 'Le serveur exige une requête conditionnelle, comme If-Match.',
+    de: 'Der Server verlangt eine bedingte Anfrage, etwa mit If-Match.',
+    es: 'El servidor exige una petición condicional, como If-Match.',
+    pt: 'O servidor exige uma requisição condicional, como If-Match.',
+  },
+  'Rate limit reached. Wait, usually as long as Retry-After says.': {
+    fr: 'Limite de débit atteinte. Patientez, en général le temps indiqué par Retry-After.',
+    de: 'Rate-Limit erreicht. Warten, meist so lange wie Retry-After angibt.',
+    es: 'Límite de peticiones alcanzado. Espera, normalmente lo que indique Retry-After.',
+    pt: 'Limite de requisições atingido. Espere, normalmente o tempo indicado em Retry-After.',
+  },
+  'The headers are too large, often because of big cookies.': {
+    fr: 'Les en-têtes sont trop volumineux, souvent à cause de gros cookies.',
+    de: 'Die Header sind zu groß, oft wegen großer Cookies.',
+    es: 'Las cabeceras son demasiado grandes, a menudo por cookies grandes.',
+    pt: 'Os cabeçalhos são grandes demais, muitas vezes por causa de cookies grandes.',
+  },
+  'Blocked for legal reasons.': { fr: 'Bloqué pour des raisons légales.', de: 'Aus rechtlichen Gründen gesperrt.', es: 'Bloqueado por motivos legales.', pt: 'Bloqueado por motivos legais.' },
+  'Unexpected error on the server. Check the server logs.': {
+    fr: 'Erreur inattendue sur le serveur. Consultez les logs du serveur.',
+    de: 'Unerwarteter Fehler auf dem Server. Server-Logs prüfen.',
+    es: 'Error inesperado en el servidor. Revisa los logs del servidor.',
+    pt: 'Erro inesperado no servidor. Confira os logs do servidor.',
+  },
+  'The server does not support this functionality.': {
+    fr: 'Le serveur ne prend pas en charge cette fonctionnalité.',
+    de: 'Der Server unterstützt diese Funktion nicht.',
+    es: 'El servidor no admite esta funcionalidad.',
+    pt: 'O servidor não oferece essa funcionalidade.',
+  },
+  'A proxy or gateway got an invalid response from the server behind it.': {
+    fr: 'Un proxy ou une passerelle a reçu une réponse invalide du serveur derrière lui.',
+    de: 'Ein Proxy oder Gateway hat vom Server dahinter eine ungültige Antwort bekommen.',
+    es: 'Un proxy o gateway recibió una respuesta no válida del servidor que tiene detrás.',
+    pt: 'Um proxy ou gateway recebeu uma resposta inválida do servidor por trás dele.',
+  },
+  'The server is overloaded or down for maintenance; try again later.': {
+    fr: 'Le serveur est surchargé ou en maintenance ; réessayez plus tard.',
+    de: 'Der Server ist überlastet oder in Wartung; später erneut versuchen.',
+    es: 'El servidor está sobrecargado o en mantenimiento; inténtalo más tarde.',
+    pt: 'O servidor está sobrecarregado ou em manutenção; tente de novo mais tarde.',
+  },
+  'A proxy or gateway did not get a response in time from the server behind it.': {
+    fr: 'Un proxy ou une passerelle n\'a pas reçu de réponse à temps du serveur derrière lui.',
+    de: 'Ein Proxy oder Gateway hat vom Server dahinter nicht rechtzeitig eine Antwort bekommen.',
+    es: 'Un proxy o gateway no recibió a tiempo la respuesta del servidor que tiene detrás.',
+    pt: 'Um proxy ou gateway não recebeu a tempo a resposta do servidor por trás dele.',
+  },
+  'The HTTP version of the request is not supported.': {
+    fr: 'La version HTTP de la requête n\'est pas prise en charge.',
+    de: 'Die HTTP-Version der Anfrage wird nicht unterstützt.',
+    es: 'La versión HTTP de la petición no es compatible.',
+    pt: 'A versão HTTP da requisição não é aceita.',
+  },
+
+  // ---------- Regex from examples ----------
+  'Should match (one per line)': { fr: 'Doit correspondre (un par ligne)', de: 'Soll passen (einer pro Zeile)', es: 'Debe coincidir (uno por línea)', pt: 'Deve casar (um por linha)' },
+  'Should not match (optional)': { fr: 'Ne doit pas correspondre (facultatif)', de: 'Soll nicht passen (optional)', es: 'No debe coincidir (opcional)', pt: 'Não deve casar (opcional)' },
+  'Match the whole value (^…$)': { fr: 'Valeur entière (^…$)', de: 'Ganzen Wert prüfen (^…$)', es: 'Valor completo (^…$)', pt: 'Valor inteiro (^…$)' },
+  'Open in Regex Tester': { fr: 'Ouvrir dans le testeur de regex', de: 'Im Regex-Tester öffnen', es: 'Abrir en el probador de regex', pt: 'Abrir no testador de regex' },
+  'The examples have {count} different shapes, so the pattern lists alternatives. Add more examples for a tighter pattern.': {
+    fr: 'Les exemples ont {count} formes différentes, le motif liste donc des alternatives. Ajoutez des exemples pour un motif plus précis.',
+    de: 'Die Beispiele haben {count} verschiedene Formen, daher listet das Muster Alternativen. Mehr Beispiele ergeben ein genaueres Muster.',
+    es: 'Los ejemplos tienen {count} formas distintas, así que el patrón enumera alternativas. Añade más ejemplos para un patrón más preciso.',
+    pt: 'Os exemplos têm {count} formatos diferentes, então o padrão lista alternativas. Adicione mais exemplos para um padrão mais preciso.',
+  },
+  '{count} examples are not handled correctly': {
+    fr: '{count} exemples ne sont pas bien traités',
+    de: '{count} Beispiele werden nicht richtig behandelt',
+    es: '{count} ejemplos no se tratan correctamente',
+    pt: '{count} exemplos não são tratados corretamente',
+  },
+  'All examples are handled correctly': {
+    fr: 'Tous les exemples sont bien traités',
+    de: 'Alle Beispiele werden richtig behandelt',
+    es: 'Todos los ejemplos se tratan correctamente',
+    pt: 'Todos os exemplos são tratados corretamente',
+  },
+  'Generated patterns are a starting point: review them before using them in production validation.': {
+    fr: 'Les motifs générés sont un point de départ : relisez-les avant de les utiliser en validation en production.',
+    de: 'Erzeugte Muster sind ein Ausgangspunkt: vor dem Einsatz in produktiver Validierung prüfen.',
+    es: 'Los patrones generados son un punto de partida: revísalos antes de usarlos para validar en producción.',
+    pt: 'Os padrões gerados são um ponto de partida: revise antes de usar em validação de produção.',
+  },
+
+  // ---------- URL parser ----------
+  Scheme: { fr: 'Schéma', de: 'Schema', es: 'Esquema', pt: 'Esquema' },
+  Host: { fr: 'Hôte', de: 'Host', es: 'Host', pt: 'Host' },
+  Port: { fr: 'Port', de: 'Port', es: 'Puerto', pt: 'Porta' },
+  Path: { fr: 'Chemin', de: 'Pfad', es: 'Ruta', pt: 'Caminho' },
+  'Fragment (#)': { fr: 'Fragment (#)', de: 'Fragment (#)', es: 'Fragmento (#)', pt: 'Fragmento (#)' },
+  Username: { fr: 'Utilisateur', de: 'Benutzername', es: 'Usuario', pt: 'Usuário' },
+  Password: { fr: 'Mot de passe', de: 'Passwort', es: 'Contraseña', pt: 'Senha' },
+  'No scheme given, so https:// is assumed.': {
+    fr: 'Aucun schéma indiqué : https:// est utilisé par défaut.',
+    de: 'Kein Schema angegeben, daher wird https:// angenommen.',
+    es: 'No se indicó esquema, así que se asume https://.',
+    pt: 'Nenhum esquema informado, então https:// foi assumido.',
+  },
+  'Query parameters ({count})': { fr: 'Paramètres de requête ({count})', de: 'Query-Parameter ({count})', es: 'Parámetros de consulta ({count})', pt: 'Parâmetros de consulta ({count})' },
+  'Add parameter': { fr: 'Ajouter un paramètre', de: 'Parameter hinzufügen', es: 'Añadir parámetro', pt: 'Adicionar parâmetro' },
+  Name: { fr: 'Nom', de: 'Name', es: 'Nombre', pt: 'Nome' },
+  Value: { fr: 'Valeur', de: 'Wert', es: 'Valor', pt: 'Valor' },
+  'Values are shown decoded; the URL is re-encoded as you edit.': {
+    fr: 'Les valeurs sont affichées décodées ; l\'URL est réencodée pendant la saisie.',
+    de: 'Werte werden dekodiert angezeigt; die URL wird beim Bearbeiten neu kodiert.',
+    es: 'Los valores se muestran decodificados; la URL se vuelve a codificar mientras editas.',
+    pt: 'Os valores aparecem decodificados; a URL é recodificada enquanto você edita.',
+  },
+
+  // ---------- Selector tester ----------
+  Selector: { fr: 'Sélecteur', de: 'Selektor', es: 'Selector', pt: 'Seletor' },
+  'Tip: in DevTools, right-click an element → Copy → Copy outerHTML.': {
+    fr: 'Astuce : dans les DevTools, clic droit sur un élément → Copier → Copier l\'outerHTML.',
+    de: 'Tipp: In den DevTools Rechtsklick auf ein Element → Kopieren → outerHTML kopieren.',
+    es: 'Consejo: en DevTools, clic derecho en un elemento → Copiar → Copiar outerHTML.',
+    pt: 'Dica: no DevTools, clique com o botão direito num elemento → Copiar → Copiar outerHTML.',
+  },
+  'No elements match': { fr: 'Aucun élément ne correspond', de: 'Kein Element passt', es: 'Ningún elemento coincide', pt: 'Nenhum elemento encontrado' },
+  '{count} elements match': { fr: '{count} éléments correspondent', de: '{count} Elemente passen', es: '{count} elementos coinciden', pt: '{count} elementos encontrados' },
+  'Tests are more stable when a selector matches exactly one element.': {
+    fr: 'Les tests sont plus stables quand un sélecteur trouve exactement un élément.',
+    de: 'Tests sind stabiler, wenn ein Selektor genau ein Element trifft.',
+    es: 'Las pruebas son más estables cuando un selector encuentra exactamente un elemento.',
+    pt: 'Os testes ficam mais estáveis quando um seletor encontra exatamente um elemento.',
+  },
+  'Copy locator': { fr: 'Copier le locator', de: 'Locator kopieren', es: 'Copiar locator', pt: 'Copiar locator' },
+  'Suggested Playwright locators prefer test ids, roles and labels over CSS.': {
+    fr: 'Les locators Playwright suggérés privilégient test ids, rôles et libellés plutôt que le CSS.',
+    de: 'Vorgeschlagene Playwright-Locators bevorzugen Test-IDs, Rollen und Labels gegenüber CSS.',
+    es: 'Los locators de Playwright sugeridos prefieren test ids, roles y etiquetas antes que CSS.',
+    pt: 'Os locators do Playwright sugeridos preferem test ids, papéis e rótulos em vez de CSS.',
+  },
+};

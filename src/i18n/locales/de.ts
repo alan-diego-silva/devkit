@@ -206,6 +206,41 @@ export const de: LocaleMessages = {
       summary: 'Kaputtes JSON von Modellen reparieren und gegen ein Schema prüfen',
       description: 'Das fast gültige JSON reparieren, das Modelle liefern (Codeblöcke, Kommentare, abschließende Kommas, einfache Anführungszeichen, abgeschnittene Ausgabe), gegen ein JSON Schema prüfen und eine fertige Nachricht erhalten, mit der das Modell den Rest korrigiert.',
     },
+    'url-parser': {
+      title: 'URL-Parser und Parameter-Editor',
+      summary: 'URL in Teile zerlegen und Parameter bearbeiten',
+      description: 'Schema, Host, Port, Pfad, Fragment und alle Query-Parameter dekodiert ansehen, dann Parameter bearbeiten, hinzufügen oder entfernen und eine korrekt kodierte URL zurückbekommen.',
+    },
+    'http-status': {
+      title: 'HTTP-Statuscodes',
+      summary: 'Was jeder Statuscode bedeutet, verständlich erklärt',
+      description: 'Durchsuchbare Übersicht der HTTP-Statuscodes mit kurzer Erklärung zu jedem, von 100 Continue bis 505, nach Klasse filterbar.',
+    },
+    'regex-from-examples': {
+      title: 'Regex aus Beispielen',
+      summary: 'Regulären Ausdruck aus Beispielwerten erzeugen',
+      description: 'Werte einfügen, die passen sollen (und optional welche, die nicht passen sollen), um einen regulären Ausdruck zu erhalten, ihn an jedem Beispiel zu prüfen und im Regex-Tester zu öffnen.',
+    },
+    'selector-tester': {
+      title: 'CSS- und XPath-Selektor-Tester',
+      summary: 'Selektoren an HTML testen und Playwright-Locators erhalten',
+      description: 'HTML einfügen und CSS- oder XPath-Selektoren ausprobieren, um zu sehen, was sie treffen, mit einem vorgeschlagenen Playwright-Locator pro Element auf Basis von Test-IDs, Rollen und Labels.',
+    },
+    'sql-formatter': {
+      title: 'SQL-Formatierer',
+      summary: 'SQL für 10 Datenbank-Dialekte formatieren oder minifizieren',
+      description: 'SQL für PostgreSQL, MySQL, SQL Server, Oracle, SQLite, BigQuery und mehr formatieren, Schreibweise der Schlüsselwörter und Einrückung wählen oder es auf eine Zeile minifizieren.',
+    },
+    'xml-json': {
+      title: 'XML ↔ JSON-Konverter',
+      summary: 'XML in JSON umwandeln und zurück, mit Attributen',
+      description: 'XML-Dokumente mit Attributen und typisierten Werten in JSON umwandeln oder XML aus JSON erzeugen, mit klaren Fehlermeldungen samt Zeilenangabe.',
+    },
+    'json-diff': {
+      title: 'JSON-Vergleich',
+      summary: 'Zwei JSON-Dokumente vergleichen, Schlüsselreihenfolge egal',
+      description: 'Pro Pfad finden, was zwischen zwei JSON-Dokumenten hinzugefügt, entfernt oder geändert wurde, unabhängig von der Schlüssel- und optional der Array-Reihenfolge. Praktisch für API-Antworten und Snapshots.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON-Konverter',
       summary: 'Eigene Trennzeichen, Felder in Anführungszeichen, Tabellenvorschau',

@@ -6,9 +6,10 @@ Developer and QA tools that run entirely in your browser. Format, decode, diff, 
 
 | Category | Tools |
 | --- | --- |
-| Developer | JSON formatter, JWT decoder, regex tester, Base64/URL/HTML codec, cron parser, timestamp converter |
-| AI | Prompt builder with templates for code review, unit tests, test cases, bug reports, explaining code and test data |
-| Data | CSV ↔ JSON, YAML ↔ JSON, number base converter, diff checker |
+| Developer | JSON formatter, JWT decoder, regex tester, regex from examples, Base64/URL/HTML codec, cron parser, timestamp converter, cURL to code, JSON to TypeScript/Zod, URL parser, HTTP status codes |
+| AI | Prompt builder, prompt library, token and cost calculator, AI output cleaner, AI JSON repair and validator |
+| QA & Testing | Fake data generator, JSON Schema validator/generator, edge-case test data, HAR viewer, JUnit XML viewer, Gherkin formatter/linter, CSS/XPath selector tester with Playwright locators |
+| Data | CSV ↔ JSON, YAML ↔ JSON, XML ↔ JSON, SQL formatter, JSON compare, number base converter, diff checker |
 | Text | Word counter, case converter, line cleaner, Markdown preview |
 | Security | Password generator, hash generator, UUID/ULID/NanoID, AES-256-GCM |
 | Files | File inspector (magic bytes, hex dump) |
@@ -16,8 +17,6 @@ Developer and QA tools that run entirely in your browser. Format, decode, diff, 
 Every tool can copy a **share link** that carries its current input in the URL fragment (`#s=…`). Browsers never send the fragment to a server. Each tool also keeps a **history** of your last 20 inputs in this browser only. Passphrases are never included in either.
 
 Available in English, French, German, Spanish and Portuguese.
-
-QA and testing tools (mock data, JSON Schema, HAR viewer, test data helpers) are next on the roadmap.
 
 ## Run locally
 
@@ -38,7 +37,7 @@ Every tool has its own URL (`/tools/<id>/`) with its own title, description and 
 1. Put the logic in a pure function under `src/lib/` and test it in `src/lib/__tests__/`.
 2. Add the component under `src/tools/<category>/`.
 3. Register it in `src/tools/registry.ts` and add its title and description to every file in `src/i18n/locales/`.
-4. Wrap labels in `tr('English text')` and add a row to `src/i18n/ui-strings.ts`. A test fails if one is missing.
+4. Wrap labels in `tr('English text')` (or `trn(one, other, count)` for counts) and add a row to `src/i18n/ui-strings*.ts`. Labels defined in `src/lib` are marked with `msg()`. A test fails if a translation is missing.
 5. Use `useToolState('key', initial)` instead of `useState` for inputs that belong in share links and history. Keep secrets on `useState`.
 
 ## Deploy

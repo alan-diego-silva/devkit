@@ -44,6 +44,8 @@ interface I18nContextValue {
   setLocale: (next: LocaleCode) => void;
   /** Translate an in-tool label given in English, with optional `{name}` placeholders. */
   tr: (text: string, vars?: TrVars) => string;
+  /** Singular or plural label for `count` (also available as {count}), following the locale's plural rules. */
+  trn: (one: string, other: string, count: number, vars?: TrVars) => string;
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null);
@@ -69,8 +71,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [t.meta.htmlLang, t.meta.dir]);
 
   const tr = useCallback((text: string, vars?: TrVars) => translate(locale, text, vars), [locale]);
+  const trn = useCallback(
+    (one: string, other: string, count: number, vars?: TrVars) => {
+      const form = new Intl.PluralRules(locale).select(count) === 'one' ? one : other;
+      return translate(locale, form, { count, ...vars });
+    },
+    [locale],
+  );
 
-  const value = useMemo(() => ({ locale, t, setLocale, tr }), [locale, t, setLocale, tr]);
+  const value = useMemo(() => ({ locale, t, setLocale, tr, trn }), [locale, t, setLocale, tr, trn]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

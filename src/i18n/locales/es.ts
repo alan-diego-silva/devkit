@@ -206,6 +206,41 @@ export const es: LocaleMessages = {
       summary: 'Arregla el JSON roto de los modelos y compruébalo con un esquema',
       description: 'Repara el JSON casi válido que devuelven los modelos (bloques de código, comentarios, comas finales, comillas simples, respuesta cortada), valídalo con un JSON Schema y obtén un mensaje listo para pedirle al modelo que corrija el resto.',
     },
+    'url-parser': {
+      title: 'Analizador de URL y editor de parámetros',
+      summary: 'Divide una URL en partes y edita sus parámetros',
+      description: 'Mira el esquema, host, puerto, ruta, fragmento y cada parámetro decodificado, y luego edita, añade o quita parámetros y obtén una URL bien codificada.',
+    },
+    'http-status': {
+      title: 'Códigos de estado HTTP',
+      summary: 'Qué significa cada código, en palabras sencillas',
+      description: 'Referencia de códigos de estado HTTP con búsqueda y una breve explicación de cada uno, de 100 Continue a 505, filtrable por clase.',
+    },
+    'regex-from-examples': {
+      title: 'Regex a partir de ejemplos',
+      summary: 'Genera una expresión regular a partir de valores',
+      description: 'Pega valores que deben coincidir (y opcionalmente otros que no) para obtener una expresión regular, comprobarla con cada ejemplo y abrirla en el probador de regex.',
+    },
+    'selector-tester': {
+      title: 'Probador de selectores CSS y XPath',
+      summary: 'Prueba selectores sobre HTML y obtén locators de Playwright',
+      description: 'Pega HTML y prueba selectores CSS o XPath para ver qué encuentran, con un locator de Playwright sugerido para cada elemento a partir de test ids, roles y etiquetas.',
+    },
+    'sql-formatter': {
+      title: 'Formateador de SQL',
+      summary: 'Formatea o minifica SQL para 10 dialectos',
+      description: 'Formatea SQL para PostgreSQL, MySQL, SQL Server, Oracle, SQLite, BigQuery y más, elige mayúsculas de palabras clave e indentación, o minifícalo en una línea.',
+    },
+    'xml-json': {
+      title: 'Conversor XML ↔ JSON',
+      summary: 'Convierte XML en JSON y viceversa, con atributos',
+      description: 'Convierte documentos XML a JSON con atributos y valores tipados, o crea XML a partir de JSON, con mensajes de error que indican la línea.',
+    },
+    'json-diff': {
+      title: 'Comparador de JSON',
+      summary: 'Compara dos JSON sin importar el orden de las claves',
+      description: 'Encuentra qué se añadió, quitó o cambió entre dos documentos JSON, por ruta, sin importar el orden de las claves y opcionalmente el de los arrays. Útil para respuestas de API y snapshots.',
+    },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',
       summary: 'Separadores personalizados, campos entre comillas y vista de tabla',

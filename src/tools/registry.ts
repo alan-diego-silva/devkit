@@ -25,6 +25,13 @@ import {
   Sparkles,
   FlaskConical,
   MessageSquareText,
+  Link,
+  Server,
+  WandSparkles,
+  MousePointerClick,
+  DatabaseBackup,
+  Code,
+  Diff,
   LibraryBig,
   Eraser,
   Wrench,
@@ -116,6 +123,28 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./developer/JsonToTypesTool')),
   },
 
+  {
+    id: 'url-parser',
+    category: 'developer',
+    icon: Link,
+    keywords: ['url', 'query string', 'parameters', 'encode', 'decode', 'uri', 'parse'],
+    component: lazy(() => import('./developer/UrlParserTool')),
+  },
+  {
+    id: 'http-status',
+    category: 'developer',
+    icon: Server,
+    keywords: ['http', 'status', 'code', '404', '500', 'rest', 'api', 'error'],
+    component: lazy(() => import('./developer/HttpStatusTool')),
+  },
+  {
+    id: 'regex-from-examples',
+    category: 'developer',
+    icon: WandSparkles,
+    keywords: ['regex', 'regexp', 'generate', 'examples', 'pattern', 'infer'],
+    component: lazy(() => import('./developer/RegexFromExamplesTool')),
+  },
+
   // AI
   {
     id: 'prompt-builder',
@@ -205,6 +234,15 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./testing/GherkinTool')),
   },
 
+  {
+    id: 'selector-tester',
+    category: 'testing',
+    icon: MousePointerClick,
+    featured: true,
+    keywords: ['css', 'xpath', 'selector', 'locator', 'playwright', 'cypress', 'selenium', 'dom'],
+    component: lazy(() => import('./testing/SelectorTesterTool')),
+  },
+
   // Data
   {
     id: 'csv-json-converter',
@@ -234,6 +272,28 @@ export const TOOLS: ToolDefinition[] = [
     featured: true,
     keywords: ['diff', 'compare', 'patch', 'text'],
     component: lazy(() => import('./data/DiffCheckerTool')),
+  },
+
+  {
+    id: 'sql-formatter',
+    category: 'data',
+    icon: DatabaseBackup,
+    keywords: ['sql', 'format', 'beautify', 'minify', 'postgres', 'mysql', 'query'],
+    component: lazy(() => import('./data/SqlFormatterTool')),
+  },
+  {
+    id: 'xml-json',
+    category: 'data',
+    icon: Code,
+    keywords: ['xml', 'json', 'convert', 'soap', 'attributes'],
+    component: lazy(() => import('./data/XmlJsonTool')),
+  },
+  {
+    id: 'json-diff',
+    category: 'data',
+    icon: Diff,
+    keywords: ['json', 'diff', 'compare', 'difference', 'key order', 'api response'],
+    component: lazy(() => import('./data/JsonDiffTool')),
   },
 
   // Text

@@ -28,7 +28,7 @@ function sample(tr: (s: string) => string) {
 type Mode = 'code' | 'text' | 'json';
 
 export default function AiOutputCleanerTool() {
-  const { t, tr } = useI18n();
+  const { t, tr, trn } = useI18n();
   const [input, setInput] = useToolState('input', () => sample(tr));
   const [mode, setMode] = useToolState<Mode>('mode', 'code');
   const [straightQuotes, setStraightQuotes] = useToolState('straightQuotes', true);
@@ -44,7 +44,7 @@ export default function AiOutputCleanerTool() {
   const result = useMemo(() => {
     if (mode === 'code') {
       const blocks = extractCodeBlocks(cleaned);
-      return { output: blocks.map((b) => b.code).join('\n\n'), note: tr('{count} code blocks found', { count: blocks.length }), fixes: [] as string[], error: '' };
+      return { output: blocks.map((b) => b.code).join('\n\n'), note: trn('{count} code block found', '{count} code blocks found', blocks.length), fixes: [] as string[], error: '' };
     }
     if (mode === 'json') {
       const r = repairJson(cleaned);
