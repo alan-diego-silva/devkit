@@ -111,29 +111,34 @@ export function getNextCronRuns(expr: string, count = 10, fromDate = new Date())
   return runs;
 }
 
-export function describeCron(expr: string, locale: 'zh-CN' | 'en'): string {
+export function describeCron(expr: string, locale: string): string {
   const fields = expr.trim().split(/\s+/);
   if (fields.length !== 5) return '';
   const [min, hour, dom, mon, dow] = fields;
-  const zh = locale === 'zh-CN';
 
-  if (expr.trim() === '* * * * *') return zh ? '每分钟执行一次' : 'Every minute';
-  if (min.startsWith('*/') && hour === '*' && dom === '*' && mon === '*' && dow === '*') {
-    return zh ? `每隔 ${min.slice(2)} 分钟执行一次` : `Every ${min.slice(2)} minutes`;
-  }
-  if (/^\d+$/.test(min) && hour === '*' && dom === '*' && mon === '*' && dow === '*') {
-    return zh ? `每小时的第 ${min} 分钟执行` : `At minute ${min} of every hour`;
-  }
-  if (/^\d+$/.test(min) && /^\d+$/.test(hour) && dom === '*' && mon === '*' && dow === '*') {
-    const t = `${hour.padStart(2, '0')}:${min.padStart(2, '0')}`;
-    return zh ? `每天 ${t} 执行` : `Every day at ${t}`;
-  }
+  const isEveryMin = expr.trim() === '* * * * *';
+  const isStepMin = min.startsWith('*/') && hour === '*' && dom === '*' && mon === '*' && dow === '*';
+  const isHourly = /^\d+$/.test(min) && hour === '*' && dom === '*' && mon === '*' && dow === '*';
+  const isDaily = /^\d+$/.test(min) && /^\d+$/.test(hour) && dom === '*' && mon === '*' && dow === '*';
+  const hhmm = isDaily ? `${hour.padStart(2, '0')}:${min.padStart(2, '0')}` : '';
 
-  const parts: string[] = [];
-  parts.push(zh ? `分钟: ${min}` : `Min: ${min}`);
-  parts.push(zh ? `小时: ${hour}` : `Hour: ${hour}`);
-  parts.push(zh ? `日: ${dom}` : `Day: ${dom}`);
-  parts.push(zh ? `月: ${mon}` : `Month: ${mon}`);
-  parts.push(zh ? `周: ${dow}` : `Weekday: ${dow}`);
-  return parts.join(' · ');
+  const labels: Record<string, { everyMin: string; step: (n: string) => string; hourly: (m: string) => string; daily: (t: string) => string; fields: [string, string, string, string, string] }> = {
+    'zh-CN': { everyMin: '每分钟执行一次', step: (n) => `每隔 ${n} 分钟执行一次`, hourly: (m) => `每小时的第 ${m} 分钟执行`, daily: (t) => `每天 ${t} 执行`, fields: ['分钟', '小时', '日', '月', '周'] },
+    ja: { everyMin: '毎分実行', step: (n) => `${n} 分ごとに実行`, hourly: (m) => `毎時 ${m} 分に実行`, daily: (t) => `毎日 ${t} に実行`, fields: ['分', '時', '日', '月', '曜日'] },
+    ko: { everyMin: '매분 실행', step: (n) => `${n}분마다 실행`, hourly: (m) => `매시간 ${m}분에 실행`, daily: (t) => `매일 ${t} 실행`, fields: ['분', '시', '일', '월', '요일'] },
+    vi: { everyMin: 'Chạy mỗi phút', step: (n) => `Mỗi ${n} phút một lần`, hourly: (m) => `Vào phút ${m} mỗi giờ`, daily: (t) => `Hàng ngày lúc ${t}`, fields: ['Phút', 'Giờ', 'Ngày', 'Tháng', 'Thứ'] },
+    ar: { everyMin: 'كل دقيقة', step: (n) => `كل ${n} دقائق`, hourly: (m) => `عند الدقيقة ${m} من كل ساعة`, daily: (t) => `يومياً الساعة ${t}`, fields: ['الدقيقة', 'الساعة', 'اليوم', 'الشهر', 'يوم الأسبوع'] },
+    es: { everyMin: 'Cada minuto', step: (n) => `Cada ${n} minutos`, hourly: (m) => `En el minuto ${m} de cada hora`, daily: (t) => `Todos los días a las ${t}`, fields: ['Min', 'Hora', 'Día', 'Mes', 'Día sem.'] },
+    pt: { everyMin: 'A cada minuto', step: (n) => `A cada ${n} minutos`, hourly: (m) => `No minuto ${m} de cada hora`, daily: (t) => `Todos os dias às ${t}`, fields: ['Min', 'Hora', 'Dia', 'Mês', 'Dia sem.'] },
+    en: { everyMin: 'Every minute', step: (n) => `Every ${n} minutes`, hourly: (m) => `At minute ${m} of every hour`, daily: (t) => `Every day at ${t}`, fields: ['Min', 'Hour', 'Day', 'Month', 'Weekday'] },
+  };
+  const pack = labels[locale] ?? labels.en;
+
+  if (isEveryMin) return pack.everyMin;
+  if (isStepMin) return pack.step(min.slice(2));
+  if (isHourly) return pack.hourly(min);
+  if (isDaily) return pack.daily(hhmm);
+
+  const vals = [min, hour, dom, mon, dow];
+  return pack.fields.map((f, i) => `${f}: ${vals[i]}`).join(' · ');
 }

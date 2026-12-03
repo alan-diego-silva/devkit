@@ -16,8 +16,7 @@ import { getNextCronRuns, parseCronExpression } from '../cron';
 import { parsePageRanges } from '../format';
 import { detectFileSignature, formatHexDump } from '../magic-bytes';
 import { analyzeText, computeLineDiff, markdownToHtml } from '../text-diff';
-import { zhCN } from '../../i18n/locales/zh-CN';
-import { en } from '../../i18n/locales/en';
+import { LOCALES, SUPPORTED_LOCALES } from '../../i18n';
 import { CATEGORIES, TOOLS } from '../../tools/registry';
 
 describe('codecs', () => {
@@ -102,16 +101,21 @@ describe('color, cron, diff, text, ranges & magic bytes', () => {
     expect(contrastRatio({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 })).toBe(21);
   });
 
-  it('has complete zh-CN and en translations for every registered category and tool', () => {
-    for (const cat of CATEGORIES) {
-      expect(zhCN.categories[cat.id]?.name.length).toBeGreaterThan(0);
-      expect(en.categories[cat.id]?.name.length).toBeGreaterThan(0);
-    }
-    for (const tool of TOOLS) {
-      expect(zhCN.tools[tool.id]?.title.length).toBeGreaterThan(0);
-      expect(zhCN.tools[tool.id]?.summary.length).toBeGreaterThan(0);
-      expect(en.tools[tool.id]?.title.length).toBeGreaterThan(0);
-      expect(en.tools[tool.id]?.summary.length).toBeGreaterThan(0);
+  it('has complete translations across all 8 locales for every category and tool', () => {
+    expect(SUPPORTED_LOCALES).toEqual(['zh-CN', 'en', 'ja', 'ko', 'vi', 'ar', 'es', 'pt']);
+    expect(LOCALES.ar.meta.dir).toBe('rtl');
+    for (const code of SUPPORTED_LOCALES) {
+      const pack = LOCALES[code];
+      expect(pack.meta.label.length).toBeGreaterThan(0);
+      for (const cat of CATEGORIES) {
+        expect(pack.categories[cat.id]?.name.length).toBeGreaterThan(0);
+        expect(pack.categories[cat.id]?.description.length).toBeGreaterThan(0);
+      }
+      for (const tool of TOOLS) {
+        expect(pack.tools[tool.id]?.title.length).toBeGreaterThan(0);
+        expect(pack.tools[tool.id]?.summary.length).toBeGreaterThan(0);
+        expect(pack.tools[tool.id]?.description.length).toBeGreaterThan(0);
+      }
     }
   });
 

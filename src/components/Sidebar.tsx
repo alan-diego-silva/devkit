@@ -215,7 +215,7 @@ export function Sidebar({
     <>
       <aside
         aria-label="Main navigation"
-        className={`relative z-10 hidden h-full shrink-0 flex-col border-r-2 border-[var(--ink)] bg-[var(--paper-2)] transition-[width] duration-150 md:flex ${
+        className={`relative z-10 hidden h-full shrink-0 flex-col border-e-2 border-[var(--ink)] bg-[var(--paper-2)] transition-[width] duration-150 md:flex ${
           collapsed ? 'w-[68px]' : 'w-[var(--sidebar-width)]'
         }`}
       >
@@ -229,7 +229,7 @@ export function Sidebar({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex h-full w-[272px] flex-col border-r-2 border-[var(--ink)] bg-[var(--paper-2)] shadow-[var(--sh-lg)]">
+          <aside className="relative z-10 flex h-full w-[272px] flex-col border-e-2 border-[var(--ink)] bg-[var(--paper-2)] shadow-[var(--sh-lg)]">
             {renderBody(true)}
           </aside>
         </div>

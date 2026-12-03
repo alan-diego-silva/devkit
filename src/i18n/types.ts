@@ -1,6 +1,6 @@
 import type { CategoryId } from '../types/tool';
 
-export type LocaleCode = 'zh-CN' | 'en';
+export type LocaleCode = 'zh-CN' | 'en' | 'ja' | 'ko' | 'vi' | 'ar' | 'es' | 'pt';
 
 export interface ToolLocaleText {
   title: string;
@@ -19,6 +19,7 @@ export interface LocaleMessages {
     label: string;
     shortLabel: string;
     htmlLang: string;
+    dir: 'ltr' | 'rtl';
     appTitle: string;
     appTagline: string;
     appDescription: string;

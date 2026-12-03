@@ -3,7 +3,7 @@ import { CopyButton } from '../../components/CopyButton';
 import { useI18n } from '../../i18n';
 
 export default function TimestampConverterTool() {
-  const { locale, pick } = useI18n();
+  const { t, pick } = useI18n();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [tsInput, setTsInput] = useState(() => String(Math.floor(Date.now() / 1000)));
   const [dateInput, setDateInput] = useState(() => new Date().toISOString().slice(0, 19));
@@ -55,7 +55,7 @@ export default function TimestampConverterTool() {
             <div className="space-y-1.5 font-mono text-xs">
               <div className="flex justify-between gap-2">
                 <span className="text-[var(--ink-3)]">{pick('本地时间', 'Local')}:</span>
-                <span className="font-bold">{parsedFromTs.toLocaleString(locale === 'zh-CN' ? 'zh-CN' : 'en-US')}</span>
+                <span className="font-bold">{parsedFromTs.toLocaleString(t.meta.htmlLang)}</span>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-[var(--ink-3)]">ISO 8601:</span>

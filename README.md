@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffd84d?style=for-the-badge)](./LICENSE)
 [![Deploy to GitHub Pages](https://github.com/paipiange/jellykit-i18n/actions/workflows/deploy.yml/badge.svg)](https://github.com/paipiange/jellykit-i18n/actions/workflows/deploy.yml)
 
-> Inspired by [jellykit.site](https://jellykit.site/) — 复刻暖纸新粗野主义视觉风格，内置完整 **简体中文 / English** 双语切换与可扩展多语言架构，所有计算均在浏览器本地完成，零上传、免登录。
+> Inspired by [jellykit.site](https://jellykit.site/) — 复刻暖纸新粗野主义视觉风格，内置 **8 国语言**（简体中文 / English / 日本語 / 한국어 / Tiếng Việt / العربية [RTL] / Español / Português）完整切换与可扩展多语言架构，所有计算均在浏览器本地完成，零上传、免登录。
 
 - **在线体验 / Live Preview**：https://paipiange.github.io/jellykit-i18n/
 - **开源仓库 / Repository**：https://github.com/paipiange/jellykit-i18n
@@ -22,10 +22,11 @@
 ## 特性亮点 / Features
 
 - **100% 本地处理 / Zero Uploads**：图片压缩裁剪、PDF 合并拆分旋转、ZIP 打包解压、AES-256-GCM 加密、文件哈希与十六进制检查全部运行在浏览器内存中。
-- **完整多语言 i18n 架构 / Multilingual Ready**：
-  - 顶栏一键切换 `简体中文 / English`，自动记忆偏好并同步更新 `<html lang>` 与页面标题。
-  - `Ctrl + K` 全局快捷搜索支持**跨语种检索**（无论当前界面是中文还是英文，输入中文或英文关键词都能命中工具）。
-  - 扩展新语种只需在 `src/i18n/locales/` 新增一份语言包并注册到 `src/i18n/index.tsx`。
+- **完整多语言 i18n 架构 / Multilingual Ready (8 Languages + RTL)**：
+  - 内置 8 种语言：简体中文 (`zh-CN`)、English (`en`)、日本語 (`ja`)、한국어 (`ko`)、Tiếng Việt (`vi`)、العربية (`ar`，自动切换 `dir="rtl"` 右到左排版)、Español (`es`)、Português (`pt`)。
+  - 顶栏下拉菜单一键切换，自动识别浏览器语言并记忆偏好，同步更新 `<html lang>`、`dir` 与页面标题。
+  - `Ctrl + K` 全局快捷搜索支持**全语种跨语言检索**（无论当前处于哪种界面语言，输入任意支持语种的关键词都能命中工具）。
+  - 扩展更多语种只需在 `src/i18n/locales/` 新增一份语言包并注册到 `src/i18n/index.tsx`。
 - **新粗野主义主题 / Neo-Brutalist UI**：还原暖纸浅色 (`#f4f0e8`) 与炭黑深色 (`#101010`) 双主题、硬边阴影按压反馈、9 大分类色标、收藏夹与最近使用记录。
 - **按需懒加载 / Code-Split Tools**：33 款工具全部通过 `React.lazy` 按需加载，`pdf-lib` / `jszip` / `qrcode` 独立拆包，首屏轻量流畅。
 

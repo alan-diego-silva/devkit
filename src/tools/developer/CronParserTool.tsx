@@ -11,7 +11,7 @@ const PRESETS = [
 ];
 
 export default function CronParserTool() {
-  const { locale, pick } = useI18n();
+  const { locale, t, pick } = useI18n();
   const [expr, setExpr] = useState('0 9 * * 1-5');
 
   const analysis = useMemo(() => {
@@ -69,7 +69,7 @@ export default function CronParserTool() {
               {analysis.runs.map((d, idx) => (
                 <div key={idx} className="jk-card-flat flex items-center justify-between px-3.5 py-2 font-mono text-xs">
                   <span className="font-bold text-[var(--ink-3)]">#{idx + 1}</span>
-                  <span>{d.toLocaleString(locale === 'zh-CN' ? 'zh-CN' : 'en-US')}</span>
+                  <span>{d.toLocaleString(t.meta.htmlLang)}</span>
                 </div>
               ))}
             </div>
