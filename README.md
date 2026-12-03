@@ -7,6 +7,7 @@ Developer and QA tools that run entirely in your browser. Format, decode, diff, 
 | Category | Tools |
 | --- | --- |
 | Developer | JSON formatter, JWT decoder, regex tester, Base64/URL/HTML codec, cron parser, timestamp converter |
+| AI | Prompt builder with templates for code review, unit tests, test cases, bug reports, explaining code and test data |
 | Data | CSV ↔ JSON, YAML ↔ JSON, number base converter, diff checker |
 | Text | Word counter, case converter, line cleaner, Markdown preview |
 | Security | Password generator, hash generator, UUID/ULID/NanoID, AES-256-GCM |

@@ -103,6 +103,7 @@ export const de: LocaleMessages = {
   },
   categories: {
     developer: { name: 'Entwicklung', description: 'JSON, JWT, Regex, Kodierungen, Cron und Zeitstempel' },
+    ai: { name: 'KI', description: 'Prompt-Generator mit Vorlagen für Code und Tests' },
     data: { name: 'Daten', description: 'CSV/JSON/YAML-Konvertierung, Zahlensysteme und Diff' },
     text: { name: 'Text', description: 'Wortzähler, Schreibweisen, Zeilenbereinigung und Markdown' },
     security: { name: 'Sicherheit', description: 'Passwörter, Hashes, UUID/ULID und AES-GCM' },
@@ -138,6 +139,11 @@ export const de: LocaleMessages = {
       title: 'Unix-Zeitstempel-Konverter',
       summary: 'Sekunden/ms in UTC und Ortszeit umrechnen',
       description: 'Live-Unix-Uhr mit sofortiger Umrechnung in beide Richtungen für Sekunden, Millisekunden, ISO 8601, UTC und relative Zeit.',
+    },
+    'prompt-builder': {
+      title: 'KI-Prompt-Generator',
+      summary: 'Strukturierte Prompts für Code-Reviews, Tests, Bugreports und mehr',
+      description: 'Klare, strukturierte Prompts für Claude, ChatGPT und andere Assistenten aus Vorlagen erstellen: Code-Review, Unit-Tests, Testfälle, Bugreports. Export als XML-Tags oder Markdown.',
     },
     'csv-json-converter': {
       title: 'CSV ↔ JSON-Konverter',

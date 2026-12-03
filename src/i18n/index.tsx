@@ -29,6 +29,9 @@ function detectInitialLocale(): LocaleCode {
 
 export type TrVars = Record<string, string | number>;
 
+/** Marks an English string for translation where `tr()` runs later (e.g. template data). Returns it unchanged. */
+export const msg = (text: string) => text;
+
 /** Translate an in-tool label. Falls back to the English key when no translation exists. */
 export function translate(locale: LocaleCode, text: string, vars?: TrVars): string {
   const translated = locale === 'en' ? text : (UI_STRINGS[text]?.[locale] ?? text);

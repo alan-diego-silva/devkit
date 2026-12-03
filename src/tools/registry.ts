@@ -22,11 +22,14 @@ import {
   Database,
   Type,
   FileSpreadsheet,
+  Sparkles,
+  MessageSquareText,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'developer', colorVar: 'var(--lavender)', icon: Code2 },
+  { id: 'ai', colorVar: 'var(--pink)', icon: Sparkles },
   { id: 'data', colorVar: 'var(--acid)', icon: Database },
   { id: 'text', colorVar: 'var(--yellow)', icon: Type },
   { id: 'security', colorVar: 'var(--cyan)', icon: ShieldCheck },
@@ -80,6 +83,16 @@ export const TOOLS: ToolDefinition[] = [
     icon: Clock,
     keywords: ['unix', 'epoch', 'timestamp', 'date', 'iso'],
     component: lazy(() => import('./developer/TimestampConverterTool')),
+  },
+
+  // AI
+  {
+    id: 'prompt-builder',
+    category: 'ai',
+    icon: MessageSquareText,
+    featured: true,
+    keywords: ['prompt', 'ai', 'llm', 'claude', 'chatgpt', 'gpt', 'template', 'prompt engineering'],
+    component: lazy(() => import('./ai/PromptBuilderTool')),
   },
 
   // Data

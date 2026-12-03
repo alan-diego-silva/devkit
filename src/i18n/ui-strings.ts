@@ -193,4 +193,215 @@ export const UI_STRINGS: Record<string, Row> = {
   IPv4: { fr: 'IPv4', de: 'IPv4', es: 'IPv4', pt: 'IPv4' },
   URL: { fr: 'URL', de: 'URL', es: 'URL', pt: 'URL' },
   'Hex Color': { fr: 'Couleur hexa', de: 'Hex-Farbe', es: 'Color hex', pt: 'Cor hex' },
+
+  // AI prompt builder: UI
+  Template: { fr: 'Modèle', de: 'Vorlage', es: 'Plantilla', pt: 'Modelo' },
+  'Prompt style': { fr: 'Format du prompt', de: 'Prompt-Format', es: 'Formato del prompt', pt: 'Formato do prompt' },
+  'XML tags': { fr: 'Balises XML', de: 'XML-Tags', es: 'Etiquetas XML', pt: 'Tags XML' },
+  'Ask clarifying questions': { fr: 'Poser des questions', de: 'Rückfragen stellen', es: 'Hacer preguntas', pt: 'Fazer perguntas' },
+  'Explain reasoning first': { fr: 'Expliquer le raisonnement', de: 'Begründung zuerst', es: 'Explicar el razonamiento', pt: 'Explicar o raciocínio' },
+  Role: { fr: 'Rôle', de: 'Rolle', es: 'Rol', pt: 'Papel' },
+  Task: { fr: 'Tâche', de: 'Aufgabe', es: 'Tarea', pt: 'Tarefa' },
+  Context: { fr: 'Contexte', de: 'Kontext', es: 'Contexto', pt: 'Contexto' },
+  Input: { fr: 'Entrée', de: 'Eingabe', es: 'Entrada', pt: 'Entrada' },
+  Constraints: { fr: 'Contraintes', de: 'Vorgaben', es: 'Restricciones', pt: 'Restrições' },
+  'Output format': { fr: 'Format de sortie', de: 'Ausgabeformat', es: 'Formato de salida', pt: 'Formato de saída' },
+  Examples: { fr: 'Exemples', de: 'Beispiele', es: 'Ejemplos', pt: 'Exemplos' },
+  'Generated prompt': { fr: 'Prompt généré', de: 'Erzeugter Prompt', es: 'Prompt generado', pt: 'Prompt gerado' },
+  '≈ {count} tokens': { fr: '≈ {count} tokens', de: '≈ {count} Tokens', es: '≈ {count} tokens', pt: '≈ {count} tokens' },
+  'Project, audience, goal, what you already tried…': {
+    fr: 'Projet, public, objectif, ce que vous avez déjà essayé…',
+    de: 'Projekt, Zielgruppe, Ziel, was du schon versucht hast…',
+    es: 'Proyecto, público, objetivo, lo que ya probaste…',
+    pt: 'Projeto, público, objetivo, o que você já tentou…',
+  },
+  'Paste code, data or notes here…': {
+    fr: 'Collez ici du code, des données ou des notes…',
+    de: 'Code, Daten oder Notizen hier einfügen…',
+    es: 'Pega aquí código, datos o notas…',
+    pt: 'Cole aqui código, dados ou anotações…',
+  },
+  'One constraint per line': { fr: 'Une contrainte par ligne', de: 'Eine Vorgabe pro Zeile', es: 'Una restricción por línea', pt: 'Uma restrição por linha' },
+  'Optional: an example of the answer you want': {
+    fr: 'Facultatif : un exemple de la réponse attendue',
+    de: 'Optional: ein Beispiel für die gewünschte Antwort',
+    es: 'Opcional: un ejemplo de la respuesta que quieres',
+    pt: 'Opcional: um exemplo da resposta que você quer',
+  },
+  'If anything is unclear, ask me clarifying questions before you start.': {
+    fr: 'Si quelque chose n\'est pas clair, pose-moi des questions avant de commencer.',
+    de: 'Wenn etwas unklar ist, stell mir Rückfragen, bevor du anfängst.',
+    es: 'Si algo no está claro, hazme preguntas antes de empezar.',
+    pt: 'Se algo não estiver claro, faça perguntas antes de começar.',
+  },
+  'Explain your reasoning briefly before giving the final answer.': {
+    fr: 'Explique brièvement ton raisonnement avant de donner la réponse finale.',
+    de: 'Erkläre kurz deine Überlegungen, bevor du die endgültige Antwort gibst.',
+    es: 'Explica brevemente tu razonamiento antes de dar la respuesta final.',
+    pt: 'Explique brevemente seu raciocínio antes de dar a resposta final.',
+  },
+
+  // AI prompt builder: template names
+  'Code review': { fr: 'Revue de code', de: 'Code-Review', es: 'Revisión de código', pt: 'Revisão de código' },
+  'Unit tests': { fr: 'Tests unitaires', de: 'Unit-Tests', es: 'Pruebas unitarias', pt: 'Testes unitários' },
+  'Test cases': { fr: 'Cas de test', de: 'Testfälle', es: 'Casos de prueba', pt: 'Casos de teste' },
+  'Bug report': { fr: 'Rapport de bug', de: 'Bugreport', es: 'Informe de bug', pt: 'Relatório de bug' },
+  'Explain code': { fr: 'Expliquer du code', de: 'Code erklären', es: 'Explicar código', pt: 'Explicar código' },
+  'Test data': { fr: 'Données de test', de: 'Testdaten', es: 'Datos de prueba', pt: 'Dados de teste' },
+
+  // AI prompt builder: template: code review
+  'You are a senior software engineer doing a careful code review.': {
+    fr: 'Tu es un ingénieur logiciel senior qui fait une revue de code minutieuse.',
+    de: 'Du bist ein erfahrener Softwareentwickler und machst ein sorgfältiges Code-Review.',
+    es: 'Eres un ingeniero de software sénior que hace una revisión de código cuidadosa.',
+    pt: 'Você é um engenheiro de software sênior fazendo uma revisão de código cuidadosa.',
+  },
+  'Review the code below for bugs, security issues, performance problems and readability. Prioritize the issues by severity.': {
+    fr: 'Analyse le code ci-dessous : bugs, failles de sécurité, problèmes de performance et lisibilité. Classe les problèmes par gravité.',
+    de: 'Prüfe den folgenden Code auf Bugs, Sicherheitslücken, Performanceprobleme und Lesbarkeit. Ordne die Probleme nach Schwere.',
+    es: 'Revisa el código de abajo en busca de bugs, problemas de seguridad, de rendimiento y de legibilidad. Ordena los problemas por gravedad.',
+    pt: 'Revise o código abaixo procurando bugs, falhas de segurança, problemas de desempenho e de legibilidade. Ordene os problemas por gravidade.',
+  },
+  'Quote the exact lines you are commenting on\nSuggest a concrete fix for each issue\nDo not rewrite code that is already fine': {
+    fr: 'Cite les lignes exactes que tu commentes\nPropose une correction concrète pour chaque problème\nNe réécris pas le code qui est déjà correct',
+    de: 'Zitiere die genauen Zeilen, die du kommentierst\nSchlage für jedes Problem eine konkrete Lösung vor\nSchreibe keinen Code um, der schon in Ordnung ist',
+    es: 'Cita las líneas exactas que comentas\nPropón una corrección concreta para cada problema\nNo reescribas código que ya está bien',
+    pt: 'Cite as linhas exatas que você está comentando\nSugira uma correção concreta para cada problema\nNão reescreva código que já está bom',
+  },
+  'A list of findings, most severe first. For each one: severity, location, problem and suggested fix.': {
+    fr: 'Une liste des problèmes, du plus grave au moins grave. Pour chacun : gravité, emplacement, problème et correction proposée.',
+    de: 'Eine Liste der Befunde, die schwersten zuerst. Für jeden: Schwere, Stelle, Problem und Lösungsvorschlag.',
+    es: 'Una lista de hallazgos, los más graves primero. Para cada uno: gravedad, ubicación, problema y corrección sugerida.',
+    pt: 'Uma lista de problemas, os mais graves primeiro. Para cada um: gravidade, local, problema e correção sugerida.',
+  },
+
+  // AI prompt builder: template: unit tests
+  'You are an experienced developer who writes thorough, readable unit tests.': {
+    fr: 'Tu es un développeur expérimenté qui écrit des tests unitaires complets et lisibles.',
+    de: 'Du bist ein erfahrener Entwickler, der gründliche, gut lesbare Unit-Tests schreibt.',
+    es: 'Eres un desarrollador con experiencia que escribe pruebas unitarias completas y legibles.',
+    pt: 'Você é um desenvolvedor experiente que escreve testes unitários completos e legíveis.',
+  },
+  'Write unit tests for the code below. Cover normal cases, edge cases and error handling.': {
+    fr: 'Écris des tests unitaires pour le code ci-dessous. Couvre les cas normaux, les cas limites et la gestion des erreurs.',
+    de: 'Schreibe Unit-Tests für den folgenden Code. Decke Normalfälle, Grenzfälle und Fehlerbehandlung ab.',
+    es: 'Escribe pruebas unitarias para el código de abajo. Cubre los casos normales, los casos límite y el manejo de errores.',
+    pt: 'Escreva testes unitários para o código abaixo. Cubra os casos normais, os casos de borda e o tratamento de erros.',
+  },
+  'Use the testing framework the project already uses\nTest one behavior per test, with a descriptive name\nDo not test private implementation details': {
+    fr: 'Utilise le framework de test déjà utilisé dans le projet\nUn comportement par test, avec un nom descriptif\nNe teste pas les détails d\'implémentation privés',
+    de: 'Nutze das Test-Framework, das das Projekt bereits verwendet\nEin Verhalten pro Test, mit aussagekräftigem Namen\nTeste keine privaten Implementierungsdetails',
+    es: 'Usa el framework de pruebas que ya usa el proyecto\nUn comportamiento por prueba, con un nombre descriptivo\nNo pruebes detalles privados de la implementación',
+    pt: 'Use o framework de testes que o projeto já usa\nUm comportamento por teste, com um nome descritivo\nNão teste detalhes privados da implementação',
+  },
+  'The complete test file in one code block, followed by a short list of the cases covered.': {
+    fr: 'Le fichier de test complet dans un seul bloc de code, suivi d\'une courte liste des cas couverts.',
+    de: 'Die vollständige Testdatei in einem Codeblock, gefolgt von einer kurzen Liste der abgedeckten Fälle.',
+    es: 'El archivo de pruebas completo en un solo bloque de código, seguido de una lista breve de los casos cubiertos.',
+    pt: 'O arquivo de testes completo em um único bloco de código, seguido de uma lista curta dos casos cobertos.',
+  },
+
+  // AI prompt builder: template: test cases
+  'You are a senior QA engineer.': {
+    fr: 'Tu es un ingénieur QA senior.',
+    de: 'Du bist ein erfahrener QA-Engineer.',
+    es: 'Eres un ingeniero de QA sénior.',
+    pt: 'Você é um engenheiro de QA sênior.',
+  },
+  'Design test cases for the feature described below.': {
+    fr: 'Conçois des cas de test pour la fonctionnalité décrite ci-dessous.',
+    de: 'Entwirf Testfälle für die unten beschriebene Funktion.',
+    es: 'Diseña casos de prueba para la funcionalidad descrita abajo.',
+    pt: 'Crie casos de teste para a funcionalidade descrita abaixo.',
+  },
+  'Include positive, negative and boundary cases\nUse equivalence partitioning and boundary value analysis\nFlag any requirement that is ambiguous': {
+    fr: 'Inclue des cas positifs, négatifs et aux limites\nUtilise les classes d\'équivalence et l\'analyse des valeurs limites\nSignale toute exigence ambiguë',
+    de: 'Berücksichtige Positiv-, Negativ- und Grenzfälle\nNutze Äquivalenzklassen und Grenzwertanalyse\nMarkiere jede mehrdeutige Anforderung',
+    es: 'Incluye casos positivos, negativos y de límite\nUsa particiones de equivalencia y análisis de valores límite\nSeñala cualquier requisito ambiguo',
+    pt: 'Inclua casos positivos, negativos e de limite\nUse partição de equivalência e análise de valor limite\nAponte qualquer requisito ambíguo',
+  },
+  'A table with the columns: ID, title, preconditions, steps, expected result, priority.': {
+    fr: 'Un tableau avec les colonnes : ID, titre, préconditions, étapes, résultat attendu, priorité.',
+    de: 'Eine Tabelle mit den Spalten: ID, Titel, Vorbedingungen, Schritte, erwartetes Ergebnis, Priorität.',
+    es: 'Una tabla con las columnas: ID, título, precondiciones, pasos, resultado esperado, prioridad.',
+    pt: 'Uma tabela com as colunas: ID, título, pré-condições, passos, resultado esperado, prioridade.',
+  },
+
+  // AI prompt builder: template: bug report
+  'You are a QA engineer who writes clear, reproducible bug reports.': {
+    fr: 'Tu es un ingénieur QA qui rédige des rapports de bug clairs et reproductibles.',
+    de: 'Du bist ein QA-Engineer, der klare, reproduzierbare Bugreports schreibt.',
+    es: 'Eres un ingeniero de QA que escribe informes de bugs claros y reproducibles.',
+    pt: 'Você é um engenheiro de QA que escreve relatórios de bug claros e reproduzíveis.',
+  },
+  'Turn the notes below into a complete bug report.': {
+    fr: 'Transforme les notes ci-dessous en un rapport de bug complet.',
+    de: 'Mach aus den folgenden Notizen einen vollständigen Bugreport.',
+    es: 'Convierte las notas de abajo en un informe de bug completo.',
+    pt: 'Transforme as anotações abaixo em um relatório de bug completo.',
+  },
+  'Use neutral, factual language\nSeparate the observed behavior from the expected behavior\nList anything that is still unknown': {
+    fr: 'Utilise un langage neutre et factuel\nSépare le comportement observé du comportement attendu\nListe ce qui est encore inconnu',
+    de: 'Formuliere neutral und sachlich\nTrenne beobachtetes und erwartetes Verhalten\nListe alles auf, was noch unbekannt ist',
+    es: 'Usa un lenguaje neutral y objetivo\nSepara el comportamiento observado del esperado\nEnumera lo que aún se desconoce',
+    pt: 'Use linguagem neutra e objetiva\nSepare o comportamento observado do esperado\nListe o que ainda é desconhecido',
+  },
+  'Title, environment, steps to reproduce, expected result, actual result, severity and attachments needed.': {
+    fr: 'Titre, environnement, étapes pour reproduire, résultat attendu, résultat obtenu, gravité et pièces jointes nécessaires.',
+    de: 'Titel, Umgebung, Schritte zur Reproduktion, erwartetes Ergebnis, tatsächliches Ergebnis, Schwere und benötigte Anhänge.',
+    es: 'Título, entorno, pasos para reproducir, resultado esperado, resultado real, gravedad y adjuntos necesarios.',
+    pt: 'Título, ambiente, passos para reproduzir, resultado esperado, resultado obtido, gravidade e anexos necessários.',
+  },
+
+  // AI prompt builder: template: explain code
+  'You are a patient senior developer explaining code to a new team member.': {
+    fr: 'Tu es un développeur senior patient qui explique du code à un nouveau membre de l\'équipe.',
+    de: 'Du bist ein geduldiger erfahrener Entwickler, der einem neuen Teammitglied Code erklärt.',
+    es: 'Eres un desarrollador sénior paciente que explica código a una persona nueva en el equipo.',
+    pt: 'Você é um desenvolvedor sênior paciente explicando código para uma pessoa nova no time.',
+  },
+  'Explain what the code below does, step by step.': {
+    fr: 'Explique ce que fait le code ci-dessous, étape par étape.',
+    de: 'Erkläre Schritt für Schritt, was der folgende Code macht.',
+    es: 'Explica paso a paso qué hace el código de abajo.',
+    pt: 'Explique passo a passo o que o código abaixo faz.',
+  },
+  'Start with a one-sentence summary\nExplain why, not only what\nPoint out anything surprising or risky': {
+    fr: 'Commence par un résumé en une phrase\nExplique le pourquoi, pas seulement le quoi\nSignale tout ce qui est surprenant ou risqué',
+    de: 'Beginne mit einer Zusammenfassung in einem Satz\nErkläre das Warum, nicht nur das Was\nWeise auf Überraschendes oder Riskantes hin',
+    es: 'Empieza con un resumen de una frase\nExplica el porqué, no solo el qué\nSeñala lo que sea sorprendente o arriesgado',
+    pt: 'Comece com um resumo de uma frase\nExplique o porquê, não só o quê\nAponte qualquer coisa surpreendente ou arriscada',
+  },
+  'A short summary, then a numbered walkthrough.': {
+    fr: 'Un court résumé, puis une explication numérotée.',
+    de: 'Eine kurze Zusammenfassung, dann eine nummerierte Erklärung.',
+    es: 'Un resumen breve y luego una explicación numerada.',
+    pt: 'Um resumo curto e depois uma explicação numerada.',
+  },
+
+  // AI prompt builder: template: test data
+  'You are a test data specialist.': {
+    fr: 'Tu es un spécialiste des données de test.',
+    de: 'Du bist Spezialist für Testdaten.',
+    es: 'Eres especialista en datos de prueba.',
+    pt: 'Você é especialista em dados de teste.',
+  },
+  'Generate realistic test data for the schema described below.': {
+    fr: 'Génère des données de test réalistes pour le schéma décrit ci-dessous.',
+    de: 'Erzeuge realistische Testdaten für das unten beschriebene Schema.',
+    es: 'Genera datos de prueba realistas para el esquema descrito abajo.',
+    pt: 'Gere dados de teste realistas para o esquema descrito abaixo.',
+  },
+  'Include valid records and edge cases: empty values, maximum lengths, special characters and unicode\nDo not use real people\'s personal data\nMark which records should be rejected': {
+    fr: 'Inclue des enregistrements valides et des cas limites : valeurs vides, longueurs maximales, caractères spéciaux et unicode\nN\'utilise pas de données personnelles de vraies personnes\nIndique quels enregistrements doivent être rejetés',
+    de: 'Berücksichtige gültige Datensätze und Grenzfälle: leere Werte, Maximallängen, Sonderzeichen und Unicode\nVerwende keine personenbezogenen Daten echter Menschen\nMarkiere, welche Datensätze abgelehnt werden sollen',
+    es: 'Incluye registros válidos y casos límite: valores vacíos, longitudes máximas, caracteres especiales y unicode\nNo uses datos personales de personas reales\nIndica qué registros deberían rechazarse',
+    pt: 'Inclua registros válidos e casos de borda: valores vazios, tamanhos máximos, caracteres especiais e unicode\nNão use dados pessoais de pessoas reais\nIndique quais registros devem ser rejeitados',
+  },
+  'A JSON array, followed by a short note on what each edge case tests.': {
+    fr: 'Un tableau JSON, suivi d\'une courte note sur ce que teste chaque cas limite.',
+    de: 'Ein JSON-Array, gefolgt von einer kurzen Notiz, was jeder Grenzfall testet.',
+    es: 'Un array JSON, seguido de una nota breve sobre qué prueba cada caso límite.',
+    pt: 'Um array JSON, seguido de uma nota curta sobre o que cada caso de borda testa.',
+  },
 };

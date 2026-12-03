@@ -18,12 +18,17 @@ function toolSources(): string[] {
   return out;
 }
 
-/** Literal first arguments of tr('…') plus preset `label: '…'` entries. */
+/** Turn the source text of a single-quoted literal into its runtime value. */
+const unescape = (literal: string) =>
+  literal.replace(/\\(.)/g, (_, c: string) => ({ n: '\n', t: '\t' })[c as 'n' | 't'] ?? c);
+
+/** Literal first arguments of tr('…') and msg('…'), plus preset `label: '…'` entries. */
 function usedStrings(): string[] {
   const found = new Set<string>();
   for (const src of toolSources()) {
-    for (const m of src.matchAll(/\btr\('((?:[^'\\]|\\.)*)'/g)) found.add(m[1].replace(/\\(.)/g, '$1'));
-    for (const m of src.matchAll(/\blabel: '((?:[^'\\]|\\.)*)'/g)) found.add(m[1].replace(/\\(.)/g, '$1'));
+    for (const re of [/\btr\('((?:[^'\\]|\\.)*)'/g, /\bmsg\('((?:[^'\\]|\\.)*)'/g, /\blabel: '((?:[^'\\]|\\.)*)'/g]) {
+      for (const m of src.matchAll(re)) found.add(unescape(m[1]));
+    }
   }
   return [...found];
 }

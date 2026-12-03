@@ -103,6 +103,7 @@ export const es: LocaleMessages = {
   },
   categories: {
     developer: { name: 'Desarrollo', description: 'JSON, JWT, regex, codificaciones, cron y timestamps' },
+    ai: { name: 'IA', description: 'Generador de prompts con plantillas para código y pruebas' },
     data: { name: 'Datos', description: 'Conversión CSV/JSON/YAML, bases numéricas y comparador' },
     text: { name: 'Texto', description: 'Contador de palabras, mayúsculas, limpieza de líneas y Markdown' },
     security: { name: 'Seguridad', description: 'Contraseñas, hashes, UUID/ULID y AES-GCM' },
@@ -138,6 +139,11 @@ export const es: LocaleMessages = {
       title: 'Conversor de timestamp Unix',
       summary: 'Segundos/ms a hora UTC y local',
       description: 'Reloj Unix en vivo con conversión bidireccional de segundos, milisegundos, ISO 8601, UTC y tiempo relativo.',
+    },
+    'prompt-builder': {
+      title: 'Generador de prompts de IA',
+      summary: 'Prompts estructurados para revisión de código, pruebas, bugs y más',
+      description: 'Crea prompts claros y estructurados para Claude, ChatGPT y otros asistentes a partir de plantillas: revisión de código, pruebas unitarias, casos de prueba e informes de bugs. Exporta en etiquetas XML o Markdown.',
     },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',
