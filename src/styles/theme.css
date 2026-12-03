@@ -94,6 +94,7 @@ html[data-theme="dark"] {
 [data-cat="data"] { --cat: var(--acid); }
 [data-cat="developer"] { --cat: var(--lavender); }
 [data-cat="ai"] { --cat: var(--pink); }
+[data-cat="testing"] { --cat: var(--orange); }
 [data-cat="text"] { --cat: var(--yellow); }
 [data-cat="design"] { --cat: var(--pink); }
 [data-cat="files"] { --cat: var(--mint); }

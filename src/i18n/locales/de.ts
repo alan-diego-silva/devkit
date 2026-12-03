@@ -104,6 +104,7 @@ export const de: LocaleMessages = {
   categories: {
     developer: { name: 'Entwicklung', description: 'JSON, JWT, Regex, Kodierungen, Cron und Zeitstempel' },
     ai: { name: 'KI', description: 'Prompt-Generator mit Vorlagen für Code und Tests' },
+    testing: { name: 'QA und Tests', description: 'Testdaten, HAR-Viewer und Tools für Tester' },
     data: { name: 'Daten', description: 'CSV/JSON/YAML-Konvertierung, Zahlensysteme und Diff' },
     text: { name: 'Text', description: 'Wortzähler, Schreibweisen, Zeilenbereinigung und Markdown' },
     security: { name: 'Sicherheit', description: 'Passwörter, Hashes, UUID/ULID und AES-GCM' },
@@ -144,6 +145,31 @@ export const de: LocaleMessages = {
       title: 'KI-Prompt-Generator',
       summary: 'Strukturierte Prompts für Code-Reviews, Tests, Bugreports und mehr',
       description: 'Klare, strukturierte Prompts für Claude, ChatGPT und andere Assistenten aus Vorlagen erstellen: Code-Review, Unit-Tests, Testfälle, Bugreports. Export als XML-Tags oder Markdown.',
+    },
+    'curl-converter': {
+      title: 'cURL-zu-Code-Konverter',
+      summary: 'curl-Befehle in fetch, axios oder Python umwandeln',
+      description: 'curl-Befehl einfügen (z. B. aus DevTools → Als cURL kopieren) und den passenden Code für JavaScript fetch, axios oder Python requests erhalten, mit Headern, JSON-Bodys und Datei-Uploads.',
+    },
+    'json-to-types': {
+      title: 'JSON zu TypeScript und Zod',
+      summary: 'Interfaces oder Zod-Schemas aus JSON erzeugen',
+      description: 'TypeScript-Interfaces oder Zod-Schemas aus einem JSON-Beispiel ableiten. Array-Elemente werden zusammengeführt, damit optionale und nullbare Felder erkannt werden.',
+    },
+    'token-counter': {
+      title: 'Token- und Kostenrechner',
+      summary: 'Tokens und API-Kosten pro Modell schätzen',
+      description: 'Schätzen, wie viele Tokens ein Text braucht und was eine Anfrage bei Claude und anderen Modellen kostet, mit anpassbaren Preisen pro Million Tokens.',
+    },
+    'mock-data': {
+      title: 'Testdaten-Generator',
+      summary: 'Reproduzierbare Testdaten als JSON, CSV oder SQL',
+      description: 'Felder in einem einfachen Schema beschreiben und realistische Testdatensätze mit Seed erzeugen, damit jedes Mal dieselben Daten entstehen. Export als JSON, CSV oder SQL INSERT.',
+    },
+    'har-viewer': {
+      title: 'HAR-Viewer',
+      summary: 'Netzwerkaufzeichnungen aus DevTools untersuchen',
+      description: 'Eine .har-Datei öffnen, Anfragen auflisten, nach Status und Typ filtern, Fehler und langsame Aufrufe finden, Header und Bodys ansehen und jede Anfrage als cURL kopieren.',
     },
     'csv-json-converter': {
       title: 'CSV ↔ JSON-Konverter',

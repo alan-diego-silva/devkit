@@ -104,6 +104,7 @@ export const es: LocaleMessages = {
   categories: {
     developer: { name: 'Desarrollo', description: 'JSON, JWT, regex, codificaciones, cron y timestamps' },
     ai: { name: 'IA', description: 'Generador de prompts con plantillas para código y pruebas' },
+    testing: { name: 'QA y pruebas', description: 'Datos ficticios, visor HAR y herramientas para testers' },
     data: { name: 'Datos', description: 'Conversión CSV/JSON/YAML, bases numéricas y comparador' },
     text: { name: 'Texto', description: 'Contador de palabras, mayúsculas, limpieza de líneas y Markdown' },
     security: { name: 'Seguridad', description: 'Contraseñas, hashes, UUID/ULID y AES-GCM' },
@@ -144,6 +145,31 @@ export const es: LocaleMessages = {
       title: 'Generador de prompts de IA',
       summary: 'Prompts estructurados para revisión de código, pruebas, bugs y más',
       description: 'Crea prompts claros y estructurados para Claude, ChatGPT y otros asistentes a partir de plantillas: revisión de código, pruebas unitarias, casos de prueba e informes de bugs. Exporta en etiquetas XML o Markdown.',
+    },
+    'curl-converter': {
+      title: 'Conversor de cURL a código',
+      summary: 'Convierte comandos curl en fetch, axios o Python',
+      description: 'Pega un comando curl (por ejemplo desde DevTools → Copiar como cURL) y obtén el código equivalente en fetch de JavaScript, axios o Python requests, con cabeceras, cuerpos JSON y subida de archivos.',
+    },
+    'json-to-types': {
+      title: 'JSON a TypeScript y Zod',
+      summary: 'Genera interfaces o esquemas Zod desde JSON',
+      description: 'Deduce interfaces TypeScript o esquemas Zod a partir de un ejemplo JSON, combinando los elementos de los arrays para detectar campos opcionales y nulos.',
+    },
+    'token-counter': {
+      title: 'Calculadora de tokens y coste',
+      summary: 'Estima tokens y coste de API por modelo',
+      description: 'Estima cuántos tokens usa un texto y cuánto cuesta una petición en Claude y otros modelos, con precios por millón de tokens editables.',
+    },
+    'mock-data': {
+      title: 'Generador de datos ficticios',
+      summary: 'Datos de prueba reproducibles en JSON, CSV o SQL',
+      description: 'Describe los campos en un esquema sencillo y genera registros ficticios realistas con una semilla, para obtener siempre los mismos datos. Exporta en JSON, CSV o SQL INSERT.',
+    },
+    'har-viewer': {
+      title: 'Visor HAR',
+      summary: 'Inspecciona grabaciones de red de DevTools',
+      description: 'Abre un archivo .har para listar las peticiones, filtrar por estado y tipo, encontrar errores y llamadas lentas, ver cabeceras y cuerpos, y copiar cualquier petición como cURL.',
     },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',

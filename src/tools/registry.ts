@@ -23,13 +23,20 @@ import {
   Type,
   FileSpreadsheet,
   Sparkles,
+  FlaskConical,
   MessageSquareText,
+  Terminal,
+  FileType2,
+  Calculator,
+  DatabaseZap,
+  Network,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'developer', colorVar: 'var(--lavender)', icon: Code2 },
   { id: 'ai', colorVar: 'var(--pink)', icon: Sparkles },
+  { id: 'testing', colorVar: 'var(--orange)', icon: FlaskConical },
   { id: 'data', colorVar: 'var(--acid)', icon: Database },
   { id: 'text', colorVar: 'var(--yellow)', icon: Type },
   { id: 'security', colorVar: 'var(--cyan)', icon: ShieldCheck },
@@ -85,6 +92,23 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./developer/TimestampConverterTool')),
   },
 
+  {
+    id: 'curl-converter',
+    category: 'developer',
+    icon: Terminal,
+    featured: true,
+    keywords: ['curl', 'fetch', 'axios', 'python', 'requests', 'http', 'convert', 'devtools'],
+    component: lazy(() => import('./developer/CurlConverterTool')),
+  },
+  {
+    id: 'json-to-types',
+    category: 'developer',
+    icon: FileType2,
+    featured: true,
+    keywords: ['json', 'typescript', 'interface', 'zod', 'schema', 'types', 'generate'],
+    component: lazy(() => import('./developer/JsonToTypesTool')),
+  },
+
   // AI
   {
     id: 'prompt-builder',
@@ -93,6 +117,31 @@ export const TOOLS: ToolDefinition[] = [
     featured: true,
     keywords: ['prompt', 'ai', 'llm', 'claude', 'chatgpt', 'gpt', 'template', 'prompt engineering'],
     component: lazy(() => import('./ai/PromptBuilderTool')),
+  },
+
+  {
+    id: 'token-counter',
+    category: 'ai',
+    icon: Calculator,
+    keywords: ['token', 'tokens', 'cost', 'price', 'llm', 'claude', 'gpt', 'budget'],
+    component: lazy(() => import('./ai/TokenCounterTool')),
+  },
+
+  // QA & testing
+  {
+    id: 'mock-data',
+    category: 'testing',
+    icon: DatabaseZap,
+    featured: true,
+    keywords: ['mock', 'fake', 'faker', 'test data', 'seed', 'fixture', 'csv', 'sql', 'json'],
+    component: lazy(() => import('./testing/MockDataTool')),
+  },
+  {
+    id: 'har-viewer',
+    category: 'testing',
+    icon: Network,
+    keywords: ['har', 'network', 'devtools', 'requests', 'http', 'performance', 'debug'],
+    component: lazy(() => import('./testing/HarViewerTool')),
   },
 
   // Data

@@ -104,6 +104,7 @@ export const en: LocaleMessages = {
   categories: {
     developer: { name: 'Developer', description: 'JSON, JWT, Regex, codecs, Cron & timestamps' },
     ai: { name: 'AI', description: 'Prompt builder with templates for coding and testing' },
+    testing: { name: 'QA & Testing', description: 'Fake data, HAR viewer and tools for testers' },
     data: { name: 'Data', description: 'CSV/JSON/YAML conversion, number bases & diff checker' },
     text: { name: 'Text', description: 'Word counter, case converter, line cleaner & Markdown' },
     security: { name: 'Security', description: 'Password generator, hashing, UUID/ULID & AES-GCM' },
@@ -144,6 +145,31 @@ export const en: LocaleMessages = {
       title: 'AI Prompt Builder',
       summary: 'Structured prompts for code review, tests, bug reports & more',
       description: 'Build clear, structured prompts for Claude, ChatGPT and other assistants from templates for code review, unit tests, test cases and bug reports. Export as XML tags or Markdown.',
+    },
+    'curl-converter': {
+      title: 'cURL to Code Converter',
+      summary: 'Turn curl commands into fetch, axios or Python',
+      description: 'Paste a curl command (for example from DevTools → Copy as cURL) and get equivalent JavaScript fetch, axios or Python requests code, with headers, JSON bodies and file uploads.',
+    },
+    'json-to-types': {
+      title: 'JSON to TypeScript & Zod',
+      summary: 'Generate interfaces or Zod schemas from JSON',
+      description: 'Infer TypeScript interfaces or Zod schemas from a JSON sample, merging array items so optional and nullable fields are detected.',
+    },
+    'token-counter': {
+      title: 'Token & Cost Calculator',
+      summary: 'Estimate tokens and API cost per model',
+      description: 'Estimate how many tokens a text uses and what a request costs on Claude and other models, with editable prices per million tokens.',
+    },
+    'mock-data': {
+      title: 'Fake Data Generator',
+      summary: 'Reproducible test data as JSON, CSV or SQL',
+      description: 'Describe fields in a simple schema and generate realistic fake records with a seed, so the same data comes back every time. Export as JSON, CSV or SQL INSERT.',
+    },
+    'har-viewer': {
+      title: 'HAR Viewer',
+      summary: 'Inspect network recordings from DevTools',
+      description: 'Open a .har file to list requests, filter by status and type, find failures and slow calls, inspect headers and bodies, and copy any request as cURL.',
     },
     'csv-json-converter': {
       title: 'CSV ↔ JSON Converter',

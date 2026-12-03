@@ -104,6 +104,7 @@ export const fr: LocaleMessages = {
   categories: {
     developer: { name: 'Développement', description: 'JSON, JWT, regex, encodages, cron et timestamps' },
     ai: { name: 'IA', description: 'Générateur de prompts avec modèles pour le code et les tests' },
+    testing: { name: 'QA et tests', description: 'Données fictives, lecteur HAR et outils pour testeurs' },
     data: { name: 'Données', description: 'Conversion CSV/JSON/YAML, bases numériques et comparateur' },
     text: { name: 'Texte', description: 'Compteur de mots, casse, nettoyage de lignes et Markdown' },
     security: { name: 'Sécurité', description: 'Mots de passe, hachage, UUID/ULID et AES-GCM' },
@@ -144,6 +145,31 @@ export const fr: LocaleMessages = {
       title: 'Générateur de prompts IA',
       summary: 'Prompts structurés pour revue de code, tests, rapports de bug…',
       description: 'Créez des prompts clairs et structurés pour Claude, ChatGPT et d\'autres assistants à partir de modèles : revue de code, tests unitaires, cas de test, rapports de bug. Export en balises XML ou Markdown.',
+    },
+    'curl-converter': {
+      title: 'Convertisseur cURL vers code',
+      summary: 'Transformer des commandes curl en fetch, axios ou Python',
+      description: 'Collez une commande curl (par exemple depuis DevTools → Copier en cURL) et obtenez le code équivalent en fetch JavaScript, axios ou Python requests, avec en-têtes, corps JSON et envoi de fichiers.',
+    },
+    'json-to-types': {
+      title: 'JSON vers TypeScript et Zod',
+      summary: 'Générer des interfaces ou des schémas Zod depuis du JSON',
+      description: 'Déduisez des interfaces TypeScript ou des schémas Zod à partir d\'un exemple JSON, en fusionnant les éléments des tableaux pour détecter les champs optionnels et nullables.',
+    },
+    'token-counter': {
+      title: 'Calculateur de tokens et de coût',
+      summary: 'Estimer les tokens et le coût API par modèle',
+      description: 'Estimez le nombre de tokens d\'un texte et le coût d\'une requête sur Claude et d\'autres modèles, avec des prix par million de tokens modifiables.',
+    },
+    'mock-data': {
+      title: 'Générateur de données fictives',
+      summary: 'Données de test reproductibles en JSON, CSV ou SQL',
+      description: 'Décrivez les champs dans un schéma simple et générez des enregistrements fictifs réalistes avec une graine, pour retrouver les mêmes données à chaque fois. Export en JSON, CSV ou SQL INSERT.',
+    },
+    'har-viewer': {
+      title: 'Lecteur HAR',
+      summary: 'Inspecter les enregistrements réseau de DevTools',
+      description: 'Ouvrez un fichier .har pour lister les requêtes, filtrer par statut et type, repérer les erreurs et les appels lents, inspecter en-têtes et corps, et copier une requête en cURL.',
     },
     'csv-json-converter': {
       title: 'Convertisseur CSV ↔ JSON',
