@@ -108,7 +108,7 @@ export const fr: LocaleMessages = {
     data: { name: 'Données', description: 'Conversion CSV/JSON/YAML, bases numériques et comparateur' },
     text: { name: 'Texte', description: 'Compteur de mots, casse, nettoyage de lignes et Markdown' },
     security: { name: 'Sécurité', description: 'Mots de passe, hachage et UUID/ULID/NanoID' },
-    files: { name: 'Fichiers', description: 'Signatures de fichiers, détection MIME et dump hexadécimal' },
+    files: { name: 'Fichiers', description: 'Fichiers de test, ZIP, Base64, métadonnées photo et signatures' },
   },
   tools: {
     'json-formatter': {
@@ -280,6 +280,26 @@ export const fr: LocaleMessages = {
       title: 'Générateur UUID / ULID / NanoID',
       summary: 'UUID v4, ULID triables et NanoID en masse',
       description: 'Générez jusqu\'à 200 identifiants uniques à la fois, en majuscules, sans tirets, ou avec une longueur NanoID personnalisée.',
+    },
+    'test-files': {
+      title: 'Générateur de fichiers de test',
+      summary: 'Fichiers pour tester les uploads : tailles exactes, exemples valides, fichiers cassés',
+      description: 'Téléchargez des fichiers d\'une taille exacte, les plus petits PNG, JPEG, PDF, ZIP valides et d\'autres, ainsi que des fichiers volontairement cassés : tronqués, en-têtes corrompus, mauvaises extensions, noms piégeux et fichier de test antivirus EICAR.',
+    },
+    'zip-tool': {
+      title: 'Lecteur et créateur de ZIP',
+      summary: 'Voir le contenu des ZIP, JAR, APK et DOCX, ou créer un ZIP',
+      description: 'Listez le contenu d\'un fichier basé sur ZIP avec tailles, compression et dates, prévisualisez ou extrayez un fichier, et repérez les chemins zip-slip et les bombes ZIP. Ou déposez des fichiers pour créer un ZIP.',
+    },
+    'file-base64': {
+      title: 'Fichier ↔ Base64',
+      summary: 'Transformer un fichier en Base64 ou data URL, et inversement',
+      description: 'Convertissez un fichier en Base64, en data URL ou en jeu de données JSON, ou collez du Base64 pour récupérer le fichier, avec son type détecté à partir du contenu.',
+    },
+    'image-metadata': {
+      title: 'Lecteur et nettoyeur de métadonnées photo (EXIF)',
+      summary: 'Voir et supprimer GPS, appareil et date des photos',
+      description: 'Affichez les métadonnées cachées d\'une photo (position GPS, appareil, date, numéros de série) et téléchargez une copie sans elles. JPEG et PNG sont nettoyés sans réencodage.',
     },
     'file-inspector': {
       title: 'Inspecteur de fichiers et en-tête hexa',

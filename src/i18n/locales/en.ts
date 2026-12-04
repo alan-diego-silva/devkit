@@ -108,7 +108,7 @@ export const en: LocaleMessages = {
     data: { name: 'Data', description: 'CSV/JSON/YAML conversion, number bases & diff checker' },
     text: { name: 'Text', description: 'Word counter, case converter, line cleaner & Markdown' },
     security: { name: 'Security', description: 'Password generator, hashing and UUID/ULID/NanoID' },
-    files: { name: 'Files', description: 'File signatures, MIME detection & hex dump' },
+    files: { name: 'Files', description: 'Test files, ZIP, Base64, photo metadata and file signatures' },
   },
   tools: {
     'json-formatter': {
@@ -280,6 +280,26 @@ export const en: LocaleMessages = {
       title: 'UUID / ULID / NanoID Generator',
       summary: 'Bulk-generate UUID v4, sortable ULID & NanoID',
       description: 'Generate up to 200 unique identifiers at once with uppercase, compact no-hyphen, and custom NanoID length toggles.',
+    },
+    'test-files': {
+      title: 'Test File Generator',
+      summary: 'Files for upload testing: exact sizes, valid samples, broken files',
+      description: 'Download files of an exact size, the smallest valid PNG, JPEG, PDF, ZIP and more, and deliberately broken files: truncated, corrupted headers, wrong extensions, tricky names and the EICAR antivirus test file.',
+    },
+    'zip-tool': {
+      title: 'ZIP Viewer & Creator',
+      summary: 'Look inside ZIP, JAR, APK and DOCX files, or create a ZIP',
+      description: 'List what is inside a ZIP-based file with sizes, compression and dates, preview or extract single files, and spot zip-slip paths and zip bombs. Or drop files to create a ZIP.',
+    },
+    'file-base64': {
+      title: 'File ↔ Base64',
+      summary: 'Turn any file into Base64 or a data URL, and back',
+      description: 'Convert a file to Base64, a data URL or a JSON test fixture, or paste Base64 to get the file back, with its type detected from the content.',
+    },
+    'image-metadata': {
+      title: 'Photo Metadata (EXIF) Viewer & Remover',
+      summary: 'See and remove GPS, camera and date data from photos',
+      description: 'Show the hidden metadata in a photo, including GPS location, camera, date and serial numbers, and download a copy without it. JPEG and PNG are cleaned without re-encoding.',
     },
     'file-inspector': {
       title: 'File Inspector & Hex Header',

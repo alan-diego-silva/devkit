@@ -108,7 +108,7 @@ export const es: LocaleMessages = {
     data: { name: 'Datos', description: 'Conversión CSV/JSON/YAML, bases numéricas y comparador' },
     text: { name: 'Texto', description: 'Contador de palabras, mayúsculas, limpieza de líneas y Markdown' },
     security: { name: 'Seguridad', description: 'Contraseñas, hashes y UUID/ULID/NanoID' },
-    files: { name: 'Archivos', description: 'Firmas de archivo, detección MIME y volcado hexadecimal' },
+    files: { name: 'Archivos', description: 'Archivos de prueba, ZIP, Base64, metadatos de fotos y firmas' },
   },
   tools: {
     'json-formatter': {
@@ -280,6 +280,26 @@ export const es: LocaleMessages = {
       title: 'Generador UUID / ULID / NanoID',
       summary: 'UUID v4, ULID ordenables y NanoID en lote',
       description: 'Genera hasta 200 identificadores únicos a la vez, en mayúsculas, sin guiones o con longitud NanoID personalizada.',
+    },
+    'test-files': {
+      title: 'Generador de archivos de prueba',
+      summary: 'Archivos para probar subidas: tamaños exactos, ejemplos válidos, archivos rotos',
+      description: 'Descarga archivos de un tamaño exacto, los PNG, JPEG, PDF, ZIP válidos más pequeños y más, y archivos rotos a propósito: truncados, cabeceras dañadas, extensiones erróneas, nombres complicados y el archivo de prueba antivirus EICAR.',
+    },
+    'zip-tool': {
+      title: 'Visor y creador de ZIP',
+      summary: 'Mira dentro de archivos ZIP, JAR, APK y DOCX, o crea un ZIP',
+      description: 'Lista el contenido de un archivo basado en ZIP con tamaños, compresión y fechas, previsualiza o extrae archivos sueltos, y detecta rutas zip-slip y bombas ZIP. O suelta archivos para crear un ZIP.',
+    },
+    'file-base64': {
+      title: 'Archivo ↔ Base64',
+      summary: 'Convierte cualquier archivo en Base64 o data URL, y al revés',
+      description: 'Convierte un archivo en Base64, una data URL o un fixture JSON de prueba, o pega Base64 para recuperar el archivo, con su tipo detectado por el contenido.',
+    },
+    'image-metadata': {
+      title: 'Visor y limpiador de metadatos de fotos (EXIF)',
+      summary: 'Mira y quita GPS, cámara y fecha de las fotos',
+      description: 'Muestra los metadatos ocultos de una foto, como ubicación GPS, cámara, fecha y números de serie, y descarga una copia sin ellos. JPEG y PNG se limpian sin recodificar.',
     },
     'file-inspector': {
       title: 'Inspector de archivos y cabecera hex',

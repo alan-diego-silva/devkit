@@ -19,6 +19,14 @@ export function downloadBlob(blob: Blob, filename: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/**
+ * Wrap bytes in a Blob. Recent TypeScript types reject Uint8Array<ArrayBufferLike> as a BlobPart, but
+ * every byte array here is backed by a plain ArrayBuffer, so the cast is safe.
+ */
+export function bytesToBlob(bytes: Uint8Array, type = 'application/octet-stream'): Blob {
+  return new Blob([bytes as Uint8Array<ArrayBuffer>], { type });
+}
+
 export function downloadText(content: string, filename: string, mime = 'text/plain;charset=utf-8'): void {
   downloadBlob(new Blob([content], { type: mime }), filename);
 }

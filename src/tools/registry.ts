@@ -40,6 +40,10 @@ import {
   Calculator,
   DatabaseZap,
   Network,
+  FileCog,
+  FileArchive,
+  FileCode2,
+  ImageOff,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
 
@@ -327,6 +331,35 @@ export const TOOLS: ToolDefinition[] = [
   },
 
   // Files
+  {
+    id: 'test-files',
+    category: 'files',
+    icon: FileCog,
+    featured: true,
+    keywords: ['test file', 'upload', 'dummy file', 'file size', 'corrupted', 'eicar', 'large file', 'qa'],
+    component: lazy(() => import('./files/TestFilesTool')),
+  },
+  {
+    id: 'zip-tool',
+    category: 'files',
+    icon: FileArchive,
+    keywords: ['zip', 'unzip', 'archive', 'jar', 'apk', 'docx', 'xlsx', 'extract', 'compress'],
+    component: lazy(() => import('./files/ZipTool')),
+  },
+  {
+    id: 'file-base64',
+    category: 'files',
+    icon: FileCode2,
+    keywords: ['base64', 'data url', 'data uri', 'file', 'encode', 'decode', 'fixture', 'image'],
+    component: lazy(() => import('./files/FileBase64Tool')),
+  },
+  {
+    id: 'image-metadata',
+    category: 'files',
+    icon: ImageOff,
+    keywords: ['exif', 'metadata', 'gps', 'location', 'photo', 'privacy', 'strip', 'remove'],
+    component: lazy(() => import('./files/ExifTool')),
+  },
   {
     id: 'file-inspector',
     category: 'files',

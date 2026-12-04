@@ -4,6 +4,7 @@
  * A unit test fails if a `tr('…')` call in src/tools has no row here.
  */
 import { AI_STRINGS } from './ui-strings-ai';
+import { FILE_STRINGS } from './ui-strings-files';
 import { QA_STRINGS } from './ui-strings-qa';
 import { UTIL_STRINGS } from './ui-strings-utils';
 
@@ -14,6 +15,7 @@ export const UI_STRINGS: Record<string, Row> = {
   ...QA_STRINGS,
   ...AI_STRINGS,
   ...UTIL_STRINGS,
+  ...FILE_STRINGS,
   '5-Field Cron Expression (min hour dom month dow)': {
     fr: 'Expression cron à 5 champs (min heure jour mois jour-sem.)',
     de: 'Cron-Ausdruck mit 5 Feldern (Min Std Tag Monat Wochentag)',

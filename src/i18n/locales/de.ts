@@ -108,7 +108,7 @@ export const de: LocaleMessages = {
     data: { name: 'Daten', description: 'CSV/JSON/YAML-Konvertierung, Zahlensysteme und Diff' },
     text: { name: 'Text', description: 'Wortzähler, Schreibweisen, Zeilenbereinigung und Markdown' },
     security: { name: 'Sicherheit', description: 'Passwörter, Hashes und UUID/ULID/NanoID' },
-    files: { name: 'Dateien', description: 'Dateisignaturen, MIME-Erkennung und Hex-Dump' },
+    files: { name: 'Dateien', description: 'Testdateien, ZIP, Base64, Foto-Metadaten und Dateisignaturen' },
   },
   tools: {
     'json-formatter': {
@@ -280,6 +280,26 @@ export const de: LocaleMessages = {
       title: 'UUID- / ULID- / NanoID-Generator',
       summary: 'UUID v4, sortierbare ULIDs und NanoIDs in Mengen',
       description: 'Bis zu 200 eindeutige IDs auf einmal erzeugen, wahlweise in Großbuchstaben, ohne Bindestriche oder mit eigener NanoID-Länge.',
+    },
+    'test-files': {
+      title: 'Testdatei-Generator',
+      summary: 'Dateien für Upload-Tests: exakte Größen, gültige Beispiele, kaputte Dateien',
+      description: 'Dateien mit exakter Größe herunterladen, die kleinsten gültigen PNG-, JPEG-, PDF-, ZIP-Dateien und mehr, sowie absichtlich kaputte Dateien: abgeschnitten, beschädigte Header, falsche Endungen, knifflige Namen und die EICAR-Antivirus-Testdatei.',
+    },
+    'zip-tool': {
+      title: 'ZIP-Viewer und -Ersteller',
+      summary: 'In ZIP-, JAR-, APK- und DOCX-Dateien schauen oder ein ZIP erstellen',
+      description: 'Den Inhalt ZIP-basierter Dateien mit Größe, Kompression und Datum auflisten, einzelne Dateien ansehen oder extrahieren und Zip-Slip-Pfade und Zip-Bomben erkennen. Oder Dateien ablegen, um ein ZIP zu erstellen.',
+    },
+    'file-base64': {
+      title: 'Datei ↔ Base64',
+      summary: 'Jede Datei in Base64 oder eine Data-URL umwandeln und zurück',
+      description: 'Eine Datei in Base64, eine Data-URL oder ein JSON-Test-Fixture umwandeln oder Base64 einfügen, um die Datei zurückzubekommen, mit am Inhalt erkanntem Typ.',
+    },
+    'image-metadata': {
+      title: 'Foto-Metadaten (EXIF) anzeigen und entfernen',
+      summary: 'GPS, Kamera und Datum in Fotos sehen und entfernen',
+      description: 'Die versteckten Metadaten eines Fotos anzeigen, darunter GPS-Standort, Kamera, Datum und Seriennummern, und eine Kopie ohne sie herunterladen. JPEG und PNG werden ohne Neukodierung bereinigt.',
     },
     'file-inspector': {
       title: 'Datei-Inspektor und Hex-Header',
