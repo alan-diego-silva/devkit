@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Github, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
-import { LOCALES, SUPPORTED_LOCALES, useI18n } from '../i18n';
+import { LANGUAGE_NAMES, SUPPORTED_LOCALES, useI18n } from '../i18n';
 import type { ThemeMode } from '../hooks/usePreferences';
 
 import { REPO_URL as GITHUB_REPO_URL } from '../brand';
@@ -92,7 +92,7 @@ export function Header({
             className="jk-card absolute end-0 z-50 mt-2 w-48 overflow-hidden p-1.5"
           >
             {SUPPORTED_LOCALES.map((code) => {
-              const item = LOCALES[code];
+              const item = LANGUAGE_NAMES[code];
               const active = code === locale;
               return (
                 <button
@@ -110,7 +110,7 @@ export function Header({
                       : 'border-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--hover)]'
                   }`}
                 >
-                  <span>{item.meta.label}</span>
+                  <span>{item.label}</span>
                   <span className="flex items-center gap-1 font-mono text-[10px] opacity-75">
                     <span>{code.toUpperCase()}</span>
                     {active && <Check className="size-3.5" />}

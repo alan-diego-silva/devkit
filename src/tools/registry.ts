@@ -71,6 +71,7 @@ export const TOOLS: ToolDefinition[] = [
     icon: Braces,
     featured: true,
     keywords: ['json', 'format', 'pretty', 'minify', 'validate'],
+    accepts: [{ kind: 'json', key: 'input' }],
     component: lazy(() => import('./developer/JsonFormatterTool')),
   },
   {
@@ -116,6 +117,7 @@ export const TOOLS: ToolDefinition[] = [
     icon: Terminal,
     featured: true,
     keywords: ['curl', 'fetch', 'axios', 'python', 'requests', 'http', 'convert', 'devtools'],
+    accepts: [{ kind: 'curl', key: 'input' }],
     component: lazy(() => import('./developer/CurlConverterTool')),
   },
   {
@@ -124,6 +126,7 @@ export const TOOLS: ToolDefinition[] = [
     icon: FileType2,
     featured: true,
     keywords: ['json', 'typescript', 'interface', 'zod', 'schema', 'types', 'generate'],
+    accepts: [{ kind: 'json', key: 'input' }],
     component: lazy(() => import('./developer/JsonToTypesTool')),
   },
 
@@ -164,6 +167,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'ai',
     icon: Calculator,
     keywords: ['token', 'tokens', 'cost', 'price', 'llm', 'claude', 'gpt', 'budget'],
+    accepts: [{ kind: 'text', key: 'text' }],
     component: lazy(() => import('./ai/TokenCounterTool')),
   },
 
@@ -180,6 +184,7 @@ export const TOOLS: ToolDefinition[] = [
     icon: Wrench,
     featured: true,
     keywords: ['json', 'repair', 'fix', 'ai', 'llm', 'structured output', 'schema', 'trailing comma'],
+    accepts: [{ kind: 'text', key: 'reply' }],
     component: lazy(() => import('./ai/AiJsonValidatorTool')),
   },
 
@@ -206,6 +211,7 @@ export const TOOLS: ToolDefinition[] = [
     icon: FileCheck2,
     featured: true,
     keywords: ['json', 'schema', 'validate', 'validator', 'ajv', 'contract', 'api'],
+    accepts: [{ kind: 'json', key: 'data', values: { mode: 'validate' } }],
     component: lazy(() => import('./testing/JsonSchemaTool')),
   },
   {
@@ -254,6 +260,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'data',
     icon: TableProperties,
     keywords: ['csv', 'tsv', 'analyze', 'duplicates', 'columns', 'data quality', 'profile', 'excel'],
+    accepts: [{ kind: 'csv', key: 'text' }],
     component: lazy(() => import('./data/CsvAnalyzerTool')),
   },
   {
@@ -261,6 +268,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'data',
     icon: Table2,
     keywords: ['csv', 'json', 'tsv', 'excel', 'table'],
+    accepts: [{ kind: 'json', key: 'input', values: { mode: 'json2csv' } }, { kind: 'csv', key: 'input', values: { mode: 'csv2json' } }],
     component: lazy(() => import('./data/CsvJsonTool')),
   },
   {
@@ -268,6 +276,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'data',
     icon: FileJson2,
     keywords: ['yaml', 'yml', 'json', 'config'],
+    accepts: [{ kind: 'json', key: 'input', values: { mode: 'json2yaml' } }, { kind: 'yaml', key: 'input', values: { mode: 'yaml2json' } }],
     component: lazy(() => import('./data/YamlJsonTool')),
   },
   {
@@ -291,6 +300,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'data',
     icon: DatabaseBackup,
     keywords: ['sql', 'format', 'beautify', 'minify', 'postgres', 'mysql', 'query'],
+    accepts: [{ kind: 'sql', key: 'input', values: { minify: false } }],
     component: lazy(() => import('./data/SqlFormatterTool')),
   },
   {
@@ -298,6 +308,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'data',
     icon: Code,
     keywords: ['xml', 'json', 'convert', 'soap', 'attributes'],
+    accepts: [{ kind: 'json', key: 'input', values: { direction: 'json2xml' } }, { kind: 'xml', key: 'input', values: { direction: 'xml2json' } }],
     component: lazy(() => import('./data/XmlJsonTool')),
   },
   {
@@ -305,6 +316,7 @@ export const TOOLS: ToolDefinition[] = [
     category: 'data',
     icon: Diff,
     keywords: ['json', 'diff', 'compare', 'difference', 'key order', 'api response'],
+    accepts: [{ kind: 'json', key: 'left' }],
     component: lazy(() => import('./data/JsonDiffTool')),
   },
 

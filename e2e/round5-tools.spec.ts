@@ -75,3 +75,23 @@ test('CSV analyzer: duplicates, ragged rows and mixed types', async ({ page }) =
   const [download] = await Promise.all([page.waitForEvent('download'), issues.getByRole('button', { name: 'Download problem rows' }).click()]);
   expect(download.suggestedFilename()).toBe('problem-rows.csv');
 });
+
+test('"Send to…": repaired JSON goes straight into the schema validator', async ({ page }) => {
+  await page.goto('/tools/ai-json-repair/');
+  await page.getByTestId('send-to').click();
+  await page.getByRole('menuitem', { name: /JSON Schema Validator/ }).click();
+  await expect(page).toHaveURL(/\/tools\/json-schema\/$/);
+  await expect(page.locator('#js-data')).toHaveValue(/"customer": \{\n\s+"name": "Ana Silva"/);
+});
+
+test('"Send to…": a HAR request opens in the cURL converter', async ({ page }) => {
+  await page.goto('/tools/har-viewer/');
+  const har = { log: { entries: [{ startedDateTime: '2026-12-01T10:00:00Z', time: 10, request: { method: 'POST', url: 'https://api.test/cart', headers: [], postData: { text: '{"a":1}' } }, response: { status: 201, headers: [], content: { size: 2, mimeType: 'application/json' } } }] } };
+  await page.locator('input[type=file]').setInputFiles({ name: 's.har', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(har)) });
+  await expect(page.getByTestId('send-to')).toHaveCount(0);
+  await page.getByTestId('har-table').locator('tbody tr').first().click();
+  await page.getByTestId('send-to').click();
+  await page.getByRole('menuitem', { name: /cURL to Code/ }).click();
+  await expect(page).toHaveURL(/\/tools\/curl-converter\/$/);
+  await expect(page.getByTestId('curl-output')).toHaveValue(/fetch\("https:\/\/api\.test\/cart"/);
+});

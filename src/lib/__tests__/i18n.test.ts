@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LOCALES, SUPPORTED_LOCALES, translate } from '../../i18n';
+import { SUPPORTED_LOCALES, loadLocale, translate } from '../../i18n';
+import { ALL_LOCALES as LOCALES } from '../../i18n/all-locales';
 import { UI_STRINGS } from '../../i18n/ui-strings';
 
 const TOOLS_DIR = path.resolve('src/tools');
@@ -75,7 +76,8 @@ describe('i18n', () => {
     for (const src of toolSources()) expect(src.match(nonLatin)).toBeNull();
   });
 
-  it('translates with placeholders and falls back to English', () => {
+  it('translates with placeholders and falls back to English', async () => {
+    await loadLocale('de');
     expect(translate('de', 'Matches ({count})', { count: 3 })).toBe('Treffer (3)');
     expect(translate('en', 'Matches ({count})', { count: 3 })).toBe('Matches (3)');
     expect(translate('fr', 'Not in the table')).toBe('Not in the table');

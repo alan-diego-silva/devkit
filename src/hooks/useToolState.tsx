@@ -1,10 +1,12 @@
 import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { pickCompatible, type ToolValues } from '../lib/share-state';
+import type { DataKind } from '../types/tool';
 
 interface ToolStateContextValue {
   /** Values to start from: decoded from a share link or restored from history. */
   initial: ToolValues;
   report: (key: string, value: unknown) => void;
+  reportOutput: (kind: DataKind, value: string) => void;
 }
 
 const ToolStateContext = createContext<ToolStateContextValue | null>(null);
@@ -29,4 +31,25 @@ export function useToolState<T>(key: string, init: T | (() => T)): [T, Dispatch<
   }, [ctx, key, value]);
 
   return [value, setValue];
+}
+
+/** Offer this tool's current output to other tools through the "Send to…" menu. */
+export function useToolOutput(kind: DataKind, value: string): void {
+  const ctx = useContext(ToolStateContext);
+  useEffect(() => {
+    ctx?.reportOutput(kind, value);
+    return () => ctx?.reportOutput(kind, '');
+  }, [ctx, kind, value]);
+}
+
+/**
+ * Like useState, but can start from data sent by another tool. Unlike useToolState it is never put
+ * into share links or history, so it suits content that may be private (CSV, logs).
+ */
+export function useLocalInput(key: string, init: string): [string, Dispatch<SetStateAction<string>>] {
+  const ctx = useContext(ToolStateContext);
+  return useState<string>(() => {
+    const v = ctx?.initial[key];
+    return typeof v === 'string' ? v : init;
+  });
 }

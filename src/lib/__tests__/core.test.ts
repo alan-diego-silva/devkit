@@ -15,7 +15,8 @@ import { getNextCronRuns, parseCronExpression } from '../cron';
 import { parsePageRanges } from '../format';
 import { detectFileSignature, formatHexDump } from '../magic-bytes';
 import { computeLineDiff, markdownToHtml } from '../text-diff';
-import { LOCALES, SUPPORTED_LOCALES } from '../../i18n';
+import { SUPPORTED_LOCALES } from '../../i18n';
+import { ALL_LOCALES as LOCALES } from '../../i18n/all-locales';
 import { CATEGORIES, TOOLS } from '../../tools/registry';
 
 describe('codecs', () => {

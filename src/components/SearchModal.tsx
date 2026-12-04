@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../tools/registry';
 import { filterTools } from '../lib/search';
-import { useI18n } from '../i18n';
+import { EN, useI18n } from '../i18n';
 
 interface SearchModalProps {
   open: boolean;
@@ -16,7 +16,7 @@ export function SearchModal({ open, onClose, onSelectTool }: SearchModalProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = useMemo(() => filterTools(TOOLS, query).slice(0, 14), [query]);
+  const results = useMemo(() => filterTools(TOOLS, query, [EN, t]).slice(0, 14), [query, t]);
 
   useEffect(() => {
     if (open) {

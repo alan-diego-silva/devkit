@@ -107,6 +107,11 @@ export interface LocaleMessages {
     lines: string;
     loadingTool: string;
     share: string;
+    sendTo: string;
+    offlineReady: string;
+    updateAvailable: string;
+    reload: string;
+    dismiss: string;
     linkCopied: string;
     linkTooLong: string;
     history: string;

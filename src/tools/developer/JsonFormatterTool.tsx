@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE = `{
   "name": "DevKit",
@@ -57,6 +57,7 @@ export default function JsonFormatterTool() {
     if (mode === 'escape') return JSON.stringify(parsed.formatted);
     return parsed.formatted;
   }, [parsed, mode]);
+  useToolOutput('json', mode === 'escape' ? '' : output);
 
   return (
     <div className="space-y-4">

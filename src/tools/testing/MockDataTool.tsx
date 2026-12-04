@@ -3,7 +3,7 @@ import { CopyButton } from '../../components/CopyButton';
 import { downloadText } from '../../lib/format';
 import { FIELD_TYPES, generateRows, parseSchema, rowsToCsv, rowsToSql } from '../../lib/mock-data';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_SCHEMA = `id: id
 name: fullName
@@ -37,6 +37,7 @@ export default function MockDataTool() {
     if (format === 'sql') return rowsToSql(rows, fields, table);
     return JSON.stringify(rows, null, 2);
   }, [rows, fields, format, table]);
+  useToolOutput(format, output);
 
   const ext = format === 'sql' ? 'sql' : format;
 

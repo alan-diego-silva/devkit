@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Download } from 'lucide-react';
 import { FileDropZone } from '../../components/FileDropZone';
 import { analyzeCsv, isMixed, problemRowsCsv, type ValueType } from '../../lib/csv-stats';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useLocalInput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE = `id;name;email;age;country;signup
 1;Ana Silva;ana@example.com;34;PT;2026-01-15
@@ -19,7 +19,7 @@ const fmt = (n: number | undefined) => (n === undefined ? '-' : Number.isInteger
 export default function CsvAnalyzerTool() {
   const { t, tr } = useI18n();
   // CSV content can hold personal data, so only the options go into share links and history.
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useLocalInput('text', SAMPLE);
   const [delimiter, setDelimiter] = useToolState('delimiter', '');
   const [hasHeader, setHasHeader] = useToolState('hasHeader', true);
 

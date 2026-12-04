@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { jsonToXml, xmlToJson } from '../../lib/xml-json';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <order id="1042" status="paid">
@@ -33,6 +33,7 @@ export default function XmlJsonTool() {
       return { output: '', error: e instanceof Error ? e.message : String(e) };
     }
   }, [input, direction, attributes, parseValues]);
+  useToolOutput(direction === 'xml2json' ? 'json' : 'xml', result.output);
 
   const swap = () => {
     if (result.output) setInput(result.output);

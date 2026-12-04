@@ -3,7 +3,7 @@ import { ArrowLeftRight } from 'lucide-react';
 import { CopyButton } from '../../components/CopyButton';
 import { jsonToYaml, yamlToJson } from '../../lib/codecs';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_YAML = `app:
   name: DevKit
@@ -34,6 +34,7 @@ export default function YamlJsonTool() {
       return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
     }
   }, [input, mode]);
+  useToolOutput(mode === 'yaml2json' ? 'json' : 'yaml', result.ok ? result.output : '');
 
   const swap = () => {
     if (result.ok) {

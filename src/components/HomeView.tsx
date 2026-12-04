@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { ArrowUpRight, Search, Star, Trash2 } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../tools/registry';
 import { filterTools } from '../lib/search';
-import { useI18n } from '../i18n';
+import { EN, useI18n } from '../i18n';
 import type { CategoryId, ToolDefinition } from '../types/tool';
 
 interface HomeViewProps {
@@ -39,7 +39,7 @@ export function HomeView({
     } else if (mode === 'recent') {
       base = recent.map((id) => TOOLS.find((x) => x.id === id)).filter((x): x is ToolDefinition => Boolean(x));
     }
-    return filterTools(base, searchText);
+    return filterTools(base, searchText, [EN, t]);
   }, [mode, selectedCategory, favorites, recent, searchText]);
 
   const featuredTools = useMemo(() => TOOLS.filter((tool) => tool.featured), []);

@@ -3,7 +3,7 @@ import { CopyButton } from '../../components/CopyButton';
 import { FIX_MESSAGES, repairJson } from '../../lib/json-repair';
 import { validateJson } from '../../lib/json-schema';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_JSON = `\`\`\`json
 {
@@ -49,6 +49,7 @@ export default function AiJsonValidatorTool() {
   const [schemaText, setSchemaText] = useToolState('schema', SAMPLE_SCHEMA);
 
   const repaired = useMemo(() => repairJson(reply), [reply]);
+  useToolOutput('json', repaired.error ? '' : repaired.output);
 
   const validation = useMemo(() => {
     if (repaired.error || repaired.value === undefined || !schemaText.trim()) return null;

@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { SearchModal } from './components/SearchModal';
 import { HomeView } from './components/HomeView';
 import { ToolShell } from './components/ToolShell';
+import { UpdatePrompt } from './components/UpdatePrompt';
 import { useTheme, useToolCollections } from './hooks/usePreferences';
 import { useI18n } from './i18n';
 import { type ActiveRoute, parseLegacyHash, parsePath, redirectPath, routeToPath } from './lib/routes';
@@ -119,6 +120,7 @@ export default function App() {
               isFavorite={favorites.includes(currentTool.id)}
               onToggleFavorite={() => toggleFavorite(currentTool.id)}
               onBackHome={() => navigate({ type: 'home' })}
+              onOpenTool={(toolId) => navigate({ type: 'tool', toolId })}
             />
           ) : (
             <HomeView
@@ -142,6 +144,7 @@ export default function App() {
         onClose={() => setSearchOpen(false)}
         onSelectTool={(toolId) => navigate({ type: 'tool', toolId })}
       />
+      <UpdatePrompt />
     </div>
   );
 }

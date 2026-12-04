@@ -3,7 +3,7 @@ import { CopyButton } from '../../components/CopyButton';
 import { cleanText, countIssues, extractCodeBlocks, stripMarkdown } from '../../lib/ai-output';
 import { FIX_MESSAGES, repairJson } from '../../lib/json-repair';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const CODE_1 = `export function slugify(title: string): string {
   return title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
@@ -52,6 +52,7 @@ export default function AiOutputCleanerTool() {
     }
     return { output: stripMarkdown(cleaned), note: '', fixes: [], error: '' };
   }, [cleaned, mode, tr]);
+  useToolOutput(mode === 'json' ? 'json' : 'text', result.error ? '' : result.output);
 
   const toggle = (id: string, label: string, checked: boolean, set: (v: boolean) => void, count?: number) => (
     <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold" htmlFor={id}>

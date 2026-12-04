@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, History, Link2, Star, Trash2 } from 'lucide-react';
-import { CATEGORIES } from '../tools/registry';
+import { ArrowLeft, Check, History, Link2, Send, Star, Trash2 } from 'lucide-react';
+import { CATEGORIES, TOOLS } from '../tools/registry';
+import { sendTargets, takeHandoff, writeHandoff } from '../lib/handoff';
 import { useI18n } from '../i18n';
 import { ToolStateProvider } from '../hooks/useToolState';
 import { useToolHistory } from '../hooks/useToolHistory';
@@ -12,13 +13,14 @@ import {
   summarizeValues,
   type ToolValues,
 } from '../lib/share-state';
-import type { ToolDefinition } from '../types/tool';
+import type { DataKind, ToolDefinition } from '../types/tool';
 
 interface ToolShellProps {
   tool: ToolDefinition;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onBackHome: () => void;
+  onOpenTool: (toolId: string) => void;
 }
 
 const HISTORY_DEBOUNCE_MS = 1500;
@@ -30,7 +32,7 @@ function takeSharedValues(): ToolValues {
   return values ?? {};
 }
 
-export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: ToolShellProps) {
+export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome, onOpenTool }: ToolShellProps) {
   const { t, locale } = useI18n();
   const Icon = tool.icon;
   const cat = CATEGORIES.find((c) => c.id === tool.category);
@@ -38,7 +40,11 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: To
   const ToolComponent = tool.component;
 
   const history = useToolHistory(tool.id);
-  const [initial, setInitial] = useState<ToolValues>(takeSharedValues);
+  // Data sent from another tool wins over a share link; both are read once.
+  const [initial, setInitial] = useState<ToolValues>(() => ({ ...takeSharedValues(), ...takeHandoff(tool.id) }));
+  const outputsRef = useRef<Partial<Record<DataKind, string>>>({});
+  const [outputKinds, setOutputKinds] = useState<string>('');
+  const [sendOpen, setSendOpen] = useState(false);
   const [instance, setInstance] = useState(0);
   const [hasState, setHasState] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -77,7 +83,24 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: To
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
-  const providerValue = useMemo(() => ({ initial, report }), [initial, report]);
+  const reportOutput = useCallback((kind: DataKind, value: string) => {
+    outputsRef.current = { ...outputsRef.current, [kind]: value };
+    // Re-render only when the set of available kinds changes, not on every keystroke.
+    const kinds = Object.entries(outputsRef.current).filter(([, v]) => v).map(([k]) => k).sort().join(',');
+    setOutputKinds((prev) => (prev === kinds ? prev : kinds));
+  }, []);
+
+  const providerValue = useMemo(() => ({ initial, report, reportOutput }), [initial, report, reportOutput]);
+  const targets = useMemo(
+    () => (outputKinds ? sendTargets(TOOLS, outputsRef.current, tool.id) : []),
+    // outputKinds changes whenever the available outputs do.
+    [outputKinds, tool.id, sendOpen],
+  );
+
+  const send = (targetId: string, kind: DataKind) => {
+    const target = sendTargets(TOOLS, outputsRef.current, tool.id).find((x) => x.tool.id === targetId && x.kind === kind);
+    if (target && writeHandoff(target.tool.id, target.values)) onOpenTool(target.tool.id);
+  };
 
   const handleShare = async () => {
     const url = window.location.origin + window.location.pathname + encodeShareHash(valuesRef.current);
@@ -158,6 +181,30 @@ export function ToolShell({ tool, isFavorite, onToggleFavorite, onBackHome }: To
                   </span>
                 </button>
               </>
+            )}
+            {targets.length > 0 && (
+              <div className="relative">
+                <button type="button" onClick={() => setSendOpen((o) => !o)} aria-expanded={sendOpen} aria-haspopup="menu" className="jk-btn text-xs" data-testid="send-to">
+                  <Send className="size-4" />
+                  <span>{t.common.sendTo}</span>
+                </button>
+                {sendOpen && (
+                  <div role="menu" className="jk-card absolute end-0 z-40 mt-2 max-h-80 w-72 overflow-auto p-1.5">
+                    {targets.map((x) => (
+                      <button
+                        key={`${x.tool.id}-${x.kind}`}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => send(x.tool.id, x.kind)}
+                        className="flex w-full items-center justify-between gap-2 rounded-md border-2 border-transparent px-2.5 py-1.5 text-start text-xs font-bold hover:border-[var(--ink)] hover:bg-[var(--hover)]"
+                      >
+                        <span>{t.tools[x.tool.id]?.title ?? x.tool.id}</span>
+                        <span className="font-mono text-[10px] uppercase opacity-60">{x.kind === 'text' ? 'txt' : x.kind}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
             <button type="button" onClick={onToggleFavorite} className="jk-btn text-xs">
               <Star

@@ -3,7 +3,7 @@ import type { SqlLanguage } from 'sql-formatter';
 import { CopyButton } from '../../components/CopyButton';
 import { SQL_DIALECTS, formatSql, minifySql, type KeywordCase } from '../../lib/sql';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE = `select o.id, c.name, sum(i.qty * i.price) as total from orders o join customers c on c.id = o.customer_id left join order_items i on i.order_id = o.id where o.status in ('paid','shipped') and o.created_at >= '2026-01-01' group by o.id, c.name having sum(i.qty * i.price) > 100 order by total desc limit 20;`;
 
@@ -22,6 +22,7 @@ export default function SqlFormatterTool() {
       return { output: '', error: e instanceof Error ? e.message : String(e) };
     }
   }, [input, dialect, keywordCase, indent, minify]);
+  useToolOutput('sql', result.output);
 
   return (
     <div className="space-y-5">

@@ -13,7 +13,7 @@ import {
   type StatusFilter,
 } from '../../lib/har';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const MAX_ROWS = 2000;
 const TYPES: Array<ResourceType | 'all'> = ['all', 'fetch', 'document', 'script', 'stylesheet', 'image', 'font', 'media', 'other'];
@@ -67,6 +67,7 @@ export default function HarViewerTool() {
   const visible = useMemo(() => filterEntries(entries, { text, status, type }), [entries, text, status, type]);
   const summary = useMemo(() => summarize(entries), [entries]);
   const current = selected === null ? undefined : entries[selected];
+  useToolOutput('curl', current ? entryToCurl(current) : '');
 
   const statusLabel: Record<StatusFilter, string> = {
     all: tr('All statuses'),

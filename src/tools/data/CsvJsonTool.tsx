@@ -4,7 +4,7 @@ import { CopyButton } from '../../components/CopyButton';
 import { csvToJson, jsonToCsv } from '../../lib/codecs';
 import { downloadText } from '../../lib/format';
 import { useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 const SAMPLE_CSV = `name,category,local_only
 Image Converter,images,true
@@ -31,6 +31,7 @@ export default function CsvJsonTool() {
       return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
     }
   }, [input, mode, delimiter, hasHeader]);
+  useToolOutput(mode === 'csv2json' ? 'json' : 'csv', result.ok ? result.output : '');
 
   const swap = () => {
     if (result.ok) {

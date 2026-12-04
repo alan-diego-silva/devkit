@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { buildPrompt, estimateTokens, type PromptLabels, type PromptStyle } from '../../lib/prompt-builder';
 import { msg, useI18n } from '../../i18n';
-import { useToolState } from '../../hooks/useToolState';
+import { useToolOutput, useToolState } from '../../hooks/useToolState';
 
 interface Template {
   id: string;
@@ -113,6 +113,7 @@ export function PromptBuildPanel({ onSave }: { onSave: (title: string, body: str
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [role, task, context, input, constraints, outputFormat, examples, askQuestions, showReasoning, style, tr],
   );
+  useToolOutput('text', prompt);
 
   const field = (id: string, label: string, value: string, set: (v: string) => void, rows: number, placeholder = '', mono = false) => (
     <div>
