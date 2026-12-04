@@ -231,6 +231,26 @@ export const de: LocaleMessages = {
       summary: 'Zwei JSON-Dokumente vergleichen, Schlüsselreihenfolge egal',
       description: 'Pro Pfad finden, was zwischen zwei JSON-Dokumenten hinzugefügt, entfernt oder geändert wurde, unabhängig von der Schlüssel- und optional der Array-Reihenfolge. Praktisch für API-Antworten und Snapshots.',
     },
+    'log-viewer': {
+      title: 'Log-Viewer',
+      summary: 'Logs nach Level filtern, durchsuchen und wiederholte Fehler finden',
+      description: 'Text-, JSON-Lines- oder logfmt-Logs öffnen, nach Level filtern, mit Text oder Regex suchen, Stacktraces direkt sehen und die häufigsten Fehler finden. Die Logs bleiben in deinem Browser.',
+    },
+    'env-compare': {
+      title: '.env-Vergleich',
+      summary: '.env mit .env.example vergleichen und fehlende Schlüssel finden',
+      description: 'Variablen finden, die im Vergleich zu .env.example fehlen, leer oder zusätzlich sind, dazu Duplikate und fehlerhafte Zeilen. Werte werden maskiert, nichts wird gespeichert oder geteilt.',
+    },
+    'certificate': {
+      title: 'Zertifikat-Decoder',
+      summary: 'SSL/TLS-Zertifikate lesen: Ablauf, Domains, Aussteller',
+      description: 'PEM- oder DER-Zertifikate und Ketten dekodieren: Inhaber, Aussteller, Gültigkeit mit Resttagen, Domainnamen, Schlüsseltyp, Fingerabdrücke und ob die Kette richtig sortiert ist.',
+    },
+    'csv-analyzer': {
+      title: 'CSV-Analyse',
+      summary: 'Spaltentypen, leere Werte, Duplikate und kaputte Zeilen',
+      description: 'Eine CSV-Datei profilieren: erkanntes Trennzeichen, Typ jeder Spalte, leere und eindeutige Werte, Minimum, Maximum und Mittelwert, gemischte Typen, doppelte Zeilen und Zeilen mit falscher Spaltenzahl.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON-Konverter',
       summary: 'Eigene Trennzeichen, Felder in Anführungszeichen, Tabellenvorschau',

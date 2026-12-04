@@ -44,6 +44,10 @@ import {
   FileArchive,
   FileCode2,
   ImageOff,
+  ScrollText,
+  KeySquare,
+  BadgeCheck,
+  TableProperties,
 } from 'lucide-react';
 import type { CategoryMeta, ToolDefinition } from '../types/tool';
 
@@ -123,6 +127,13 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./developer/JsonToTypesTool')),
   },
 
+  {
+    id: 'env-compare',
+    category: 'developer',
+    icon: KeySquare,
+    keywords: ['env', '.env', 'dotenv', 'environment variables', 'config', 'compare', 'missing'],
+    component: lazy(() => import('./developer/EnvCompareTool')),
+  },
   {
     id: 'url-parser',
     category: 'developer',
@@ -206,6 +217,14 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./testing/EdgeCasesTool')),
   },
   {
+    id: 'log-viewer',
+    category: 'testing',
+    icon: ScrollText,
+    featured: true,
+    keywords: ['log', 'logs', 'error', 'stack trace', 'json logs', 'logfmt', 'pino', 'filter', 'debug'],
+    component: lazy(() => import('./testing/LogViewerTool')),
+  },
+  {
     id: 'junit-viewer',
     category: 'testing',
     icon: ListChecks,
@@ -230,6 +249,13 @@ export const TOOLS: ToolDefinition[] = [
   },
 
   // Data
+  {
+    id: 'csv-analyzer',
+    category: 'data',
+    icon: TableProperties,
+    keywords: ['csv', 'tsv', 'analyze', 'duplicates', 'columns', 'data quality', 'profile', 'excel'],
+    component: lazy(() => import('./data/CsvAnalyzerTool')),
+  },
   {
     id: 'csv-json-converter',
     category: 'data',
@@ -307,6 +333,13 @@ export const TOOLS: ToolDefinition[] = [
 
 
   // Security
+  {
+    id: 'certificate',
+    category: 'security',
+    icon: BadgeCheck,
+    keywords: ['certificate', 'ssl', 'tls', 'x509', 'pem', 'crt', 'expiry', 'https'],
+    component: lazy(() => import('./security/CertificateTool')),
+  },
   {
     id: 'password-generator',
     category: 'security',

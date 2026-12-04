@@ -231,6 +231,26 @@ export const fr: LocaleMessages = {
       summary: 'Comparer deux JSON sans tenir compte de l\'ordre des clés',
       description: 'Trouvez ce qui a été ajouté, supprimé ou modifié entre deux documents JSON, par chemin, sans tenir compte de l\'ordre des clés et éventuellement des tableaux. Pratique pour les réponses d\'API et les snapshots.',
     },
+    'log-viewer': {
+      title: 'Lecteur de logs',
+      summary: 'Filtrer les logs par niveau, chercher et trouver les erreurs répétées',
+      description: 'Ouvrez des logs texte, JSON lines ou logfmt, filtrez par niveau, cherchez par texte ou regex, voyez les stack traces sur place et les erreurs les plus fréquentes. Les logs restent dans votre navigateur.',
+    },
+    'env-compare': {
+      title: 'Comparateur de .env',
+      summary: 'Comparer .env et .env.example et trouver les clés manquantes',
+      description: 'Trouvez les variables manquantes, vides ou en trop par rapport à .env.example, ainsi que les doublons et les lignes invalides. Les valeurs sont masquées et rien n\'est enregistré ni partagé.',
+    },
+    'certificate': {
+      title: 'Décodeur de certificats',
+      summary: 'Lire les certificats SSL/TLS : expiration, domaines, émetteur',
+      description: 'Décodez des certificats et chaînes PEM ou DER : sujet, émetteur, validité avec jours restants, noms de domaine, type de clé, empreintes et ordre de la chaîne.',
+    },
+    'csv-analyzer': {
+      title: 'Analyseur de CSV',
+      summary: 'Types de colonnes, valeurs vides, doublons et lignes cassées',
+      description: 'Profilez un fichier CSV : séparateur détecté, type de chaque colonne, nombre de vides et de valeurs distinctes, min, max et moyenne, types mélangés, lignes en double et lignes avec un mauvais nombre de colonnes.',
+    },
     'csv-json-converter': {
       title: 'Convertisseur CSV ↔ JSON',
       summary: 'Séparateurs personnalisés, champs entre guillemets et aperçu',

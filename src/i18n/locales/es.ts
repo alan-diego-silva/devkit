@@ -231,6 +231,26 @@ export const es: LocaleMessages = {
       summary: 'Compara dos JSON sin importar el orden de las claves',
       description: 'Encuentra qué se añadió, quitó o cambió entre dos documentos JSON, por ruta, sin importar el orden de las claves y opcionalmente el de los arrays. Útil para respuestas de API y snapshots.',
     },
+    'log-viewer': {
+      title: 'Visor de logs',
+      summary: 'Filtra logs por nivel, búscalos y encuentra errores repetidos',
+      description: 'Abre logs de texto, JSON lines o logfmt, filtra por nivel, busca por texto o regex, mira las trazas en su sitio y los errores más frecuentes. Los logs se quedan en tu navegador.',
+    },
+    'env-compare': {
+      title: 'Comparador de .env',
+      summary: 'Compara .env con .env.example y encuentra claves que faltan',
+      description: 'Encuentra variables que faltan, vacías o de más frente a .env.example, además de duplicados y líneas inválidas. Los valores se ocultan y no se guarda ni se comparte nada.',
+    },
+    'certificate': {
+      title: 'Decodificador de certificados',
+      summary: 'Lee certificados SSL/TLS: caducidad, dominios, emisor',
+      description: 'Decodifica certificados y cadenas PEM o DER: sujeto, emisor, validez con días restantes, nombres de dominio, tipo de clave, huellas y si la cadena está en el orden correcto.',
+    },
+    'csv-analyzer': {
+      title: 'Analizador de CSV',
+      summary: 'Tipos de columna, valores vacíos, duplicados y filas rotas',
+      description: 'Perfila un archivo CSV: separador detectado, tipo de cada columna, vacíos y valores distintos, mínimo, máximo y media, tipos mezclados, filas duplicadas y filas con un número de columnas incorrecto.',
+    },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',
       summary: 'Separadores personalizados, campos entre comillas y vista de tabla',

@@ -6,6 +6,7 @@
 import { AI_STRINGS } from './ui-strings-ai';
 import { FILE_STRINGS } from './ui-strings-files';
 import { QA_STRINGS } from './ui-strings-qa';
+import { ROUND5_STRINGS } from './ui-strings-round5';
 import { UTIL_STRINGS } from './ui-strings-utils';
 
 export type TranslatedLocale = 'fr' | 'de' | 'es' | 'pt';
@@ -16,6 +17,7 @@ export const UI_STRINGS: Record<string, Row> = {
   ...AI_STRINGS,
   ...UTIL_STRINGS,
   ...FILE_STRINGS,
+  ...ROUND5_STRINGS,
   '5-Field Cron Expression (min hour dom month dow)': {
     fr: 'Expression cron à 5 champs (min heure jour mois jour-sem.)',
     de: 'Cron-Ausdruck mit 5 Feldern (Min Std Tag Monat Wochentag)',

@@ -231,6 +231,26 @@ export const en: LocaleMessages = {
       summary: 'Compare two JSON documents, ignoring key order',
       description: 'Find what was added, removed or changed between two JSON documents by path, ignoring key order and optionally array order. Useful for API responses and snapshots.',
     },
+    'log-viewer': {
+      title: 'Log Viewer',
+      summary: 'Filter logs by level, search them and find repeated errors',
+      description: 'Open plain-text, JSON-lines or logfmt logs, filter by level, search with text or regex, see stack traces in place and the errors that happen most often. Logs stay in your browser.',
+    },
+    'env-compare': {
+      title: '.env Comparer',
+      summary: 'Compare .env with .env.example and find missing keys',
+      description: 'Find variables that are missing, empty or extra compared with .env.example, plus duplicates and broken lines. Values are masked, and nothing is saved or shared.',
+    },
+    'certificate': {
+      title: 'Certificate Decoder',
+      summary: 'Read SSL/TLS certificates: expiry, domains, issuer',
+      description: 'Decode PEM or DER certificates and chains: subject, issuer, validity with days left, domain names, key type, fingerprints and whether the chain is in the right order.',
+    },
+    'csv-analyzer': {
+      title: 'CSV Analyzer',
+      summary: 'Column types, empty values, duplicates and broken rows',
+      description: 'Profile a CSV file: detected delimiter, type of each column, empty and distinct counts, min, max and mean, mixed types, duplicate rows and rows with the wrong number of columns.',
+    },
     'csv-json-converter': {
       title: 'CSV ↔ JSON Converter',
       summary: 'Custom delimiters, quoted fields & table preview',

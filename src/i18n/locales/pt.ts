@@ -231,6 +231,26 @@ export const pt: LocaleMessages = {
       summary: 'Compare dois JSON sem ligar para a ordem das chaves',
       description: 'Veja o que foi adicionado, removido ou alterado entre dois documentos JSON, por caminho, ignorando a ordem das chaves e, se quiser, dos arrays. Útil para respostas de API e snapshots.',
     },
+    'log-viewer': {
+      title: 'Visualizador de logs',
+      summary: 'Filtre logs por nível, pesquise e ache erros repetidos',
+      description: 'Abra logs em texto, JSON lines ou logfmt, filtre por nível, pesquise por texto ou regex, veja os stack traces no lugar e os erros mais frequentes. Os logs ficam no seu navegador.',
+    },
+    'env-compare': {
+      title: 'Comparador de .env',
+      summary: 'Compare o .env com o .env.example e ache chaves faltando',
+      description: 'Ache variáveis faltando, vazias ou sobrando em relação ao .env.example, além de duplicadas e linhas inválidas. Os valores ficam mascarados e nada é salvo ou compartilhado.',
+    },
+    'certificate': {
+      title: 'Decodificador de certificados',
+      summary: 'Leia certificados SSL/TLS: validade, domínios, emissor',
+      description: 'Decodifique certificados e cadeias PEM ou DER: titular, emissor, validade com dias restantes, nomes de domínio, tipo de chave, impressões digitais e se a cadeia está na ordem certa.',
+    },
+    'csv-analyzer': {
+      title: 'Analisador de CSV',
+      summary: 'Tipos de coluna, valores vazios, duplicados e linhas quebradas',
+      description: 'Analise um arquivo CSV: separador detectado, tipo de cada coluna, vazios e valores distintos, mínimo, máximo e média, tipos misturados, linhas duplicadas e linhas com número errado de colunas.',
+    },
     'csv-json-converter': {
       title: 'Conversor CSV ↔ JSON',
       summary: 'Separadores personalizados, campos entre aspas e prévia em tabela',
