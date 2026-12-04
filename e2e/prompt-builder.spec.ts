@@ -27,7 +27,7 @@ test('builds an XML prompt from a template and the pasted input', async ({ page 
 test('templates and prompt headings follow the interface language', async ({ page }) => {
   await page.addInitScript(storeLocale, 'pt');
   await page.goto('/tools/prompt-builder/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Criador de prompts de IA');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Criador e biblioteca de prompts de IA');
   await page.getByLabel('Formato do prompt').selectOption('markdown');
   const output = page.getByTestId('generated-prompt');
   await expect(output).toHaveValue(/^Você é um engenheiro de software sênior/);

@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 import { CopyButton } from '../../components/CopyButton';
 import { inferRegex, testExamples } from '../../lib/regex-infer';
-import { encodeShareHash } from '../../lib/share-state';
 import { useI18n } from '../../i18n';
 import { useToolState } from '../../hooks/useToolState';
 
 const lines = (s: string) => s.split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => l.length > 0);
 
-export default function RegexFromExamplesTool() {
+/** "From examples" tab of the regex tester. `onUse` sends the pattern and examples to the "Test" tab. */
+export function RegexExamplesPanel({ onUse }: { onUse: (pattern: string, testText: string) => void }) {
   const { tr, trn } = useI18n();
   const [positive, setPositive] = useToolState('positive', 'PT-1234\nDE-5678\nFR-0042');
   const [negative, setNegative] = useToolState('negative', 'pt-1234\nPT-12\nPT-12345\nPT1234');
@@ -27,9 +27,6 @@ export default function RegexFromExamplesTool() {
   }, [positive, negative, anchors]);
 
   const failures = result.pos.filter((r) => !r.matches).length + result.neg.filter((r) => r.matches).length;
-  const testerLink = result.pattern
-    ? `/tools/regex-tester/${encodeShareHash({ pattern: result.pattern, flags: 'gm', testText: [...lines(positive), ...lines(negative)].join('\n') })}`
-    : '';
 
   const row = (r: { value: string; matches: boolean }, shouldMatch: boolean) => {
     const ok = r.matches === shouldMatch;
@@ -63,10 +60,14 @@ export default function RegexFromExamplesTool() {
           <code className="font-mono text-base font-black break-all" data-testid="inferred-regex">{result.pattern || '-'}</code>
           <div className="flex gap-2">
             <CopyButton text={result.pattern} className="px-2.5 py-1 text-xs" />
-            {testerLink && (
-              <a href={testerLink} className="jk-btn px-2.5 py-1 text-xs">
-                {tr('Open in Regex Tester')}
-              </a>
+            {result.pattern && (
+              <button
+                type="button"
+                className="jk-btn px-2.5 py-1 text-xs"
+                onClick={() => onUse(result.pattern, [...lines(positive), ...lines(negative)].join('\n'))}
+              >
+                {tr('Use this pattern')}
+              </button>
             )}
           </div>
         </div>

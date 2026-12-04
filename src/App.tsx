@@ -7,7 +7,7 @@ import { HomeView } from './components/HomeView';
 import { ToolShell } from './components/ToolShell';
 import { useTheme, useToolCollections } from './hooks/usePreferences';
 import { useI18n } from './i18n';
-import { type ActiveRoute, parseLegacyHash, parsePath, routeToPath } from './lib/routes';
+import { type ActiveRoute, parseLegacyHash, parsePath, redirectPath, routeToPath } from './lib/routes';
 import { CATEGORIES, getToolById } from './tools/registry';
 
 const routeContext = {
@@ -18,6 +18,8 @@ const routeContext = {
 function readLocation(): ActiveRoute {
   const legacy = parseLegacyHash(window.location.hash);
   if (legacy) window.history.replaceState(null, '', legacy);
+  const moved = redirectPath(window.location.pathname);
+  if (moved) window.history.replaceState(null, '', moved + window.location.hash);
   return parsePath(window.location.pathname, routeContext);
 }
 

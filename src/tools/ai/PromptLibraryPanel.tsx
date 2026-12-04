@@ -51,7 +51,14 @@ function save(prompts: SavedPrompt[]) {
   }
 }
 
-export default function PromptLibraryTool() {
+/** A prompt sent from the Build tab; `nonce` changes on every save. */
+export interface IncomingPrompt {
+  title: string;
+  body: string;
+  nonce: number;
+}
+
+export function PromptLibraryPanel({ incoming }: { incoming: IncomingPrompt | null }) {
   const { t, tr } = useI18n();
   const [prompts, setPrompts] = useState<SavedPrompt[]>(
     () => load() ?? SEEDS.map((s, i) => ({ id: newId(), title: tr(s.title), body: tr(s.body), tags: s.tags, updatedAt: Date.now() - i })),
@@ -65,6 +72,14 @@ export default function PromptLibraryTool() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => save(prompts), [prompts]);
+  useEffect(() => {
+    if (!incoming) return;
+    const prompt: SavedPrompt = { id: newId(), title: incoming.title, body: incoming.body, tags: [], updatedAt: Date.now() };
+    setPrompts((list) => [prompt, ...list]);
+    setSelectedId(prompt.id);
+    setQuery('');
+    setTag('');
+  }, [incoming]);
   useEffect(() => setConfirmDelete(false), [selectedId]);
 
   const selected = prompts.find((p) => p.id === selectedId);

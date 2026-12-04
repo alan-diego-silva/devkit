@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type ActiveRoute, parseLegacyHash, parsePath, routeToPath } from '../routes';
+import { type ActiveRoute, REDIRECTS, parseLegacyHash, parsePath, redirectPath, routeToPath } from '../routes';
+import { getToolById } from '../../tools/registry';
 
 const ctx = {
   isTool: (id: string) => id === 'jwt-decoder',
@@ -30,6 +31,17 @@ describe('routes', () => {
       { type: 'recent' },
     ];
     for (const route of routes) expect(parsePath(routeToPath(route), ctx)).toEqual(route);
+  });
+
+  it('sends merged and removed tools to an existing tool', () => {
+    expect(redirectPath('/tools/word-counter/')).toBe('/tools/token-counter/');
+    expect(redirectPath('/tools/aes-encrypt')).toBe('/tools/hash-generator/');
+    expect(redirectPath('/tools/regex-tester/')).toBeNull();
+    expect(redirectPath('/')).toBeNull();
+    for (const [from, to] of Object.entries(REDIRECTS)) {
+      expect(getToolById(from), from).toBeUndefined();
+      expect(getToolById(to), to).toBeDefined();
+    }
   });
 
   it('maps upstream hash links to paths', () => {

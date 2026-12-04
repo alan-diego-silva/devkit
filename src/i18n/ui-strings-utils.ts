@@ -4,6 +4,14 @@ import type { TranslatedLocale } from './ui-strings';
 type Row = Record<TranslatedLocale, string>;
 
 export const UTIL_STRINGS: Record<string, Row> = {
+  // ---------- Merged tools (tabs) ----------
+  'Test a pattern': { fr: 'Tester un motif', de: 'Muster testen', es: 'Probar un patrón', pt: 'Testar um padrão' },
+  'Generate from examples': { fr: 'Générer à partir d\'exemples', de: 'Aus Beispielen erzeugen', es: 'Generar a partir de ejemplos', pt: 'Gerar a partir de exemplos' },
+  'Use this pattern': { fr: 'Utiliser ce motif', de: 'Dieses Muster verwenden', es: 'Usar este patrón', pt: 'Usar este padrão' },
+  'Build a prompt': { fr: 'Construire un prompt', de: 'Prompt bauen', es: 'Crear un prompt', pt: 'Montar um prompt' },
+  'My library': { fr: 'Ma bibliothèque', de: 'Meine Bibliothek', es: 'Mi biblioteca', pt: 'Minha biblioteca' },
+  'Save to library': { fr: 'Enregistrer dans la bibliothèque', de: 'In Bibliothek speichern', es: 'Guardar en la biblioteca', pt: 'Salvar na biblioteca' },
+
   // ---------- Singular forms used by trn() ----------
   'Repaired: {count} fix': { fr: 'Réparé : {count} correction', de: 'Repariert: {count} Korrektur', es: 'Reparado: {count} corrección', pt: 'Consertado: {count} correção' },
   '{count} problem found': { fr: '{count} problème trouvé', de: '{count} Problem gefunden', es: '{count} problema encontrado', pt: '{count} problema encontrado' },
@@ -291,7 +299,6 @@ export const UTIL_STRINGS: Record<string, Row> = {
   'Should match (one per line)': { fr: 'Doit correspondre (un par ligne)', de: 'Soll passen (einer pro Zeile)', es: 'Debe coincidir (uno por línea)', pt: 'Deve casar (um por linha)' },
   'Should not match (optional)': { fr: 'Ne doit pas correspondre (facultatif)', de: 'Soll nicht passen (optional)', es: 'No debe coincidir (opcional)', pt: 'Não deve casar (opcional)' },
   'Match the whole value (^…$)': { fr: 'Valeur entière (^…$)', de: 'Ganzen Wert prüfen (^…$)', es: 'Valor completo (^…$)', pt: 'Valor inteiro (^…$)' },
-  'Open in Regex Tester': { fr: 'Ouvrir dans le testeur de regex', de: 'Im Regex-Tester öffnen', es: 'Abrir en el probador de regex', pt: 'Abrir no testador de regex' },
   'The examples have {count} different shapes, so the pattern lists alternatives. Add more examples for a tighter pattern.': {
     fr: 'Les exemples ont {count} formes différentes, le motif liste donc des alternatives. Ajoutez des exemples pour un motif plus précis.',
     de: 'Die Beispiele haben {count} verschiedene Formen, daher listet das Muster Alternativen. Mehr Beispiele ergeben ein genaueres Muster.',

@@ -48,6 +48,11 @@ describe('i18n', () => {
     for (const code of SUPPORTED_LOCALES) expect(LOCALES[code].meta.dir).toBe('ltr');
   });
 
+  it('has no leftover translation rows from removed tools', () => {
+    const used = new Set(usedStrings());
+    expect(Object.keys(UI_STRINGS).filter((k) => !used.has(k))).toEqual([]);
+  });
+
   it('has a translation row for every tr() string used by tools', () => {
     const missing = usedStrings().filter((s) => !(s in UI_STRINGS));
     expect(missing).toEqual([]);

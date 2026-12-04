@@ -1,6 +1,14 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '../../i18n';
 import { useToolState } from '../../hooks/useToolState';
+import { RegexExamplesPanel } from './RegexExamplesPanel';
+
+interface Incoming {
+  pattern: string;
+  testText: string;
+  /** Changes on every hand-off so the same pattern can be sent twice. */
+  nonce: number;
+}
 
 const PRESETS = [
   { label: 'Email', pattern: '[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}', flags: 'g' },
@@ -9,7 +17,7 @@ const PRESETS = [
   { label: 'Hex Color', pattern: '#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\\b', flags: 'g' },
 ];
 
-export default function RegexTesterTool() {
+function TestPanel({ incoming }: { incoming: Incoming | null }) {
   const { tr } = useI18n();
   const [pattern, setPattern] = useToolState('pattern', '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})');
   const [flags, setFlags] = useToolState('flags', 'g');
@@ -17,6 +25,13 @@ export default function RegexTesterTool() {
     'Contact support@devkit.test or dev@example.com for feedback.\nIP: 192.168.1.42  Color: #ffd84d',
   );
   const [replacement, setReplacement] = useToolState('replacement', '$1 [at] $2');
+
+  useEffect(() => {
+    if (!incoming) return;
+    setPattern(incoming.pattern);
+    setFlags('gm');
+    setTestText(incoming.testText);
+  }, [incoming, setPattern, setFlags, setTestText]);
 
   const toggleFlag = (f: string) => {
     setFlags((prev) => (prev.includes(f) ? prev.replace(f, '') : prev + f));
@@ -150,6 +165,43 @@ export default function RegexTesterTool() {
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+type Tab = 'test' | 'examples';
+
+export default function RegexTesterTool() {
+  const { tr } = useI18n();
+  const [tab, setTab] = useToolState<Tab>('tab', 'test');
+  const [incoming, setIncoming] = useState<Incoming | null>(null);
+
+  const tabs: Array<[Tab, string]> = [
+    ['test', tr('Test a pattern')],
+    ['examples', tr('Generate from examples')],
+  ];
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap gap-2" role="tablist">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`jk-btn text-xs ${tab === id ? 'jk-btn-primary' : ''}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {/* Both panels stay mounted so each keeps its inputs while switching tabs. */}
+      <div hidden={tab !== 'test'}>
+        <TestPanel incoming={incoming} />
+      </div>
+      <div hidden={tab !== 'examples'}>
+        <RegexExamplesPanel
+          onUse={(pattern, testText) => {
+            setIncoming({ pattern, testText, nonce: Date.now() });
+            setTab('test');
+          }}
+        />
+      </div>
     </div>
   );
 }

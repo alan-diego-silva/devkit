@@ -39,7 +39,8 @@ test('AI output cleaner: extracts code, strips Markdown, pulls JSON', async ({ p
 });
 
 test('Prompt library: seeds, fills variables, creates, persists and deletes', async ({ page }) => {
-  await page.goto('/tools/prompt-library/');
+  await page.goto('/tools/prompt-builder/');
+  await page.getByRole('tab', { name: 'My library' }).click();
   const list = page.getByTestId('prompt-list');
   await expect(list.getByRole('button')).toHaveCount(3);
   await list.getByRole('button', { name: 'Explain an error' }).click();
@@ -51,6 +52,7 @@ test('Prompt library: seeds, fills variables, creates, persists and deletes', as
   await page.getByLabel('Title', { exact: true }).fill('Release notes');
   await page.getByLabel('Prompt (use {{variable}} for parts that change)').fill('Write release notes for {{version}}');
   await page.reload();
+  await page.getByRole('tab', { name: 'My library' }).click();
   await expect(list.getByRole('button', { name: 'Release notes' })).toBeVisible();
   await list.getByRole('button', { name: 'Release notes' }).click();
   await page.getByRole('button', { name: 'Remove' }).click();
@@ -60,7 +62,17 @@ test('Prompt library: seeds, fills variables, creates, persists and deletes', as
 
 test('Prompt library seeds are in the interface language', async ({ page }) => {
   await page.addInitScript(storeLocale, 'de');
-  await page.goto('/tools/prompt-library/');
+  await page.goto('/tools/prompt-builder/');
+  await page.getByRole('tab', { name: 'Meine Bibliothek' }).click();
   await expect(page.getByTestId('prompt-list')).toContainText('Pull Request prüfen');
   await expect(page.locator('#pl-body')).toHaveValue(/^Du bist ein erfahrener \{\{language\}\}-Entwickler/);
+});
+
+test('Prompt builder: "Save to library" adds the generated prompt to the library', async ({ page }) => {
+  await page.goto('/tools/prompt-builder/');
+  await page.getByLabel('Template').selectOption('bug-report');
+  await page.getByRole('button', { name: 'Save to library' }).click();
+  await expect(page.getByRole('tab', { name: 'My library' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByLabel('Title', { exact: true })).toHaveValue('Bug report');
+  await expect(page.locator('#pl-body')).toHaveValue(/^You are a QA engineer who writes clear, reproducible bug reports\./);
 });

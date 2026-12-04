@@ -107,7 +107,7 @@ export const pt: LocaleMessages = {
     testing: { name: 'QA e testes', description: 'Dados fictícios, visualizador de HAR e ferramentas para testers' },
     data: { name: 'Dados', description: 'Conversão CSV/JSON/YAML, bases numéricas e comparador' },
     text: { name: 'Texto', description: 'Contador de palavras, maiúsculas, limpeza de linhas e Markdown' },
-    security: { name: 'Segurança', description: 'Senhas, hashes, UUID/ULID e AES-GCM' },
+    security: { name: 'Segurança', description: 'Senhas, hashes e UUID/ULID/NanoID' },
     files: { name: 'Arquivos', description: 'Assinaturas de arquivo, detecção de MIME e dump hexadecimal' },
   },
   tools: {
@@ -142,9 +142,9 @@ export const pt: LocaleMessages = {
       description: 'Relógio Unix ao vivo com conversão nos dois sentidos para segundos, milissegundos, ISO 8601, UTC e tempo relativo.',
     },
     'prompt-builder': {
-      title: 'Criador de prompts de IA',
-      summary: 'Prompts estruturados para revisão de código, testes, bugs e mais',
-      description: 'Monte prompts claros e estruturados para Claude, ChatGPT e outros assistentes a partir de modelos: revisão de código, testes unitários, casos de teste e relatórios de bug. Exporte em tags XML ou Markdown.',
+      title: 'Criador e biblioteca de prompts de IA',
+      summary: 'Monte prompts estruturados e guarde os melhores',
+      description: 'Monte prompts claros a partir de modelos para revisão de código, testes, relatórios de bug e mais, exporte em tags XML ou Markdown, e salve seus favoritos com {{variáveis}} numa biblioteca que fica neste navegador.',
     },
     'curl-converter': {
       title: 'Conversor de cURL para código',
@@ -191,11 +191,6 @@ export const pt: LocaleMessages = {
       summary: 'Formate arquivos .feature e encontre erros comuns de BDD',
       description: 'Indente e alinhe cenários e tabelas Gherkin, e encontre cenários sem Então, nomes duplicados, colunas de Exemplos não usadas e variáveis desconhecidas. Palavras-chave em inglês, português, espanhol, francês e alemão.',
     },
-    'prompt-library': {
-      title: 'Biblioteca de prompts',
-      summary: 'Salve prompts com {{variáveis}} e reutilize',
-      description: 'Guarde seus melhores prompts num só lugar com tags e busca, preencha as {{variáveis}} num formulário e exporte ou importe a biblioteca em JSON. Os prompts ficam neste navegador.',
-    },
     'ai-output-cleaner': {
       title: 'Limpador de respostas de IA',
       summary: 'Extraia código, texto puro ou JSON das respostas do chat',
@@ -215,11 +210,6 @@ export const pt: LocaleMessages = {
       title: 'Códigos de status HTTP',
       summary: 'O que cada código significa, em palavras simples',
       description: 'Referência de códigos de status HTTP com busca e uma explicação curta de cada um, de 100 Continue a 505, com filtro por classe.',
-    },
-    'regex-from-examples': {
-      title: 'Regex a partir de exemplos',
-      summary: 'Gere uma expressão regular a partir de valores',
-      description: 'Cole valores que devem casar (e, se quiser, outros que não devem) para receber uma expressão regular, conferir em cada exemplo e abrir no testador de regex.',
     },
     'selector-tester': {
       title: 'Testador de seletores CSS e XPath',
@@ -261,11 +251,6 @@ export const pt: LocaleMessages = {
       summary: 'Diff linha a linha com opções para ignorar',
       description: 'Compare dois trechos lado a lado ou em visão unificada, destacando linhas adicionadas e removidas, com opção de ignorar espaços e maiúsculas.',
     },
-    'word-counter': {
-      title: 'Contador de palavras e frequência',
-      summary: 'Palavras, caracteres, bytes UTF-8 e tempo de leitura',
-      description: 'Analise caracteres, palavras, linhas, parágrafos, tamanho UTF-8, tempo de leitura e termos mais frequentes.',
-    },
     'case-converter': {
       title: 'Conversor de maiúsculas e estilos',
       summary: 'camelCase, snake_case, kebab-case e mais',
@@ -295,11 +280,6 @@ export const pt: LocaleMessages = {
       title: 'Gerador de UUID / ULID / NanoID',
       summary: 'UUID v4, ULIDs ordenáveis e NanoIDs em lote',
       description: 'Gere até 200 identificadores únicos de uma vez, em maiúsculas, sem hífens ou com tamanho de NanoID personalizado.',
-    },
-    'aes-encrypt': {
-      title: 'Criptografia AES-256-GCM',
-      summary: 'Derivação de chave PBKDF2 com salt e IV aleatórios',
-      description: 'Criptografe e descriptografe textos sensíveis localmente com AES-256-GCM (Web Crypto) em um payload Base64 portátil.',
     },
     'file-inspector': {
       title: 'Inspetor de arquivos e cabeçalho hex',

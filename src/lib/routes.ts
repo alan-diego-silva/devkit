@@ -12,6 +12,20 @@ interface RouteContext {
   isCategory: (id: string) => boolean;
 }
 
+/** Tools that were merged or removed, mapped to where their users should land now. */
+export const REDIRECTS: Record<string, string> = {
+  'regex-from-examples': 'regex-tester',
+  'prompt-library': 'prompt-builder',
+  'word-counter': 'token-counter',
+  'aes-encrypt': 'hash-generator',
+};
+
+/** New path for an old tool URL, or null when the path is current. */
+export function redirectPath(pathname: string): string | null {
+  const m = pathname.match(/^\/tools\/([\w-]+)\/?$/);
+  return m && REDIRECTS[m[1]] ? `/tools/${REDIRECTS[m[1]]}/` : null;
+}
+
 /** Parse a pathname such as `/tools/json-formatter/` into a route. Unknown paths fall back to home. */
 export function parsePath(pathname: string, ctx: RouteContext): ActiveRoute {
   const [segment, param] = pathname.split('/').filter(Boolean);

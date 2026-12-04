@@ -1,3 +1,5 @@
+import { REDIRECTS } from '../lib/routes';
+import { getToolById } from '../tools/registry';
 import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
@@ -6,6 +8,12 @@ const THEME_KEY = 'devkit-theme';
 const FAV_KEY = 'devkit-favorites';
 const RECENT_KEY = 'devkit-recent';
 const MAX_RECENT = 12;
+
+/** Saved tool ids, with merged tools mapped to their new id and removed ones dropped. */
+function readToolIds(key: string): string[] {
+  const ids = readStringArray(key).map((id) => REDIRECTS[id] ?? id);
+  return [...new Set(ids)].filter((id) => getToolById(id));
+}
 
 function readStringArray(key: string): string[] {
   try {
@@ -53,8 +61,8 @@ export function useTheme() {
 }
 
 export function useToolCollections() {
-  const [favorites, setFavorites] = useState<string[]>(() => readStringArray(FAV_KEY));
-  const [recent, setRecent] = useState<string[]>(() => readStringArray(RECENT_KEY));
+  const [favorites, setFavorites] = useState<string[]>(() => readToolIds(FAV_KEY));
+  const [recent, setRecent] = useState<string[]>(() => readToolIds(RECENT_KEY));
 
   const toggleFavorite = useCallback((toolId: string) => {
     setFavorites((prev) => {

@@ -44,17 +44,6 @@ test('a tampered share link falls back to defaults instead of crashing', async (
   expect(errors).toEqual([]);
 });
 
-test('the AES passphrase never ends up in a share link', async ({ page }) => {
-  await page.goto('/tools/aes-encrypt/');
-  await page.locator('input').first().fill('hunter2-top-secret');
-  await page.locator('textarea').first().fill('meet at noon');
-
-  const link = await copyShareLink(page);
-  const values = decodeShareHash(new URL(link).hash);
-  expect(values).toMatchObject({ input: 'meet at noon' });
-  expect(JSON.stringify(values)).not.toContain('hunter2');
-});
-
 test('history records edits and restores them', async ({ page }) => {
   await page.goto('/tools/case-converter/');
   const input = page.locator('input').first();

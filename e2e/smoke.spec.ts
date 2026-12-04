@@ -45,3 +45,16 @@ test('no request leaves the origin', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   expect(external).toEqual([]);
 });
+
+for (const [from, to] of [
+  ['regex-from-examples', 'regex-tester'],
+  ['prompt-library', 'prompt-builder'],
+  ['word-counter', 'token-counter'],
+  ['aes-encrypt', 'hash-generator'],
+]) {
+  test(`old URL /tools/${from}/ lands on /tools/${to}/`, async ({ page }) => {
+    await page.goto(`/tools/${from}/`);
+    await expect(page).toHaveURL(new RegExp(`/tools/${to}/$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(en.tools[to].title);
+  });
+}

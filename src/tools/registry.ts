@@ -10,12 +10,10 @@ import {
   FileJson2,
   Hash,
   GitCompareArrows,
-  AlignLeft,
   CaseSensitive,
   ListFilter,
   ShieldCheck,
   Fingerprint,
-  Lock,
   FileSearch,
   FolderArchive,
   Code2,
@@ -27,12 +25,10 @@ import {
   MessageSquareText,
   Link,
   Server,
-  WandSparkles,
   MousePointerClick,
   DatabaseBackup,
   Code,
   Diff,
-  LibraryBig,
   Eraser,
   Wrench,
   FileCheck2,
@@ -137,13 +133,6 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['http', 'status', 'code', '404', '500', 'rest', 'api', 'error'],
     component: lazy(() => import('./developer/HttpStatusTool')),
   },
-  {
-    id: 'regex-from-examples',
-    category: 'developer',
-    icon: WandSparkles,
-    keywords: ['regex', 'regexp', 'generate', 'examples', 'pattern', 'infer'],
-    component: lazy(() => import('./developer/RegexFromExamplesTool')),
-  },
 
   // AI
   {
@@ -163,13 +152,6 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('./ai/TokenCounterTool')),
   },
 
-  {
-    id: 'prompt-library',
-    category: 'ai',
-    icon: LibraryBig,
-    keywords: ['prompt', 'library', 'template', 'variables', 'saved prompts', 'llm', 'claude', 'chatgpt'],
-    component: lazy(() => import('./ai/PromptLibraryTool')),
-  },
   {
     id: 'ai-output-cleaner',
     category: 'ai',
@@ -298,13 +280,6 @@ export const TOOLS: ToolDefinition[] = [
 
   // Text
   {
-    id: 'word-counter',
-    category: 'text',
-    icon: AlignLeft,
-    keywords: ['word', 'count', 'char', 'reading time'],
-    component: lazy(() => import('./text/WordCounterTool')),
-  },
-  {
     id: 'case-converter',
     category: 'text',
     icon: CaseSensitive,
@@ -349,13 +324,6 @@ export const TOOLS: ToolDefinition[] = [
     icon: KeyRound,
     keywords: ['uuid', 'guid', 'ulid', 'nanoid', 'id'],
     component: lazy(() => import('./security/UuidGeneratorTool')),
-  },
-  {
-    id: 'aes-encrypt',
-    category: 'security',
-    icon: Lock,
-    keywords: ['aes', 'gcm', 'encrypt', 'decrypt', 'crypto', 'pbkdf2'],
-    component: lazy(() => import('./security/AesEncryptTool')),
   },
 
   // Files

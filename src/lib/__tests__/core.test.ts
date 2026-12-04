@@ -10,11 +10,11 @@ import {
   parseBigIntBase,
   yamlToJson,
 } from '../codecs';
-import { aesGcmDecrypt, aesGcmEncrypt, generatePassword, generateUlid, generateUuidV4, md5Text } from '../crypto';
+import { generatePassword, generateUlid, generateUuidV4, md5Text } from '../crypto';
 import { getNextCronRuns, parseCronExpression } from '../cron';
 import { parsePageRanges } from '../format';
 import { detectFileSignature, formatHexDump } from '../magic-bytes';
-import { analyzeText, computeLineDiff, markdownToHtml } from '../text-diff';
+import { computeLineDiff, markdownToHtml } from '../text-diff';
 import { LOCALES, SUPPORTED_LOCALES } from '../../i18n';
 import { CATEGORIES, TOOLS } from '../../tools/registry';
 
@@ -66,13 +66,6 @@ describe('crypto & ids', () => {
     expect(md5Text('abc')).toBe('900150983cd24fb0d6963f7d28e17f72');
   });
 
-  it('encrypts and decrypts AES-256-GCM payloads', async () => {
-    const cipher = await aesGcmEncrypt('Très secret / Secret 123', 'strong-pass');
-    const plain = await aesGcmDecrypt(cipher, 'strong-pass');
-    expect(plain).toBe('Très secret / Secret 123');
-    await expect(aesGcmDecrypt(cipher, 'wrong-pass')).rejects.toThrow();
-  });
-
   it('generates valid passwords, UUID v4, and ULID', () => {
     const { password, entropyBits } = generatePassword({
       length: 24,
@@ -115,15 +108,10 @@ describe('cron, diff, text, ranges & magic bytes', () => {
     expect(runs[0].getMinutes()).toBe(15);
   });
 
-  it('computes line diffs, text stats, markdown, page ranges and magic headers', () => {
+  it('computes line diffs, markdown, page ranges and magic headers', () => {
     const diff = computeLineDiff('a\nb\nc', 'a\nx\nc');
     expect(diff.filter((d) => d.type === 'remove')).toHaveLength(1);
     expect(diff.filter((d) => d.type === 'add')).toHaveLength(1);
-
-    const stats = analyzeText('Grüße aus Lisboa, olá mundo');
-    expect(stats.cjkChars).toBe(0);
-    expect(stats.latinWords).toBe(5);
-    expect(analyzeText("l'accueil, e-mail, Straße 42").latinWords).toBe(4);
 
     expect(markdownToHtml('# Title\n\n**Bold**')).toContain('<h1>Title</h1>');
     expect(parsePageRanges('1-3, 5', 10)).toEqual([0, 1, 2, 4]);

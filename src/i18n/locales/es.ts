@@ -107,7 +107,7 @@ export const es: LocaleMessages = {
     testing: { name: 'QA y pruebas', description: 'Datos ficticios, visor HAR y herramientas para testers' },
     data: { name: 'Datos', description: 'Conversión CSV/JSON/YAML, bases numéricas y comparador' },
     text: { name: 'Texto', description: 'Contador de palabras, mayúsculas, limpieza de líneas y Markdown' },
-    security: { name: 'Seguridad', description: 'Contraseñas, hashes, UUID/ULID y AES-GCM' },
+    security: { name: 'Seguridad', description: 'Contraseñas, hashes y UUID/ULID/NanoID' },
     files: { name: 'Archivos', description: 'Firmas de archivo, detección MIME y volcado hexadecimal' },
   },
   tools: {
@@ -142,9 +142,9 @@ export const es: LocaleMessages = {
       description: 'Reloj Unix en vivo con conversión bidireccional de segundos, milisegundos, ISO 8601, UTC y tiempo relativo.',
     },
     'prompt-builder': {
-      title: 'Generador de prompts de IA',
-      summary: 'Prompts estructurados para revisión de código, pruebas, bugs y más',
-      description: 'Crea prompts claros y estructurados para Claude, ChatGPT y otros asistentes a partir de plantillas: revisión de código, pruebas unitarias, casos de prueba e informes de bugs. Exporta en etiquetas XML o Markdown.',
+      title: 'Generador y biblioteca de prompts de IA',
+      summary: 'Crea prompts estructurados y guarda los mejores',
+      description: 'Crea prompts claros a partir de plantillas para revisión de código, pruebas, informes de bugs y más, expórtalos en etiquetas XML o Markdown, y guarda tus favoritos con {{variables}} en una biblioteca que se queda en este navegador.',
     },
     'curl-converter': {
       title: 'Conversor de cURL a código',
@@ -191,11 +191,6 @@ export const es: LocaleMessages = {
       summary: 'Formatea archivos .feature y detecta errores comunes de BDD',
       description: 'Sangra y alinea escenarios y tablas Gherkin, y encuentra escenarios sin Entonces, nombres duplicados, columnas de Ejemplos sin usar y variables desconocidas. Palabras clave en inglés, portugués, español, francés y alemán.',
     },
-    'prompt-library': {
-      title: 'Biblioteca de prompts',
-      summary: 'Guarda prompts con {{variables}} y reutilízalos',
-      description: 'Guarda tus mejores prompts en un solo lugar con etiquetas y búsqueda, rellena las {{variables}} en un formulario y exporta o importa la biblioteca en JSON. Los prompts se quedan en este navegador.',
-    },
     'ai-output-cleaner': {
       title: 'Limpiador de respuestas de IA',
       summary: 'Saca código, texto plano o JSON de las respuestas del chat',
@@ -215,11 +210,6 @@ export const es: LocaleMessages = {
       title: 'Códigos de estado HTTP',
       summary: 'Qué significa cada código, en palabras sencillas',
       description: 'Referencia de códigos de estado HTTP con búsqueda y una breve explicación de cada uno, de 100 Continue a 505, filtrable por clase.',
-    },
-    'regex-from-examples': {
-      title: 'Regex a partir de ejemplos',
-      summary: 'Genera una expresión regular a partir de valores',
-      description: 'Pega valores que deben coincidir (y opcionalmente otros que no) para obtener una expresión regular, comprobarla con cada ejemplo y abrirla en el probador de regex.',
     },
     'selector-tester': {
       title: 'Probador de selectores CSS y XPath',
@@ -261,11 +251,6 @@ export const es: LocaleMessages = {
       summary: 'Diff línea a línea con opciones para ignorar',
       description: 'Compara dos fragmentos lado a lado o en vista unificada, resaltando líneas añadidas y eliminadas, con opción de ignorar espacios y mayúsculas.',
     },
-    'word-counter': {
-      title: 'Contador de palabras y frecuencias',
-      summary: 'Palabras, caracteres, bytes UTF-8 y tiempo de lectura',
-      description: 'Analiza caracteres, palabras, líneas, párrafos, tamaño UTF-8, tiempo de lectura y términos más frecuentes.',
-    },
     'case-converter': {
       title: 'Conversor de mayúsculas y estilos',
       summary: 'camelCase, snake_case, kebab-case y más',
@@ -295,11 +280,6 @@ export const es: LocaleMessages = {
       title: 'Generador UUID / ULID / NanoID',
       summary: 'UUID v4, ULID ordenables y NanoID en lote',
       description: 'Genera hasta 200 identificadores únicos a la vez, en mayúsculas, sin guiones o con longitud NanoID personalizada.',
-    },
-    'aes-encrypt': {
-      title: 'Cifrado AES-256-GCM',
-      summary: 'Derivación de clave PBKDF2 con sal e IV aleatorios',
-      description: 'Cifra y descifra texto sensible localmente con AES-256-GCM (Web Crypto) en un payload Base64 portable.',
     },
     'file-inspector': {
       title: 'Inspector de archivos y cabecera hex',

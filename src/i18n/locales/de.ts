@@ -107,7 +107,7 @@ export const de: LocaleMessages = {
     testing: { name: 'QA und Tests', description: 'Testdaten, HAR-Viewer und Tools für Tester' },
     data: { name: 'Daten', description: 'CSV/JSON/YAML-Konvertierung, Zahlensysteme und Diff' },
     text: { name: 'Text', description: 'Wortzähler, Schreibweisen, Zeilenbereinigung und Markdown' },
-    security: { name: 'Sicherheit', description: 'Passwörter, Hashes, UUID/ULID und AES-GCM' },
+    security: { name: 'Sicherheit', description: 'Passwörter, Hashes und UUID/ULID/NanoID' },
     files: { name: 'Dateien', description: 'Dateisignaturen, MIME-Erkennung und Hex-Dump' },
   },
   tools: {
@@ -142,9 +142,9 @@ export const de: LocaleMessages = {
       description: 'Live-Unix-Uhr mit sofortiger Umrechnung in beide Richtungen für Sekunden, Millisekunden, ISO 8601, UTC und relative Zeit.',
     },
     'prompt-builder': {
-      title: 'KI-Prompt-Generator',
-      summary: 'Strukturierte Prompts für Code-Reviews, Tests, Bugreports und mehr',
-      description: 'Klare, strukturierte Prompts für Claude, ChatGPT und andere Assistenten aus Vorlagen erstellen: Code-Review, Unit-Tests, Testfälle, Bugreports. Export als XML-Tags oder Markdown.',
+      title: 'KI-Prompt-Generator und -Bibliothek',
+      summary: 'Strukturierte Prompts bauen und die besten aufheben',
+      description: 'Klare Prompts aus Vorlagen für Code-Reviews, Tests, Bugreports und mehr bauen, als XML-Tags oder Markdown exportieren und Favoriten mit {{Variablen}} in einer Bibliothek speichern, die in diesem Browser bleibt.',
     },
     'curl-converter': {
       title: 'cURL-zu-Code-Konverter',
@@ -191,11 +191,6 @@ export const de: LocaleMessages = {
       summary: '.feature-Dateien formatieren und typische BDD-Fehler finden',
       description: 'Gherkin-Szenarien und Tabellen einrücken und ausrichten sowie Szenarien ohne Dann-Schritt, doppelte Namen, ungenutzte Beispiel-Spalten und unbekannte Platzhalter finden. Schlüsselwörter auf Englisch, Portugiesisch, Spanisch, Französisch und Deutsch.',
     },
-    'prompt-library': {
-      title: 'Prompt-Bibliothek',
-      summary: 'Prompts mit {{Variablen}} speichern und wiederverwenden',
-      description: 'Die besten Prompts an einem Ort mit Tags und Suche sammeln, {{Variablen}} in einem Formular ausfüllen und die Bibliothek als JSON exportieren oder importieren. Die Prompts bleiben in diesem Browser.',
-    },
     'ai-output-cleaner': {
       title: 'KI-Antwort-Bereiniger',
       summary: 'Code, Klartext oder JSON aus Chat-Antworten holen',
@@ -215,11 +210,6 @@ export const de: LocaleMessages = {
       title: 'HTTP-Statuscodes',
       summary: 'Was jeder Statuscode bedeutet, verständlich erklärt',
       description: 'Durchsuchbare Übersicht der HTTP-Statuscodes mit kurzer Erklärung zu jedem, von 100 Continue bis 505, nach Klasse filterbar.',
-    },
-    'regex-from-examples': {
-      title: 'Regex aus Beispielen',
-      summary: 'Regulären Ausdruck aus Beispielwerten erzeugen',
-      description: 'Werte einfügen, die passen sollen (und optional welche, die nicht passen sollen), um einen regulären Ausdruck zu erhalten, ihn an jedem Beispiel zu prüfen und im Regex-Tester zu öffnen.',
     },
     'selector-tester': {
       title: 'CSS- und XPath-Selektor-Tester',
@@ -261,11 +251,6 @@ export const de: LocaleMessages = {
       summary: 'Zeilenweiser Vergleich mit Ignorier-Optionen',
       description: 'Zwei Ausschnitte nebeneinander oder vereint vergleichen, hinzugefügte und entfernte Zeilen markieren, optional Leerraum und Groß-/Kleinschreibung ignorieren.',
     },
-    'word-counter': {
-      title: 'Wort- und Häufigkeitszähler',
-      summary: 'Wörter, Zeichen, UTF-8-Bytes und Lesezeit',
-      description: 'Zeichen, Wörter, Zeilen, Absätze, UTF-8-Größe, Lesezeit und häufigste Begriffe analysieren.',
-    },
     'case-converter': {
       title: 'Schreibweisen-Konverter',
       summary: 'camelCase, snake_case, kebab-case und mehr',
@@ -295,11 +280,6 @@ export const de: LocaleMessages = {
       title: 'UUID- / ULID- / NanoID-Generator',
       summary: 'UUID v4, sortierbare ULIDs und NanoIDs in Mengen',
       description: 'Bis zu 200 eindeutige IDs auf einmal erzeugen, wahlweise in Großbuchstaben, ohne Bindestriche oder mit eigener NanoID-Länge.',
-    },
-    'aes-encrypt': {
-      title: 'AES-256-GCM verschlüsseln / entschlüsseln',
-      summary: 'PBKDF2-Schlüsselableitung mit zufälligem Salt und IV',
-      description: 'Sensible Texte lokal mit AES-256-GCM (Web Crypto) in eine portable Base64-Nutzlast ver- und entschlüsseln.',
     },
     'file-inspector': {
       title: 'Datei-Inspektor und Hex-Header',

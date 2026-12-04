@@ -76,57 +76,6 @@ export function computeLineDiff(
   return out;
 }
 
-export interface TextStats {
-  chars: number;
-  charsNoSpaces: number;
-  cjkChars: number;
-  latinWords: number;
-  totalUnits: number;
-  lines: number;
-  paragraphs: number;
-  utf8Bytes: number;
-  readingMinutes: number;
-  topKeywords: Array<{ word: string; count: number }>;
-}
-
-export function analyzeText(text: string): TextStats {
-  const chars = Array.from(text).length;
-  const charsNoSpaces = Array.from(text.replace(/\s/g, '')).length;
-  const cjkMatches = text.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g);
-  const cjkChars = cjkMatches ? cjkMatches.length : 0;
-  const latinMatches = text.replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, ' ').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu);
-  const latinWords = latinMatches ? latinMatches.length : 0;
-  const totalUnits = cjkChars + latinWords;
-  const lines = text.length === 0 ? 0 : text.replace(/\r\n/g, '\n').split('\n').length;
-  const paragraphs = text.trim() === '' ? 0 : text.trim().split(/\n\s*\n/).length;
-  const utf8Bytes = new TextEncoder().encode(text).length;
-  const readingMinutes = totalUnits === 0 ? 0 : Math.max(1, Math.ceil(cjkChars / 350 + latinWords / 220));
-
-  const freq = new Map<string, number>();
-  const tokens = text.toLowerCase().match(/[a-z]{2,}|[\u4e00-\u9fff]{2,}/g) ?? [];
-  for (const tok of tokens) {
-    freq.set(tok, (freq.get(tok) ?? 0) + 1);
-  }
-  const topKeywords = Array.from(freq.entries())
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 10)
-    .map(([word, count]) => ({ word, count }));
-
-  return {
-    chars,
-    charsNoSpaces,
-    cjkChars,
-    latinWords,
-    totalUnits,
-    lines,
-    paragraphs,
-    utf8Bytes,
-    readingMinutes,
-    topKeywords,
-  };
-}
-
-/** Safe Markdown to HTML converter (escapes raw HTML first) */
 export function markdownToHtml(md: string): string {
   const escaped = md
     .replace(/\r\n/g, '\n')

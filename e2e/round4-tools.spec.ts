@@ -84,11 +84,12 @@ test('Selector tester: CSS and XPath with Playwright locators', async ({ page })
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('Regex from examples: infers, checks negatives and opens the regex tester', async ({ page }) => {
-  await page.goto('/tools/regex-from-examples/');
+test('Regex tester: generates from examples and uses the pattern in the Test tab', async ({ page }) => {
+  await page.goto('/tools/regex-tester/');
+  await page.getByRole('tab', { name: 'Generate from examples' }).click();
   await expect(page.getByTestId('inferred-regex')).toHaveText('^[A-Z]{2}-\\d{4}$');
   await expect(page.getByTestId('regex-check')).toHaveText('All examples are handled correctly');
-  await page.getByRole('link', { name: 'Open in Regex Tester' }).click();
-  await expect(page).toHaveURL(/\/tools\/regex-tester\/$/);
+  await page.getByRole('button', { name: 'Use this pattern' }).click();
+  await expect(page.getByRole('tab', { name: 'Test a pattern' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('input').first()).toHaveValue('^[A-Z]{2}-\\d{4}$');
 });

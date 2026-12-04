@@ -107,7 +107,7 @@ export const en: LocaleMessages = {
     testing: { name: 'QA & Testing', description: 'Fake data, HAR viewer and tools for testers' },
     data: { name: 'Data', description: 'CSV/JSON/YAML conversion, number bases & diff checker' },
     text: { name: 'Text', description: 'Word counter, case converter, line cleaner & Markdown' },
-    security: { name: 'Security', description: 'Password generator, hashing, UUID/ULID & AES-GCM' },
+    security: { name: 'Security', description: 'Password generator, hashing and UUID/ULID/NanoID' },
     files: { name: 'Files', description: 'File signatures, MIME detection & hex dump' },
   },
   tools: {
@@ -142,9 +142,9 @@ export const en: LocaleMessages = {
       description: 'Live Unix clock with instant bidirectional conversion for seconds, milliseconds, ISO 8601, UTC, and relative time.',
     },
     'prompt-builder': {
-      title: 'AI Prompt Builder',
-      summary: 'Structured prompts for code review, tests, bug reports & more',
-      description: 'Build clear, structured prompts for Claude, ChatGPT and other assistants from templates for code review, unit tests, test cases and bug reports. Export as XML tags or Markdown.',
+      title: 'AI Prompt Builder & Library',
+      summary: 'Build structured prompts and keep your best ones',
+      description: 'Build clear prompts from templates for code review, tests, bug reports and more, export them as XML tags or Markdown, and save your favorites with {{variables}} in a library that stays in this browser.',
     },
     'curl-converter': {
       title: 'cURL to Code Converter',
@@ -191,11 +191,6 @@ export const en: LocaleMessages = {
       summary: 'Format .feature files and catch common BDD mistakes',
       description: 'Indent and align Gherkin scenarios and tables, and find scenarios without Then steps, duplicate names, unused Examples columns and unknown placeholders. Supports English, Portuguese, Spanish, French and German keywords.',
     },
-    'prompt-library': {
-      title: 'Prompt Library',
-      summary: 'Save prompts with {{variables}} and reuse them',
-      description: 'Keep your best prompts in one place with tags and search, fill {{variables}} in a form, and export or import the library as JSON. Prompts stay in this browser.',
-    },
     'ai-output-cleaner': {
       title: 'AI Output Cleaner',
       summary: 'Pull code, plain text or JSON out of chat replies',
@@ -215,11 +210,6 @@ export const en: LocaleMessages = {
       title: 'HTTP Status Codes',
       summary: 'What every status code means, in plain words',
       description: 'Searchable reference of HTTP status codes with a short explanation of each, from 100 Continue to 505, filterable by class.',
-    },
-    'regex-from-examples': {
-      title: 'Regex from Examples',
-      summary: 'Generate a regular expression from sample values',
-      description: 'Paste values that should match (and optionally ones that should not) to get a regular expression, check it against every example, and open it in the regex tester.',
     },
     'selector-tester': {
       title: 'CSS & XPath Selector Tester',
@@ -261,11 +251,6 @@ export const en: LocaleMessages = {
       summary: 'Line-by-line LCS diff with ignore options',
       description: 'Compare two snippets side-by-side or unified, highlighting added and removed lines with optional whitespace/case folding.',
     },
-    'word-counter': {
-      title: 'Word & Frequency Counter',
-      summary: 'Count words, characters, UTF-8 bytes & read time',
-      description: 'Analyze character counts, words, lines, paragraphs, UTF-8 byte length, reading time, and top terms.',
-    },
     'case-converter': {
       title: 'Case Converter',
       summary: 'Convert into camelCase, snake_case, kebab-case & more',
@@ -295,11 +280,6 @@ export const en: LocaleMessages = {
       title: 'UUID / ULID / NanoID Generator',
       summary: 'Bulk-generate UUID v4, sortable ULID & NanoID',
       description: 'Generate up to 200 unique identifiers at once with uppercase, compact no-hyphen, and custom NanoID length toggles.',
-    },
-    'aes-encrypt': {
-      title: 'AES-256-GCM Encrypt / Decrypt',
-      summary: 'PBKDF2 key derivation with random salt & IV',
-      description: 'Encrypt and decrypt sensitive text locally with browser Web Crypto AES-256-GCM into a portable Base64 payload.',
     },
     'file-inspector': {
       title: 'File Inspector & Hex Header',
